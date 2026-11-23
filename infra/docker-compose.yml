@@ -1,0 +1,46 @@
+# Production-like stack. Usage:
+#   cp ../.env.example ../.env   # fill in secrets
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d --build
+#   docker compose -f infra/docker-compose.yml exec api alembic upgrade head
+#   docker compose -f infra/docker-compose.yml exec api python manage.py seed
+name: praveshiq
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_DB: praveshiq, POSTGRES_USER: praveshiq, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U praveshiq"], interval: 10s, retries: 6 }
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    restart: unless-stopped
+  api: &api
+    build: { context: ../backend }
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://praveshiq:${POSTGRES_PASSWORD}@db:5432/praveshiq
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_LOCAL_PATH: /app/var/storage
+    volumes: [storage:/app/var/storage]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+    restart: unless-stopped
+  worker:
+    <<: *api
+    command: ["python", "-m", "app.worker"]
+    deploy: { replicas: 2 }
+    healthcheck: { disable: true }
+  scheduler:
+    <<: *api
+    command: ["python", "-m", "app.worker", "--scheduler"]
+    healthcheck: { disable: true }
+  web:
+    build: { context: ../web, args: { VITE_SITE_URL: "${VITE_SITE_URL:-https://www.example.com}" } }
+    ports: ["80:80"]
+    depends_on: [api]
+    restart: unless-stopped
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["security"]
+    restart: unless-stopped
+volumes: { pgdata: {}, storage: {} }

@@ -31,6 +31,9 @@ PW = os.environ.get("E2E_PASSWORD", "E2e-Passw0rd!")
 
 
 def main() -> None:
+    from app.core.ratelimit import limiter
+
+    limiter.reset()  # fresh rate-limit windows so repeated test runs are deterministic
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     db = SessionLocal()

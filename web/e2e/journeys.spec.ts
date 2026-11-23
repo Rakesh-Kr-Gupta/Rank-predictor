@@ -11,8 +11,8 @@ async function login(page: Page, email: string) {
 }
 
 async function dismissCookies(page: Page) {
-  const b = page.getByRole("button", { name: "Essential only" });
-  if (await b.isVisible().catch(() => false)) await b.click();
+  // The banner only exists on public pages; navigation can remove it at any moment, so never wait long.
+  await page.getByRole("button", { name: "Essential only" }).click({ timeout: 1500 }).catch(() => {});
 }
 
 test.describe("public website", () => {
