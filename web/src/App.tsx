@@ -6,6 +6,7 @@ import { RequireAuth } from "@/lib/auth";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { AppShell, type NavSection } from "@/components/layout/AppShell";
 import { PageLoader } from "@/components/ui/feedback";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { HomePage } from "@/pages/public/Home";
 import { AdmissionAnalysisPage, ComparePage, CutoffExplorerPage, RankPredictorPage, SeatMatrixPage } from "@/pages/public/Tools";
 import { CollegeDetailPage, CollegeFinderPage, StatePage } from "@/pages/public/Colleges";
@@ -70,7 +71,10 @@ function ScrollTop() {
   return null;
 }
 
-const S = ({ children }: { children: React.ReactNode }) => <Suspense fallback={<PageLoader />}>{children}</Suspense>;
+function S({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}><Suspense fallback={<PageLoader />}>{children}</Suspense></ErrorBoundary>;
+}
 
 export function App() {
   return (

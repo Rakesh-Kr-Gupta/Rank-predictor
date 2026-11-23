@@ -15,7 +15,7 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
   const nav = useNavigate();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [loc.pathname]);
+  useEffect(() => { setOpen(false); }, [loc.pathname]);
   const unread = useQuery({ queryKey: ["unread"], queryFn: () => api<{ total: number }>("/me/notifications", { query: { unread: true, page_size: 1 } }), refetchInterval: 60_000, enabled: !!user });
   const SideNav = (
     <nav aria-label={`${portal} navigation`} className="flex-1 space-y-5 overflow-y-auto px-3 py-4">

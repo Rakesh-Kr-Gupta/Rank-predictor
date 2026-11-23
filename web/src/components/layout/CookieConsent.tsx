@@ -12,7 +12,7 @@ export function readConsent(): ConsentState {
 /** Essential storage only by default; analytics events are sent only after explicit opt-in. */
 export function CookieConsent() {
   const [show, setShow] = useState(false);
-  useEffect(() => setShow(!readConsent().decided), []);
+  useEffect(() => { setShow(!readConsent().decided); }, []);
   if (!show) return null;
   const save = (analytics: boolean) => {
     try { localStorage.setItem(KEY, JSON.stringify({ analytics, decided: true })); } catch { /* ignore */ }

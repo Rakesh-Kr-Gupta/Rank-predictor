@@ -299,7 +299,7 @@ export function AiMentorPage() {
   });
   const fb = useMutation({ mutationFn: (b: { id: number; value: number }) => api(`/me/ai/messages/${b.id}/feedback`, { body: { value: b.value } }), onSuccess: () => qc.invalidateQueries({ queryKey: ["conv", id] }) });
   const delConv = useMutation({ mutationFn: (cid: number) => api(`/me/ai/conversations/${cid}`, { method: "DELETE" }), onSuccess: () => { qc.invalidateQueries({ queryKey: ["convs"] }); nav("/app/mentor"); } });
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [conv.data, pending]);
+  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [conv.data, pending]);
   const msgs = id ? conv.data?.messages ?? [] : [];
   const send = () => { const t = text.trim(); if (!t || ask.isPending) return; setText(""); ask.mutate(t); };
   const SR = typeof window !== "undefined" ? ((window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec }).SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: new () => SpeechRec }).webkitSpeechRecognition) : undefined;

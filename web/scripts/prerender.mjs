@@ -45,7 +45,8 @@ for (const { p } of routes) {
     .replace("<!--app-head-->", head)
     .replace("<!--app-html-->", html)
     .replace("<!--app-state-->", `<script>window.__RQ_STATE__=${state}</script>`);
-  const file = p === "/" ? path.join(dist, "index.html") : path.join(dist, p.slice(1), "index.html");
+  // "/colleges/x" -> dist/colleges/x.html (served via try_files $uri.html in nginx and by vite preview)
+  const file = p === "/" ? path.join(dist, "index.html") : path.join(dist, `${p.slice(1)}.html`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out);
   ok++;
