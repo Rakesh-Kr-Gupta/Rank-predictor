@@ -21,7 +21,7 @@ function AuthCard({ title, subtitle, children, path }: { title: string; subtitle
 }
 
 function safeNext(next: string | null): string | null {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !/[\u0000-\u001f]/.test(next) ? next : null;
 }
 
 export function LoginPage() {

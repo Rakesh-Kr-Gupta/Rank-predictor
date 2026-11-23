@@ -1,5 +1,5 @@
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server";
+import { StaticRouter } from "react-router-dom";
 import { dehydrate } from "@tanstack/react-query";
 import type { HelmetServerState } from "react-helmet-async";
 import { App } from "./App";
