@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/var/
+# node
+node_modules/
+dist/
+web/.vite/
+playwright-report/
+test-results/
+# flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+mobile/android/local.properties
+mobile/ios/Pods/
+*.keystore
+*.jks
+# misc
+.DS_Store
+*.zip

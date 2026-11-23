@@ -1,0 +1,22 @@
+# Runtime dependencies (exact pinned set in requirements.lock.txt)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+alembic>=1.13
+pydantic-settings>=2.4
+pydantic[email]>=2.8
+pyjwt>=2.9
+argon2-cffi>=23.1
+pyotp>=2.9
+cryptography>=43
+httpx>=0.27
+python-multipart>=0.0.9
+openpyxl>=3.1
+pdfplumber>=0.11
+pytesseract>=0.3.13
+pillow>=10.4
+numpy>=2.0
+redis>=5.0
+anthropic>=2.0
+filetype>=1.2
