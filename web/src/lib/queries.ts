@@ -4,7 +4,7 @@ import { api, type Page } from "./api";
 
 export type Reference = {
   states: { code: string; name: string; slug: string; kind: string }[];
-  exams: { code: string; name: string; stream: string; max_marks: number | null }[];
+  exams: { code: string; name: string; stream: string; max_marks: number | null; rank_basis: string }[];
   courses: { code: string; name: string; level: string; stream: string; exam_code: string | null }[];
   categories: { code: string; name: string; is_pwd: boolean }[];
   quotas: { code: string; name: string; requires_domicile: boolean }[];

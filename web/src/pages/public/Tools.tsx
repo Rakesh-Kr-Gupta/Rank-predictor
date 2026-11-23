@@ -81,7 +81,7 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
             </Card>
             <Card>
               <CardHeader title="How this was calculated" subtitle={r.explanation} icon={<Info className="h-4 w-4" />} />
-              <DataTable rowKey={(x) => x.year} rows={(r.per_year ?? []) as never[]} columns={[
+              <DataTable rowKey={(x: { year: number }) => x.year} rows={r.per_year ?? []} columns={[
                 { key: "year", header: "Year" },
                 { key: "historical_rank", header: "Rank at your score", render: (x: { historical_rank?: number; covered: boolean; reason?: string }) => x.covered ? num(x.historical_rank) : <span className="text-ink-400">{x.reason}</span> },
                 { key: "appeared", header: "Appeared", render: (x: { appeared?: number | null }) => num(x.appeared) },

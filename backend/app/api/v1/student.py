@@ -166,7 +166,7 @@ def dashboard(user: User = Student, db: Session = Depends(get_db)):
     comp = profile_completion(p)
     actions = []
     if comp["missing"]:
-        actions.append({"label": "Complete your profile", "link": "/app/profile", "why": f"Missing: {', '.join(comp['missing'][:4])}"})
+        actions.append({"label": "Complete your profile", "link": "/app/profile", "why": f"Missing: {', '.join(m.replace('_', ' ') for m in comp['missing'][:4])}"})
     if p.marks is not None and not p.air:
         actions.append({"label": "Estimate your rank range", "link": "/app/rank-predictor", "why": "You have marks but no AIR saved."})
     if p.air:

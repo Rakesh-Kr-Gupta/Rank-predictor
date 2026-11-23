@@ -21,10 +21,12 @@ export function useUrlState<T extends Record<string, string>>(defaults: T) {
   return [state, set] as const;
 }
 
-export type Column<T> = { key: string; header: ReactNode; render?: (row: T) => ReactNode; sortable?: boolean; className?: string; hideOnMobile?: boolean };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Row = any;
+export type Column<T = Row> = { key: string; header: ReactNode; render?: (row: T) => ReactNode; sortable?: boolean; className?: string; hideOnMobile?: boolean };
 
-export function DataTable<T extends Record<string, unknown>>({ columns, rows, loading, error, onRetry, sort, onSort, rowKey, empty, onRowClick, selectable, selected, onSelect }: {
-  columns: Column<T>[]; rows: T[] | undefined; loading?: boolean; error?: unknown; onRetry?: () => void; sort?: string; onSort?: (s: string) => void;
+export function DataTable<T = Row>({ columns, rows, loading, error, onRetry, sort, onSort, rowKey, empty, onRowClick, selectable, selected, onSelect }: {
+  columns: Column<Row>[]; rows: T[] | undefined; loading?: boolean; error?: unknown; onRetry?: () => void; sort?: string; onSort?: (s: string) => void;
   rowKey: (r: T) => string | number; empty?: ReactNode; onRowClick?: (r: T) => void; selectable?: boolean; selected?: Set<string | number>; onSelect?: (s: Set<string | number>) => void;
 }) {
   if (error) return <ErrorState error={error} onRetry={onRetry} />;
@@ -60,7 +62,7 @@ export function DataTable<T extends Record<string, unknown>>({ columns, rows, lo
               <tr key={k} className={cx("transition hover:bg-royal-50/40", onRowClick && "cursor-pointer")} onClick={() => onRowClick?.(r)}>
                 {selectable && <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label="Select row" checked={!!selected?.has(k)}
                   onChange={(e) => { const s = new Set(selected); if (e.target.checked) s.add(k); else s.delete(k); onSelect?.(s); }} /></td>}
-                {columns.map((c) => <td key={c.key} className={cx("px-4 py-3 align-top", c.hideOnMobile && "hidden md:table-cell", c.className)}>{c.render ? c.render(r) : String(r[c.key] ?? "—")}</td>)}
+                {columns.map((c) => <td key={c.key} className={cx("px-4 py-3 align-top", c.hideOnMobile && "hidden md:table-cell", c.className)}>{c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "—")}</td>)}
               </tr>
             );
           })}

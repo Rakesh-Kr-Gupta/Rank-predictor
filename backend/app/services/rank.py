@@ -29,6 +29,7 @@ from app.models import ExamYearStat, MarksRankPoint, ModelVersion
 MODEL_NAME = "rank-interp"
 MODEL_VERSION = "1.0.0"
 RECENCY_DECAY = 0.6
+MIN_REL_BAND = 0.05
 BANDS = [(1, 1_000), (1_001, 10_000), (10_001, 50_000), (50_001, 200_000), (200_001, 10**9)]
 
 
@@ -150,6 +151,10 @@ def estimate(
     if len(covered) == 1:  # a single year cannot express year-to-year variation
         low *= 0.85
         high *= 1.15
+    # Floor: even perfectly consistent history cannot rule out next-year variation (exam difficulty,
+    # candidate mix). Never report a range narrower than +/-MIN_REL_BAND around the point estimate.
+    low = min(low, point * (1 - MIN_REL_BAND))
+    high = max(high, point * (1 + MIN_REL_BAND))
     spread = high / max(low, 1)
     density = min(p["points_near_score"] for p in covered)
     if len(covered) >= 3 and spread <= 1.35 and density >= 2:

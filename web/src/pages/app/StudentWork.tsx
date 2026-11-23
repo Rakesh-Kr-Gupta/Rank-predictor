@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, Bot, Camera, Copy, Download, FileUp, Mic, Plus, Send, ThumbsDown, ThumbsUp, Trash2, Upload, Volume2 } from "lucide-react";
-import { api, download, openProtected, API_BASE } from "@/lib/api";
+import { api, download, openProtected, apiBase, getAccessToken } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Q } from "@/lib/queries";
 import { Seo } from "@/lib/seo";
@@ -196,8 +196,8 @@ type Doc = { id: number; doc_type: string; filename: string; mime: string; size_
 function uploadWithProgress(form: FormData, onProgress: (p: number) => void): Promise<Doc> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `${API_BASE}/me/documents`);
-    const token = (window as unknown as { __piqAccess?: string }).__piqAccess;
+    xhr.open("POST", `${apiBase()}/me/documents`);
+    const token = getAccessToken();
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
     xhr.onload = () => { const body = JSON.parse(xhr.responseText || "{}"); if (xhr.status < 300) resolve(body); else reject(new Error(body?.error?.message ?? "Upload failed")); };

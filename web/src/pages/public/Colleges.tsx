@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BedDouble, Building2, Heart, MapPin, School } from "lucide-react";
 import { api } from "@/lib/api";
@@ -16,6 +16,7 @@ const DEFAULTS = { page: "1", page_size: "24", sort: "name", q: "", state: "", t
 
 export function SaveButton({ collegeId }: { collegeId: number }) {
   const { user } = useAuth();
+  const loc = useLocation();
   const qc = useQueryClient();
   const toast = useToast();
   const err = useErrorToast();
@@ -26,7 +27,7 @@ export function SaveButton({ collegeId }: { collegeId: number }) {
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["saved"] }); toast("success", isSaved ? "Removed from saved colleges" : "Saved"); },
     onError: (e) => err(e),
   });
-  if (!user) return <ButtonLink size="sm" variant="secondary" to={`/login?next=${encodeURIComponent(location.pathname)}`} icon={<Heart className="h-4 w-4" />}>Save</ButtonLink>;
+  if (!user) return <ButtonLink size="sm" variant="secondary" to={`/login?next=${encodeURIComponent(loc.pathname)}`} icon={<Heart className="h-4 w-4" />}>Save</ButtonLink>;
   if (!user.permissions.includes("portal:student")) return null;
   return <Button size="sm" variant={isSaved ? "outline" : "secondary"} loading={m.isPending} onClick={() => m.mutate()} icon={<Heart className={isSaved ? "h-4 w-4 fill-current" : "h-4 w-4"} />}>{isSaved ? "Saved" : "Save"}</Button>;
 }

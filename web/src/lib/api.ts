@@ -1,8 +1,8 @@
 /** API client: JSON + multipart, bearer auth with single-flight refresh, uniform ApiError. */
-export const API_BASE: string =
-  (typeof window === "undefined" ? (globalThis as { __API_BASE__?: string }).__API_BASE__ : undefined) ??
-  (import.meta.env.VITE_API_URL as string | undefined) ??
-  "/api/v1";
+export function apiBase(): string {
+  return (typeof window === "undefined" ? (globalThis as { __API_BASE__?: string }).__API_BASE__ : undefined) ??
+    (import.meta.env.VITE_API_URL as string | undefined) ?? "/api/v1";
+}
 
 export class ApiError extends Error {
   status: number;
@@ -41,6 +41,7 @@ export function setTokens(t: { access_token: string; refresh_token: string } | n
   listeners.forEach((l) => l());
 }
 export const hasRefreshToken = () => !!storage.get();
+export const getAccessToken = () => accessToken;
 export const onAuthChange = (fn: () => void) => { listeners.add(fn); return () => listeners.delete(fn); };
 
 async function refresh(): Promise<boolean> {
@@ -49,7 +50,7 @@ async function refresh(): Promise<boolean> {
   if (!refreshing) {
     refreshing = (async () => {
       try {
-        const r = await fetch(`${API_BASE}/auth/refresh`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: rt, device: "web" }) });
+        const r = await fetch(`${apiBase()}/auth/refresh`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: rt, device: "web" }) });
         if (!r.ok) { setTokens(null); return false; }
         setTokens(await r.json());
         return true;
@@ -73,7 +74,7 @@ export function qs(query?: Record<string, unknown>): string {
 }
 
 export async function api<T = unknown>(path: string, opts: Opts = {}, retry = true): Promise<T> {
-  if (!accessToken && hasRefreshToken() && retry && !path.startsWith("/auth/")) await refresh();
+  if (!accessToken && hasRefreshToken() && retry && (!path.startsWith("/auth/") || path === "/auth/me" || path.startsWith("/auth/sessions"))) await refresh();
   const headers: Record<string, string> = { ...(opts.headers ?? {}) };
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   let body: BodyInit | undefined;
@@ -81,7 +82,7 @@ export async function api<T = unknown>(path: string, opts: Opts = {}, retry = tr
   else if (opts.body !== undefined) { headers["Content-Type"] = "application/json"; body = JSON.stringify(opts.body); }
   let res: Response;
   try {
-    res = await fetch(`${API_BASE}${path}${qs(opts.query)}`, { method: opts.method ?? (body ? "POST" : "GET"), headers, body, signal: opts.signal });
+    res = await fetch(`${apiBase()}${path}${qs(opts.query)}`, { method: opts.method ?? (body ? "POST" : "GET"), headers, body, signal: opts.signal });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
     throw new ApiError(0, "network_error", "Can't reach the server. Check your connection and try again.");
