@@ -1,0 +1,33 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ink-50 font-sans text-[15px] leading-relaxed text-ink-900; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink-950; }
+  :focus-visible { @apply outline-none ring-2 ring-royal-500 ring-offset-2 ring-offset-white; }
+  ::selection { @apply bg-royal-200 text-ink-950; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border border-ink-200/70 bg-white shadow-card; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-700; }
+  .input { @apply block w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[15px] text-ink-900 shadow-sm placeholder:text-ink-400 transition focus:border-royal-500 focus:outline-none focus:ring-4 focus:ring-royal-500/15 disabled:cursor-not-allowed disabled:bg-ink-50; }
+  .input-error { @apply border-rose-500 focus:border-rose-500 focus:ring-rose-500/15; }
+  .h-section { @apply text-2xl font-extrabold sm:text-3xl; }
+  .muted { @apply text-ink-500; }
+  .link { @apply font-medium text-royal-600 underline-offset-4 hover:underline; }
+  .hero-bg { background: radial-gradient(1200px 500px at 85% -10%, rgba(74,87,232,.25), transparent 60%), radial-gradient(800px 400px at -10% 10%, rgba(242,161,42,.14), transparent 60%), linear-gradient(180deg, #0A0F2C 0%, #111842 100%); }
+  .glass { @apply border border-white/10 bg-white/5 backdrop-blur; }
+  .depth { transform: perspective(1200px) rotateX(4deg) rotateY(-6deg); }
+  .prose-piq h2 { @apply mt-8 text-xl font-bold; } .prose-piq h3 { @apply mt-6 text-lg font-semibold; }
+  .prose-piq p { @apply my-3 text-ink-700; } .prose-piq ul { @apply my-3 list-disc pl-6 text-ink-700; } .prose-piq ol { @apply my-3 list-decimal pl-6 text-ink-700; }
+  .prose-piq a { @apply text-royal-600 underline; } .prose-piq table { @apply my-4 w-full text-sm; } .prose-piq td, .prose-piq th { @apply border border-ink-200 px-2 py-1 text-left; }
+  .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; } .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-ink-200; }
+}
