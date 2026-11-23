@@ -578,6 +578,8 @@ export function SystemPage() {
   const test = useMutation({ mutationFn: (key: string) => api<{ ok: boolean; error: string | null }>(`/admin/integrations/${key}/test`, { method: "POST" }), onSuccess: (r) => { toast(r.ok ? "success" : "error", r.ok ? "Connection OK" : r.error ?? "Failed"); qc.invalidateQueries({ queryKey: ["health"] }); }, onError: (e) => err(e) });
   const run = useMutation({ mutationFn: (kind: string) => api("/admin/jobs/enqueue", { body: { kind } }), onSuccess: () => toast("success", "Queued"), onError: (e) => err(e) });
   const [b, setB] = useState({ title: "", body: "", role: "", channels: ["in_app"], marketing: false });
+  const tn = useMutation({ mutationFn: (channel: string) => api<{ channel: string; status: string; error: string | null }>("/admin/notifications/test", { body: { channel } }),
+    onSuccess: (r) => toast(r.status === "sent" || r.status === "delivered" ? "success" : "error", `${humanize(r.channel)}: ${r.status}${r.error ? ` — ${r.error}` : ""}`), onError: (e) => err(e) });
   const bc = useMutation({ mutationFn: () => api<{ recipients: number }>("/admin/notifications/broadcast", { body: { ...b, role: b.role || null } }), onSuccess: (r) => toast("success", `Sent to ${r.recipients} users`), onError: (e) => err(e) });
   if (q.isLoading) return <PageLoader />;
   if (q.error) return <ErrorState error={q.error} />;
@@ -603,6 +605,9 @@ export function SystemPage() {
           <div className="flex flex-wrap gap-3 sm:col-span-2">{["in_app", "email", "sms", "push", "whatsapp"].map((c) => <Checkbox key={c} label={humanize(c)} checked={b.channels.includes(c)} onChange={(v) => setB({ ...b, channels: v ? [...b.channels, c] : b.channels.filter((x) => x !== c) })} />)}
             <Checkbox label="Marketing (only opted-in users)" checked={b.marketing} onChange={(v) => setB({ ...b, marketing: v })} /></div></div>
         <Button className="mt-4" loading={bc.isPending} disabled={b.title.length < 3 || b.body.length < 3} onClick={() => bc.mutate()}>Send broadcast</Button></Card>
+      <Card className="card-pad mt-6"><h3 className="font-bold">Send a test notification to yourself</h3>
+        <p className="mt-1 text-sm text-ink-500">Delivers immediately on one channel and shows the real result (sent, skipped with the reason, or failed).</p>
+        <div className="mt-3 flex flex-wrap gap-2">{["in_app", "email", "sms", "whatsapp", "push"].map((c) => <Button key={c} size="sm" variant="secondary" loading={tn.isPending && tn.variables === c} onClick={() => tn.mutate(c)}>{humanize(c)}</Button>)}</div></Card>
     </>
   );
 }

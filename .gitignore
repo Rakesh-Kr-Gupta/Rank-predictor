@@ -30,3 +30,9 @@ mobile/ios/Pods/
 # misc
 .DS_Store
 *.zip
+dump.rdb
+# mobile signing / Firebase config (never commit)
+key.properties
+*.keystore
+google-services.json
+GoogleService-Info.plist

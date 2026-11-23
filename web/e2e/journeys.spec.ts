@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { guardCsp } from "./csp";
+
+guardCsp();
 
 const PW = process.env.E2E_PASSWORD ?? "E2e-Passw0rd!";
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.core.audit import snapshot
@@ -13,6 +13,7 @@ from app.models import (
     AIConversation,
     AIMemory,
     AIMessage,
+    AnalyticsEvent,
     AuthSession,
     Booking,
     ChoiceList,
@@ -21,11 +22,18 @@ from app.models import (
     DataRequest,
     GuardianLink,
     Invoice,
+    MentorAssignment,
     Notification,
+    NotificationPreference,
     Order,
+    RankPrediction,
+    Recommendation,
     SavedCollege,
     StudentDocument,
     StudentProfile,
+    StudyPlanItem,
+    Task,
+    TestAttempt,
     Ticket,
     User,
 )
@@ -88,8 +96,14 @@ def erase_user(db: Session, user: User, actor_id: int | None) -> dict:
         files += 1
     for model, col in ((StudentDocument, StudentDocument.user_id), (AIMemory, AIMemory.user_id), (SavedCollege, SavedCollege.user_id),
                        (ChoiceList, ChoiceList.user_id), (CounsellingCase, CounsellingCase.user_id), (AuthSession, AuthSession.user_id),
-                       (Notification, Notification.user_id), (GuardianLink, GuardianLink.student_id), (GuardianLink, GuardianLink.guardian_id)):
+                       (Notification, Notification.user_id), (GuardianLink, GuardianLink.student_id), (GuardianLink, GuardianLink.guardian_id),
+                       (NotificationPreference, NotificationPreference.user_id), (Task, Task.user_id), (TestAttempt, TestAttempt.user_id),
+                       (StudyPlanItem, StudyPlanItem.user_id), (Recommendation, Recommendation.student_id),
+                       (MentorAssignment, MentorAssignment.student_id), (Ticket, Ticket.user_id)):  # ticket messages cascade
         db.execute(delete(model).where(col == user.id))
+    # Aggregate statistics keep their counts but lose the link to the person.
+    db.execute(update(AnalyticsEvent).where(AnalyticsEvent.user_id == user.id).values(user_id=None))
+    db.execute(update(RankPrediction).where(RankPrediction.user_id == user.id).values(user_id=None))
     for conv in db.scalars(select(AIConversation).where(AIConversation.user_id == user.id)):
         db.delete(conv)
     prof = db.get(StudentProfile, user.id)

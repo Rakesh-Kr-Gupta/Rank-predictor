@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { guardCsp } from "./csp";
+
+guardCsp();
 
 test("mobile: responsive nav, no horizontal scroll, login and dashboard", async ({ page }) => {
   await page.goto("/");

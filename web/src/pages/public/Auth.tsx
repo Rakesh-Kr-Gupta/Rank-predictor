@@ -7,6 +7,7 @@ import { Seo } from "@/lib/seo";
 import { Button, Checkbox, Input, Select, Tabs } from "@/components/ui/core";
 import { Alert, useErrorToast, useToast } from "@/components/ui/feedback";
 import { Logo } from "@/components/layout/Logo";
+import { safeNext } from "@/lib/format";
 
 function AuthCard({ title, subtitle, children, path }: { title: string; subtitle: string; children: ReactNode; path: string }) {
   return (
@@ -20,9 +21,6 @@ function AuthCard({ title, subtitle, children, path }: { title: string; subtitle
   );
 }
 
-function safeNext(next: string | null): string | null {
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !/[\u0000-\u001f]/.test(next) ? next : null;
-}
 
 export function LoginPage() {
   const { loginPassword, loginOtp, completeMfa } = useAuth();

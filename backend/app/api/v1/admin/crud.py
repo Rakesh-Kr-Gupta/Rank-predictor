@@ -147,6 +147,8 @@ RESOURCES: dict[str, Resource] = {r.name: r for r in [
              allow_create=False, allow_delete=False, group="Finance"),
     Resource("invoices", M.Invoice, "Invoices & credit notes", "finance:read", None, ("number",), ("financial_year", "kind", "user_id"),
              ("id", "number", "kind", "financial_year", "user_id", "issued_at"), allow_create=False, allow_delete=False, group="Finance"),
+    Resource("webhook_events", M.WebhookEvent, "Payment webhook events", "finance:read", None, ("event_id", "event_type"), ("provider", "signature_valid", "event_type"),
+             ("id", "provider", "event_type", "signature_valid", "processed_at", "error", "created_at"), hidden={"payload"}, allow_create=False, allow_delete=False, group="Finance"),
     Resource("refunds", M.Refund, "Refunds", "finance:read", None, ("reason",), ("status", "order_id"), ("id", "order_id", "amount_paise", "status", "created_at"),
              allow_create=False, allow_delete=False, group="Finance"),
     Resource("subscriptions", M.Subscription, "Subscriptions", "finance:read", "finance:write", (), ("status", "plan_id", "user_id", "org_id"),

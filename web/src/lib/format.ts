@@ -21,3 +21,8 @@ export const CLASS_STYLE: Record<string, string> = {
   insufficient_data: "bg-ink-100 text-ink-500 ring-ink-300/40",
   unlikely: "bg-ink-100 text-ink-500 ring-ink-300/40",
 };
+
+/** Post-login redirect target: same-site relative paths only (blocks //evil.com, \\evil.com, control chars). */
+export function safeNext(next: string | null): string | null {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") && !/[\u0000-\u001f]/.test(next) ? next : null;
+}

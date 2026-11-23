@@ -1,6 +1,8 @@
 """FastAPI dependencies: DB session, current user, permission guards, rate-limit guards."""
 from __future__ import annotations
 
+import ipaddress
+from functools import lru_cache
 from collections.abc import Callable
 
 import jwt
@@ -19,12 +21,35 @@ from app.models import User
 bearer = HTTPBearer(auto_error=False)
 
 
+@lru_cache(maxsize=1)
+def _trusted_networks() -> tuple:
+    nets = []
+    for part in settings.trusted_proxies.split(","):
+        part = part.strip()
+        if part:
+            try:
+                nets.append(ipaddress.ip_network(part, strict=False))
+            except ValueError:
+                pass
+    return tuple(nets)
+
+
+def _is_trusted_peer(host: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return any(ip in n for n in _trusted_networks())
+
+
 def client_ip(request: Request) -> str:
-    # Trust X-Forwarded-For only behind our reverse proxy (first hop set by nginx).
+    """Client address for rate limiting/audit. X-Forwarded-For is honoured only when the direct peer is a
+    trusted reverse proxy (nginx overwrites it with $remote_addr), so clients can't spoof it to dodge limits."""
+    peer = request.client.host if request.client else "unknown"
     fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    if fwd and _is_trusted_peer(peer):
+        return fwd.split(",")[0].strip()[:64]
+    return peer
 
 
 def _load_user(db: Session, token: str) -> User:

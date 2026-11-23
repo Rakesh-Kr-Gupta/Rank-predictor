@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { renderMarkdown } from "./markdown";
-import { inr, humanize, qsSafe } from "./testables";
+import { inr, humanize, qsSafe, safeNext } from "./testables";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 describe("markdown renderer", () => {
@@ -42,5 +42,12 @@ describe("ErrorBoundary", () => {
     render(<ErrorBoundary><Boom /></ErrorBoundary>);
     expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong");
     spy.mockRestore();
+  });
+});
+
+describe("post-login redirect", () => {
+  it("allows same-site paths only", () => {
+    expect(safeNext("/app/documents?x=1")).toBe("/app/documents?x=1");
+    for (const bad of ["//evil.com", "https://evil.com", "/\\evil.com", "\\evil.com", "/ok\u0000", "javascript:alert(1)", null]) expect(safeNext(bad)).toBeNull();
   });
 });

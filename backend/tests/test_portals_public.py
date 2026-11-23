@@ -161,6 +161,8 @@ def test_dpdp_export_erasure_and_consent(client, db, student):
     jobs.drain(db)
     data = client.get(f"/api/v1/me/privacy/requests/{req['id']}/download", headers=h).json()
     assert data["account"]["email"] == student.email and "password_hash" not in data["account"]
+    client.post("/api/v1/public/rank/predict", headers=h, json={"marks": 500})
+    assert client.post("/api/v1/me/tickets", headers=h, json={"subject": "Personal question", "body": "My phone is 98xxxxxx"}).status_code == 201
     er = client.post("/api/v1/me/privacy/requests", headers=h, json={"request_type": "erasure", "details": "delete me"}).json()
     dpo = make_user(db, "support_admin", email="dpo@example.com")
     out = client.post(f"/api/v1/admin/data-requests/{er['id']}/process", headers=auth(dpo), json={"action": "erase"}).json()
@@ -170,6 +172,9 @@ def test_dpdp_export_erasure_and_consent(client, db, student):
     assert u.email is None and u.full_name == "Deleted user" and db.get(StudentProfile, student.id) is None
     assert client.get("/api/v1/auth/me", headers=h).status_code in (401, 403)
     assert db.query(DataRequest).count() == 2
+    from app.models import RankPrediction, Ticket
+    assert db.query(Ticket).filter_by(user_id=student.id).count() == 0
+    assert db.query(RankPrediction).filter_by(user_id=student.id).count() == 0
 
 
 def test_admin_dashboard_and_health_are_live(client, db, admin, student):
@@ -181,3 +186,23 @@ def test_admin_dashboard_and_health_are_live(client, db, admin, student):
     assert any(i["key"] == "smtp" and i["status"] == "not_configured" for i in h["integrations"])
     m = client.get("/api/v1/metrics").text
     assert "app_http_requests_total" in m
+
+
+def test_forwarded_for_only_trusted_from_proxy():
+    from starlette.requests import Request as SReq
+
+    from app.core.deps import client_ip
+
+    def req(peer):
+        return SReq({"type": "http", "headers": [(b"x-forwarded-for", b"203.0.113.9")], "client": (peer, 1234)})
+
+    assert client_ip(req("127.0.0.1")) == "203.0.113.9"   # behind our nginx
+    assert client_ip(req("198.51.100.7")) == "198.51.100.7"  # direct public client can't spoof
+
+
+def test_admin_test_notification_reports_real_status(client, db, admin):
+    h = auth(admin)
+    r = client.post("/api/v1/admin/notifications/test", headers=h, json={"channel": "in_app"}).json()
+    assert r["status"] == "delivered"
+    r = client.post("/api/v1/admin/notifications/test", headers=h, json={"channel": "email"}).json()
+    assert r["status"] == "skipped" and "SMTP" in r["error"]  # no provider configured in tests: never reported as sent

@@ -195,3 +195,17 @@ def test_data_completeness_reports_missing_not_fabricated(client, db, admin):
     rep = client.get("/api/v1/admin/reports/data-completeness", headers=auth(admin)).json()
     assert len(rep["datasets"]["cutoffs"]["missing_years_last_15"]) == 16
     assert "Maharashtra" not in rep["states_without_colleges"] and "Kerala" in rep["states_without_colleges"]
+
+
+def test_college_resolver_alt_names_and_suggestions(db):
+    import pytest
+
+    from app.services.importer import RefResolver
+
+    c = _college(db, code="ALT1", name="Government Medical College Nagpur")
+    c.alt_names = ["GMC Nagpur"]
+    db.flush()
+    r = RefResolver(db)
+    assert r.resolve("college", "gmc nagpur") == c.id
+    with pytest.raises(ValueError, match="did you mean: Government Medical College Nagpur"):
+        r.resolve("college", "Government Medical Colege Nagpur")

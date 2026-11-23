@@ -1,0 +1,129 @@
+# Final testing report
+
+- **Date:** 2026-11-23.
+- **Environment:** Linux container (4 vCPU), PostgreSQL 16.10 + pgvector, Redis 7, Python 3.13, Node 22, Flutter 3.50.1, Chromium (Playwright).
+
+## Summary
+
+| Suite | Result | Command |
+|---|---|---|
+| Backend unit + integration + security (pytest) | **73 / 73 passed** | `cd backend && pytest -q` |
+| Backend lint (ruff) | clean | `ruff check app tests` |
+| Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
+| Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |
+| Web type-check (tsc) | clean | `npm run typecheck` |
+| Web unit tests (Vitest) | **7 / 7 passed** | `npm test` |
+| Web production build + SSR prerender | 38 pages, 0 data errors, sitemap 38 URLs | `npm run build` |
+| npm dependency audit | **0 vulnerabilities** | `npm audit` |
+| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
+| Flutter static analysis | no issues | `flutter analyze` |
+| Flutter widget + client tests | **5 / 5 passed** | `flutter test` |
+| Load test (Locust, 300 users, 2 min) | **24,897 requests, 0 failures, p95 170 ms, 209 req/s** | see [Load test](#load-test) |
+| Encrypted backup → restore | row counts identical after restore | see [Backup / restore](#backup--restore) |
+
+> The E2E and load tests run against an isolated database loaded with **synthetic fixtures** (`scripts/load_e2e_fixtures.py`: "Test Medical College 0–7", made-up numbers, refuses non-test databases). These records exist only to exercise the software. They are not admission data and are never shipped.
+
+## Backend tests (73)
+
+| File | Tests | Covers |
+|---|---|---|
+| `test_auth_security.py` | 17 | Registration and consent, password policy, Argon2, login lockout (423), refresh rotation and **reuse detection**, token-version revocation, OTP hashing/expiry/limits, TOTP MFA, session list/revoke, RBAC denials, rate limiting |
+| `test_engines.py` | 12 | Rank curve monotonicity, normalisation, leave-one-year-out evaluation, **no extrapolation**, insufficient-data path; eligibility rules (domicile, category, PwD, percentile); classification; choice strategies, validation, simulation |
+| `test_import_admin.py` | 11 | CSV/XLSX/JSON/ZIP/PDF-table imports, mapping, validation errors CSV, dedupe/upsert, **rollback**, imports can't self-publish, verify-before-publish, generic admin CRUD + history + restore, college alias matching and "did you mean" |
+| `test_billing.py` | 10 | GST split (CGST+SGST vs IGST), coupons, checkout **signature verification** (forged rejected), idempotency, webhook signature + de-duplication + amount check, invoice numbering per FY, refunds and credit notes, referrals and fraud flags, commissions |
+| `test_docs_ai_jobs.py` | 9 | Upload type sniffing (extension mismatch), **active PDF rejected**, EXIF strip, OCR cross-checks, never auto-verified; AI mentor tool permissions, data-only fallback, quotas; job retry/backoff/dead-letter/reaper |
+| `test_portals_public.py` | 14 | Public endpoints (published+verified only), parent guardian scopes, mentor and counsellor isolation, **DPDP export, consent withdrawal and erasure** (incl. tickets, predictions), admin dashboard live figures, health/ready, forwarded-IP spoofing blocked, admin test notification reports real status |
+
+## End-to-end journeys (Playwright, 12)
+
+The E2E suite runs against the production build served by nginx, using the repository's `nginx.conf` and security headers (strict CSP). Every test fails if the browser logs a CSP violation.
+
+1. Home → rank predictor → admission analysis (anonymous).
+2. College finder: filters, URL-driven pagination, detail page, compare.
+3. Cutoff explorer: server-side filters and sort.
+4. SEO: prerendered HTML has a unique title, canonical and JSON-LD; sitemap and robots.
+5. Contact form validation and submit.
+6. 404 page.
+7. Student journey: login, profile, save college, choice list, counselling tracker, AI mentor, logout.
+8. Document upload with validation.
+9. RBAC: student cannot open admin.
+10. Admin: CSV import → validate → import → verify → publish → export.
+11. Parent requests access; counsellor portal opens.
+12. Mobile viewport (Pixel 7): responsive navigation, no horizontal scroll, login and dashboard.
+
+**Stability:** run three consecutive times through nginx with no failures or flakes, plus a final run after the last changes.
+
+## Load test
+
+`infra/loadtest/locustfile.py`, run headless:
+
+- 300 users, ramp 30/s, 120 s.
+- 4:1 anonymous visitors to signed-in students.
+- Each simulated user sends its own client address, as nginx would.
+- API: uvicorn with 4 workers on the same 4-vCPU container as Postgres, Redis and the load generator, so these are conservative numbers.
+
+| Endpoint | Requests | Failures | p50 ms | p95 ms | p99 ms | req/s |
+|---|---|---|---|---|---|---|
+| GET /public/colleges (search) | 6,519 | 0 | 18 | 150 | 350 | 54.7 |
+| GET /public/colleges/:slug | 4,992 | 0 | 25 | 160 | 300 | 41.9 |
+| GET /public/cutoffs | 3,313 | 0 | 20 | 150 | 340 | 27.8 |
+| POST /public/rank/predict | 3,253 | 0 | 24 | 160 | 390 | 27.3 |
+| POST /public/eligibility/analyse | 1,697 | 0 | 32 | 180 | 460 | 14.2 |
+| GET /public/reference | 1,723 | 0 | 17 | 120 | 300 | 14.4 |
+| GET /me/dashboard | 1,634 | 0 | 51 | 310 | 570 | 13.7 |
+| GET /me/notifications | 1,169 | 0 | 16 | 140 | 310 | 9.8 |
+| GET /me/profile | 537 | 0 | 14 | 140 | 310 | 4.5 |
+| POST /auth/login (Argon2, by design slow) | 60 | 0 | 470 | 690 | 700 | 0.5 |
+| **Total** | **24,897** | **0 (0.00%)** | **23** | **170** | **400** | **208.8** |
+
+**Finding fixed during load testing:**
+
+- The first run, with all users on one IP, showed per-endpoint limits (30/min for rank and eligibility) firing as designed.
+- While investigating, I found the API trusted `X-Forwarded-For` from any client, which would let anyone bypass rate limits by spoofing the header.
+- Fix: the header is now honoured only from `TRUSTED_PROXIES` (`app/core/deps.py`). A regression test was added, and uvicorn's blanket `--forwarded-allow-ips *` was removed.
+
+**Capacity note.**
+
+- **Measured:** about 200 req/s (roughly 2,000 to 3,000 concurrent browsing users) on a single small box with p95 under 200 ms.
+- **For result-day peaks:**
+  - Put a CDN in front of the prerendered public pages.
+  - Run 2+ API replicas behind the load balancer and use PgBouncer.
+  - Re-run this test against staging with production-size data.
+
+## Backup / restore
+
+- **Run:** `infra/backup/backup.sh` (AES-256 + PBKDF2, SHA-256 checksum, passphrase from file), then `restore.sh` into a fresh database with the checksum verified first.
+- **Result:** row counts identical, `cutoffs` 204 = 204 and `users` 6 = 6.
+
+## Security checks performed
+
+- **Headers:** CSP, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy are present on every nginx location, including cached assets. This was a bug found and fixed: a location-level `add_header` silently dropped the inherited headers.
+- **Internal endpoints:** `/api/v1/metrics` is restricted to private networks at nginx. API docs are disabled in production.
+- **Secrets:** no real secrets, `.env` files or keystores in the repository or the ZIP. Only `.env.example`, with empty values.
+- See [SECURITY.md](SECURITY.md) for the full control list and the DPDP mapping.
+
+## Screenshots
+
+Captured at 1440×900 (and Pixel 7) from the production build through nginx. Data shown is the synthetic test fixture.
+
+| | |
+|---|---|
+| ![Home](screenshots/01-home.png) Home | ![Rank predictor](screenshots/02-rank-predictor.png) Rank predictor: range, confidence, sources, disclaimer |
+| ![Admission analysis](screenshots/03-admission-analysis.png) Admission analysis | ![College finder](screenshots/04-college-finder.png) College finder |
+| ![College detail](screenshots/05-college-detail.png) College detail with cutoff history | ![Pricing](screenshots/06-pricing.png) Plans |
+| ![Student dashboard](screenshots/07-student-dashboard.png) Student dashboard | ![Choice lists](screenshots/08-choice-lists.png) Choice filling |
+| ![Documents](screenshots/09-documents.png) Documents | ![AI mentor](screenshots/10-ai-mentor.png) AI mentor (data-only mode, no API key in test) |
+| ![Admin](screenshots/11-admin-dashboard.png) Admin overview (live DB figures) | ![Imports](screenshots/12-admin-imports.png) Import centre |
+| ![Mobile web](screenshots/13-mobile-web-home.png) Mobile web | |
+
+## Not tested here, and why
+
+| Item | Reason | How to verify |
+|---|---|---|
+| Real admission data accuracy | No official data was imported: the official portals are unreachable from this build environment, and fabricating data is prohibited | Import via the Import Centre, verify, then run `train-rank-model` and check the methodology page's evaluation metrics |
+| Live Razorpay payment | No merchant keys. Signature, webhook and invoice logic are covered by tests using Razorpay's documented HMAC scheme | Test-mode keys → complete a test payment and refund |
+| Live SMS / email / WhatsApp / push delivery | No provider credentials. Tests confirm these are recorded as `skipped` with the reason, never as sent | Admin → System & integrations → Send a test notification to yourself |
+| Claude-generated answers | No API key in the test environment. The tool loop, permissions and data-only fallback are tested | Set `ANTHROPIC_API_KEY`, ask the AI mentor, check the citations |
+| Android APK / iOS build on this machine | `dl.google.com` (Android SDK) is blocked here, and iOS needs macOS/Xcode. Flutter analyze and tests pass; CI (`.github/workflows/ci.yml`) builds the APK and an unsigned iOS build | GitHub Actions run, or `flutter build apk` locally |
+| ClamAV scanning | Daemon not running in tests. The integration is coded and the absence is reported | `docker compose --profile security up -d clamav` |
+| Cross-browser (Firefox, Safari) | Only Chromium is installed | Add `firefox` and `webkit` projects to `playwright.config.ts` |

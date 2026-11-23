@@ -820,6 +820,27 @@ def broadcast(body: BroadcastIn, user: User = Depends(require("notifications:man
     return {"recipients": n}
 
 
+class TestNotificationIn(BaseModel):
+    channel: str = Field(pattern="^(in_app|email|sms|whatsapp|push)$")
+
+
+@router.post("/notifications/test")
+def test_notification(body: TestNotificationIn, user: User = Depends(require("notifications:manage")), db: Session = Depends(get_db)):
+    """Send a test message to the signed-in admin on one channel, synchronously, and report the real outcome."""
+    from app.services.notifications import deliver
+
+    created = notify(db, user, "integration_test", {}, channels=(body.channel,), title="PraveshIQ test notification",
+                     body="This is a test message from the PraveshIQ admin panel.", dedupe_key=f"test:{user.id}:{body.channel}:{int(time.time())}")
+    if not created:
+        raise AppError("Could not create the test notification.", code="not_created")
+    n = created[0]
+    if n.status == "queued":
+        n = deliver(db, n.id)
+    audit(db, "notification.test", actor_id=user.id, data={"channel": body.channel, "status": n.status})
+    db.commit()
+    return {"channel": body.channel, "status": n.status, "error": n.error, "provider_message_id": n.provider_message_id}
+
+
 @router.post("/jobs/{jid}/retry")
 def retry_job(jid: int, user: User = Depends(require("system:manage")), db: Session = Depends(get_db)):
     j = db.get(Job, jid)

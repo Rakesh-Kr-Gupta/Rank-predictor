@@ -7,6 +7,7 @@ Large files are processed by the background worker in batches with progress upda
 from __future__ import annotations
 
 import csv
+import difflib
 import io
 import json
 import re
@@ -356,15 +357,21 @@ class RefResolver:
                 m[_norm(a.code)] = a.code
                 m[_norm(a.name)] = a.code
         elif kind == "college":
-            for cid, code, name, slug, state in self.db.execute(
-                select(College.id, College.official_code, College.name, College.slug, College.state_code).where(College.deleted_at.is_(None))
+            names: dict[str, str] = {}
+            for cid, code, name, slug, state, alts in self.db.execute(
+                select(College.id, College.official_code, College.name, College.slug, College.state_code, College.alt_names)
+                .where(College.deleted_at.is_(None))
             ):
                 if code:
                     m[_norm(code)] = cid
                 m[_norm(slug)] = cid
                 m.setdefault(_norm(name), cid)
                 m[_norm(f"{name} {state}")] = cid
+                for alt in alts or []:  # official spellings vary between authorities' documents
+                    m.setdefault(_norm(alt), cid)
                 m[str(cid)] = cid
+                names.setdefault(_norm(name), name)
+            self.college_names = names
         self.cache[kind] = m
         return m
 
@@ -375,7 +382,12 @@ class RefResolver:
         if hit is None and kind == "college" and str(value).isdigit():
             hit = self._load(kind).get(str(value))
         if hit is None:
-            raise ValueError(f"unknown {kind} '{value}'")
+            hint = ""
+            if kind == "college":
+                close = difflib.get_close_matches(_norm(str(value)), list(getattr(self, "college_names", {})), n=3, cutoff=0.75)
+                if close:
+                    hint = " — did you mean: " + "; ".join(self.college_names[c] for c in close) + " (add the spelling to the college's alt_names to match automatically)"
+            raise ValueError(f"unknown {kind} '{value}'{hint}")
         return hit
 
 

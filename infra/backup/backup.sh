@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Encrypted PostgreSQL + file-storage backup with retention.
-#   DATABASE_URL=postgresql://user:pass@host:5432/db BACKUP_PASSPHRASE=... ./backup.sh
+#   DATABASE_URL=postgresql://user:pass@host:5432/db BACKUP_PASSPHRASE=... (or BACKUP_PASSPHRASE_FILE=/root/.piq_backup_pass) ./backup.sh
 # Schedule daily via cron/systemd timer; also enable continuous WAL archiving / managed PITR in production.
 set -euo pipefail
 : "${DATABASE_URL:?DATABASE_URL required}"
+if [ -n "${BACKUP_PASSPHRASE_FILE:-}" ]; then BACKUP_PASSPHRASE="$(cat "$BACKUP_PASSPHRASE_FILE")"; export BACKUP_PASSPHRASE; fi  # preferred for cron
 : "${BACKUP_PASSPHRASE:?BACKUP_PASSPHRASE required (backups are always encrypted)}"
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/praveshiq}"
 RETENTION="${BACKUP_RETENTION_DAYS:-30}"

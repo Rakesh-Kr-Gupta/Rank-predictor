@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
 
     # --- Rate limiting ---
+    # Peers whose X-Forwarded-For header is trusted (the reverse proxy). Comma-separated IPs/CIDRs.
+    trusted_proxies: str = "127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     rate_limit_default: str = "120/minute"
     rate_limit_auth: str = "10/minute"
     rate_limit_ai: str = "20/minute"
