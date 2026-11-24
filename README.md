@@ -58,6 +58,7 @@ Full instructions: [docs/SETUP.md](docs/SETUP.md) (development without Docker, m
 | [docs/SECURITY.md](docs/SECURITY.md) | Security controls, DPDP compliance, incident response |
 | [docs/EXTERNAL_DEPENDENCIES.md](docs/EXTERNAL_DEPENDENCIES.md) | Every credential / paid service and what happens without it |
 | [docs/BRANDING.md](docs/BRANDING.md) | Logo, colours, typography, voice |
+| [docs/PRODUCT_GUIDE.md](docs/PRODUCT_GUIDE.md) | Non-technical product guide in Hinglish: features, users, revenue, admin, launch steps |
 | [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md) | Final test report with results, load test, screenshots, limitations |
 
 ## Disclaimer built into the product
