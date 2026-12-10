@@ -84,6 +84,7 @@ class ProfileIn(BaseModel):
     nationality: str | None = Field(None, pattern="^(indian|oci|pio|foreign)$")
     domicile_state: str | None = Field(None, max_length=4)
     category_code: str | None = Field(None, max_length=20)
+    state_category_code: str | None = Field(None, max_length=20)
     is_pwd: bool | None = None
     board: str | None = Field(None, max_length=60)
     class12_year: int | None = Field(None, ge=1990, le=2100)

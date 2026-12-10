@@ -46,6 +46,7 @@ class StudentInput:
     rank: int | None = None
     rank_is_estimate: bool = False
     category_code: str = "GEN"
+    state_category_code: str | None = None  # e.g. BR_EBC, HR_BCA: state reservation list (state counselling only)
     is_pwd: bool = False
     domicile_state: str | None = None
     nationality: str = "indian"
@@ -110,6 +111,9 @@ def _rule_check(db: Session, s: StudentInput, rule: EligibilityRule) -> dict:
     return {**base, "status": "info", "message": p.get("text") or rule.description}
 
 
+RESTRICTED_QUOTAS = ("NRI", "MINORITY")
+
+
 def _base(code: str) -> str:
     return code.replace("_PWD", "")
 
@@ -123,6 +127,8 @@ def seat_categories(s: StudentInput) -> list[str]:
     """Seat categories the student can compete in: own reserved category, open (GEN), and PwD variants."""
     b = _base(s.category_code)
     cats = [b]
+    if s.state_category_code and _base(s.state_category_code) not in cats:
+        cats.append(_base(s.state_category_code))
     if b != "GEN":
         cats.append("GEN")
     if s.is_pwd:
@@ -189,6 +195,13 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
     )
     if s.quotas:
         stmt = stmt.where(Cutoff.quota_code.in_(s.quotas))
+    else:
+        # Quotas with a personal eligibility condition are shown only when asked for: NRI seats need NRI status or
+        # sponsorship, minority seats need membership of the institution's community.
+        restricted = set(RESTRICTED_QUOTAS)
+        if s.nationality in ("oci", "pio", "foreign", "nri"):
+            restricted.discard("NRI")
+        stmt = stmt.where(Cutoff.quota_code.not_in(restricted))
     rows = db.scalars(stmt).all()
 
     # final closing rank per (college, authority, quota, category, year) = closing of the last round recorded
@@ -227,6 +240,8 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         reasons, concerns = [], []
         q = quotas.get(quota)
         a = authorities.get(auth)
+        if s.state_category_code and cat == _base(s.state_category_code) and a and a.state_code and s.domicile_state != a.state_code:
+            continue  # a state reservation list applies only to that state's own domicile candidates
         if q and q.requires_domicile:
             auth_state = a.state_code if a else None
             if not s.domicile_state:
@@ -278,7 +293,8 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         if prev is None or CLASS_ORDER.index(cls) < CLASS_ORDER.index(prev["classification"]):
             best[key] = option
 
-    options = sorted(best.values(), key=lambda o: (CLASS_ORDER.index(o["classification"]), -o["median_margin"]))[:limit]
+    # within a class, the most competitive (lowest closing rank) seat first: the best realistic options lead the list
+    options = sorted(best.values(), key=lambda o: (CLASS_ORDER.index(o["classification"]), o["history"][0]["closing_rank"]))[:limit]
     summary = defaultdict(int)
     for o in options:
         summary[o["classification"]] += 1

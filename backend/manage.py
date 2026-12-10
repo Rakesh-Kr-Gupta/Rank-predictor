@@ -5,6 +5,7 @@
     python manage.py run-jobs                   # drain the job queue once (cron-friendly)
     python manage.py train-rank-model --exam NEET_UG
     python manage.py check-config
+    python manage.py load-official-data --dir ../data/official [--verify-by reviewer@example.com]
 """
 from __future__ import annotations
 
@@ -31,6 +32,10 @@ def main() -> int:
     t = sub.add_parser("train-rank-model")
     t.add_argument("--exam", default="NEET_UG")
     sub.add_parser("check-config")
+    ld = sub.add_parser("load-official-data", help="import data/official/* through the Import Centre pipeline")
+    ld.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "official"))
+    ld.add_argument("--verify-by", help="email of the reviewer (needs data:verify + data:publish) who checked the files against the sources")
+    ld.add_argument("--only", nargs="*", help="limit to these manifest file names")
     args = ap.parse_args()
 
     from app import models as M
@@ -63,6 +68,25 @@ def main() -> int:
             mv = train(db, args.exam)
             db.commit()
             print(mv.metrics if mv else "no published data")
+        elif args.cmd == "load-official-data":
+            import json
+            from pathlib import Path
+
+            from app.services.official_data import LoadError, load_dir
+            from app.services.rank import train
+
+            try:
+                report = load_dir(db, Path(args.dir), verify_by=args.verify_by, only=args.only)
+            except LoadError as exc:
+                print("error:", exc)
+                return 1
+            print(json.dumps(report, indent=2))
+            if args.verify_by:
+                mv = train(db, "NEET_UG")
+                db.commit()
+                print("rank model:", mv.metrics if mv else "no published marks-vs-rank data")
+            else:
+                print("Imported as unverified drafts. Verify and publish them in Admin, or re-run with --verify-by.")
         elif args.cmd == "check-config":
             probs = settings.validate_for_production()
             print("environment:", settings.environment)

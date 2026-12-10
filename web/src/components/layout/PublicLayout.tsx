@@ -53,7 +53,7 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
-      <header className="sticky top-0 z-30 border-b border-ink-200/60 bg-white/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-ink-200/60 bg-white/85 backdrop-blur print:hidden">
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -104,7 +104,7 @@ function Footer() {
     ["Legal", [["/privacy", "Privacy policy"], ["/terms", "Terms of use"], ["/refund-policy", "Refund policy"]]],
   ];
   return (
-    <footer className="mt-16 border-t border-ink-200/70 bg-white">
+    <footer className="mt-16 border-t border-ink-200/70 bg-white print:hidden">
       <div className="container-x grid gap-10 py-12 md:grid-cols-6">
         <div className="md:col-span-2">
           <Logo />

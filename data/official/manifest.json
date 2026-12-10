@@ -1,0 +1,216 @@
+{
+  "files": [
+    {
+      "file": "nta_exam_stats.csv",
+      "dataset": "exam_stats",
+      "order": 10,
+      "rows": 8,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "NTA — Key Data Points of NEET (UG) over the years (16 Jul 2026)",
+        "publisher": "National Testing Agency",
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/202607161539405935.pdf",
+        "reliability": "official",
+        "doc_kind": "result",
+        "sha256": null,
+        "data_year": null
+      }
+    },
+    {
+      "file": "nta_qualifying_cutoffs_2019.csv",
+      "dataset": "qualifying_cutoffs",
+      "order": 11,
+      "rows": 8,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "PIB press release — NEET (UG) 2019 result (05 Jun 2019)",
+        "publisher": "Press Information Bureau / NTA",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1573491",
+        "reliability": "official",
+        "doc_kind": "result",
+        "sha256": null,
+        "data_year": 2019
+      }
+    },
+    {
+      "file": "nta_qualifying_cutoffs_2020_2021.csv",
+      "dataset": "qualifying_cutoffs",
+      "order": 11,
+      "rows": 20,
+      "years": [
+        2020,
+        2021
+      ],
+      "source": {
+        "title": "NTA press release — NEET (UG) 2021 result (01 Nov 2021)",
+        "publisher": "National Testing Agency",
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2022/02/2022021689.pdf",
+        "reliability": "official",
+        "doc_kind": "result",
+        "sha256": null,
+        "data_year": 2021
+      }
+    },
+    {
+      "file": "nta_qualifying_cutoffs_2022_2023.csv",
+      "dataset": "qualifying_cutoffs",
+      "order": 11,
+      "rows": 20,
+      "years": [
+        2022,
+        2023
+      ],
+      "source": {
+        "title": "NTA press release — NEET (UG) 2023 result (13 Jun 2023), copy hosted by medicaldialogues.in",
+        "publisher": "National Testing Agency (copy via medicaldialogues.in)",
+        "url": "https://medicaldialogues.in/pdf_upload/neet-ug-2023-results-211822.pdf",
+        "reliability": "secondary",
+        "doc_kind": "result",
+        "sha256": null,
+        "data_year": 2023
+      }
+    },
+    {
+      "file": "nta_qualifying_cutoffs_2024_2026.csv",
+      "dataset": "qualifying_cutoffs",
+      "order": 11,
+      "rows": 30,
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "NTA — Key Data Points of NEET (UG) over the years (16 Jul 2026)",
+        "publisher": "National Testing Agency",
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/202607161539405935.pdf",
+        "reliability": "official",
+        "doc_kind": "result",
+        "sha256": null,
+        "data_year": 2026
+      }
+    },
+    {
+      "file": "br_2024_colleges.csv",
+      "dataset": "colleges",
+      "order": 20,
+      "rows": 29,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Bihar UGMAC 2024 — final admitted candidates list (UGMAC2024_FS_ADCL)",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6b083c01d9056575f2b1a60685233e0862f50e13eaac84ba92d77d8e0d02dd56",
+        "data_year": 2024,
+        "note": "Converted from a .docx copy (received via Google Drive, not fetched from bceceboard.bihar.gov.in). Verify against the original PDF before publishing."
+      }
+    },
+    {
+      "file": "hr_2024_colleges.csv",
+      "dataset": "colleges",
+      "order": 20,
+      "rows": 21,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana NEET UG 2024 — Round 2 seat allotment result (with Round 1 status)",
+        "publisher": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ca7843b5ab53313e3b0c5d5ec1cfeb73399b18f4c0dd51f634364f572f71fd86",
+        "data_year": 2024,
+        "note": "Converted from a .docx copy of the published allotment list (received via Google Drive, not fetched from uhsr.ac.in). Verify against the original PDF on uhsr.ac.in before publishing."
+      }
+    },
+    {
+      "file": "br_2024_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 30,
+      "rows": 132,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Bihar UGMAC 2024 — final admitted candidates list (UGMAC2024_FS_ADCL)",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6b083c01d9056575f2b1a60685233e0862f50e13eaac84ba92d77d8e0d02dd56",
+        "data_year": 2024,
+        "note": "Converted from a .docx copy (received via Google Drive, not fetched from bceceboard.bihar.gov.in). Verify against the original PDF before publishing."
+      },
+      "seats_counted": 3249,
+      "excluded": {
+        "seat_type:FEMALE SEAT": 751,
+        "category:DQ": 116,
+        "category:MM": 171,
+        "category:SM": 47
+      },
+      "notes": "Round FINAL = seats held in the final admitted list. Female-reserved seats and the DQ/MM/SM labels are excluded."
+    },
+    {
+      "file": "hr_2024_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 30,
+      "rows": 250,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana NEET UG 2024 — Round 2 seat allotment result (with Round 1 status)",
+        "publisher": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ca7843b5ab53313e3b0c5d5ec1cfeb73399b18f4c0dd51f634364f572f71fd86",
+        "data_year": 2024,
+        "note": "Converted from a .docx copy of the published allotment list (received via Google Drive, not fetched from uhsr.ac.in). Verify against the original PDF on uhsr.ac.in before publishing."
+      },
+      "seats_counted": 2213,
+      "excluded": {
+        "category:SC_ESM_FF Priority-VI": 1,
+        "category:SC_ESM_FF Priority- VI": 1,
+        "category:BCB_ESM_FF Priority-VI": 2
+      },
+      "notes": "R2 = seat held after round 2 (new allotments plus retained round-1 seats)."
+    },
+    {
+      "file": "hr_2024_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 40,
+      "rows": 4797,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana NEET UG 2024 — Round 2 seat allotment result (with Round 1 status)",
+        "publisher": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ca7843b5ab53313e3b0c5d5ec1cfeb73399b18f4c0dd51f634364f572f71fd86",
+        "data_year": 2024,
+        "note": "Converted from a .docx copy of the published allotment list (received via Google Drive, not fetched from uhsr.ac.in). Verify against the original PDF on uhsr.ac.in before publishing."
+      },
+      "notes": "Anonymous (NEET score, NEET AIR) pairs printed for every registered Haryana candidate."
+    }
+  ]
+}

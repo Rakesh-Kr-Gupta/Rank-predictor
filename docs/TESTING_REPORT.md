@@ -1,13 +1,13 @@
 # Final testing report
 
-- **Date:** 2026-11-23.
+- **Date:** 2026-11-23, re-run 2026-12-10 after the official-data import and the UI merge.
 - **Environment:** Linux container (4 vCPU), PostgreSQL 16.10 + pgvector, Redis 7, Python 3.13, Node 22, Flutter 3.50.1, Chromium (Playwright).
 
 ## Summary
 
 | Suite | Result | Command |
 |---|---|---|
-| Backend unit + integration + security (pytest) | **73 / 73 passed** | `cd backend && pytest -q` |
+| Backend unit + integration + security (pytest) | **80 / 80 passed** | `cd backend && pytest -q` |
 | Backend lint (ruff) | clean | `ruff check app tests` |
 | Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
 | Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |
@@ -15,7 +15,7 @@
 | Web unit tests (Vitest) | **7 / 7 passed** | `npm test` |
 | Web production build + SSR prerender | 38 pages, 0 data errors, sitemap 38 URLs | `npm run build` |
 | npm dependency audit | **0 vulnerabilities** | `npm audit` |
-| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
+| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations (re-run 10 Dec against `vite preview`, 12 / 12) | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
 | Flutter static analysis | no issues | `flutter analyze` |
 | Flutter widget + client tests | **5 / 5 passed** | `flutter test` |
 | Load test (Locust, 300 users, 2 min) | **24,897 requests, 0 failures, p95 170 ms, 209 req/s** | see [Load test](#load-test) |
@@ -23,7 +23,7 @@
 
 > The E2E and load tests run against an isolated database loaded with **synthetic fixtures** (`scripts/load_e2e_fixtures.py`: "Test Medical College 0–7", made-up numbers, refuses non-test databases). These records exist only to exercise the software. They are not admission data and are never shipped.
 
-## Backend tests (73)
+## Backend tests (80)
 
 | File | Tests | Covers |
 |---|---|---|
@@ -32,6 +32,7 @@
 | `test_import_admin.py` | 11 | CSV/XLSX/JSON/ZIP/PDF-table imports, mapping, validation errors CSV, dedupe/upsert, **rollback**, imports can't self-publish, verify-before-publish, generic admin CRUD + history + restore, college alias matching and "did you mean" |
 | `test_billing.py` | 10 | GST split (CGST+SGST vs IGST), coupons, checkout **signature verification** (forged rejected), idempotency, webhook signature + de-duplication + amount check, invoice numbering per FY, refunds and credit notes, referrals and fraud flags, commissions |
 | `test_docs_ai_jobs.py` | 9 | Upload type sniffing (extension mismatch), **active PDF rejected**, EXIF strip, OCR cross-checks, never auto-verified; AI mentor tool permissions, data-only fallback, quotas; job retry/backoff/dead-letter/reaper |
+| `test_official_data.py` | 7 | Haryana/Bihar converters (header-based columns, both Bihar layouts, management/NRI never merged into open seats, no names in output), NTA category mapping, loader provenance + reviewer permission + idempotency, state-category and NRI-quota rules, **the shipped `data/official` files import with zero rejected rows** |
 | `test_portals_public.py` | 14 | Public endpoints (published+verified only), parent guardian scopes, mentor and counsellor isolation, **DPDP export, consent withdrawal and erasure** (incl. tickets, predictions), admin dashboard live figures, health/ready, forwarded-IP spoofing blocked, admin test notification reports real status |
 
 ## End-to-end journeys (Playwright, 12)
@@ -115,6 +116,21 @@ Captured at 1440×900 (and Pixel 7) from the production build through nginx. Dat
 | ![Documents](screenshots/09-documents.png) Documents | ![AI mentor](screenshots/10-ai-mentor.png) AI mentor (data-only mode, no API key in test) |
 | ![Admin](screenshots/11-admin-dashboard.png) Admin overview (live DB figures) | ![Imports](screenshots/12-admin-imports.png) Import centre |
 | ![Mobile web](screenshots/13-mobile-web-home.png) Mobile web | |
+
+## Official data check (10 Dec 2026)
+
+`manage.py load-official-data --verify-by …` was run on a fresh migrated database: 5,315 rows in 10 files, each attached to its source document. A second run inserted and updated nothing (idempotent).
+
+Spot checks against the source lists:
+
+| Check | Result |
+|---|---|
+| Shaheed Hasan Khan Mewati Govt MC, MBBS, Haryana state quota, GEN, R2 closing | 14,223. The earlier ZIP showed 10,52,619 because management/NRI seats had been merged into GEN |
+| PMC Patna, MBBS, Bihar UGMAC, EBC final closing | 7,380 (20 seats) |
+| Marks → AIR points | 4,797 points, scores 127–695, **0 inversions** (a higher score never has a worse rank) |
+| API: 650 marks | AIR range 22,809 – 30,859, confidence *low* (only 2024 data) |
+| API: AIR 12,000, GEN, Haryana domicile | Mewat Govt MC (14,223) and Agroha (15,605) at the top. No NRI seats shown unasked |
+| API: AIR 9,000, OBC + Bihar EBC, Bihar domicile | NMC Patna EBC (10,912) at the top. With Haryana domicile the Bihar EBC list is not applied |
 
 ## Not tested here, and why
 

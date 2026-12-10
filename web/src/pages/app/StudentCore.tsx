@@ -6,8 +6,8 @@ import { api, type Page } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Q } from "@/lib/queries";
 import { Seo } from "@/lib/seo";
-import { dateTime, humanize, num, rupees } from "@/lib/format";
-import { Badge, Button, ButtonLink, Card, CardHeader, Checkbox, Input, PageHeader, Select, Stat, StatusBadge, Textarea } from "@/components/ui/core";
+import { dateTime, humanize, isStateCategory, num, rupees, stateCategories } from "@/lib/format";
+import { Badge, Button, ButtonLink, Card, CardHeader, Checkbox, Input, PageHeader, Select, StatusBadge, Textarea } from "@/components/ui/core";
 import { Alert, EmptyState, ErrorState, PageLoader, useErrorToast, useToast } from "@/components/ui/feedback";
 import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
 import { Meter } from "@/components/ui/charts";
@@ -34,56 +34,206 @@ export function DashboardPage() {
   if (q.error) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data!;
   const docsTotal = Object.values(d.documents).reduce((a, b) => a + b, 0);
+
   return (
-    <>
+    <div className="space-y-8 animate-fade-up">
       <NoIndex title="Dashboard" />
-      <PageHeader title={`Hi ${user?.full_name.split(" ")[0]} 👋`} subtitle="Your admission journey at a glance." actions={<ButtonLink to="/app/mentor" icon={<Sparkles className="h-4 w-4" />}>Ask AI mentor</ButtonLink>} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Profile" value={`${d.profile_completion.percent}%`} hint={d.profile_completion.missing.length ? `Missing ${d.profile_completion.missing.length} fields` : "Complete"} icon={<Target className="h-4 w-4" />} />
-        <Stat label="Exam" value={d.exam.air ? `AIR ${num(d.exam.air)}` : d.exam.marks != null ? `${d.exam.marks} marks` : "Not added"} hint={d.exam.air ? (d.exam.result_verified ? "Verified from scorecard" : "Self-reported") : d.last_rank_estimate?.range_low ? `Estimate ${num(d.last_rank_estimate.range_low)}–${num(d.last_rank_estimate.range_high)}` : undefined} icon={<GraduationCap className="h-4 w-4" />} tone="gold" />
-        <Stat label="Saved colleges" value={d.saved_colleges} icon={<Heart className="h-4 w-4" />} tone="red" />
-        <Stat label="Documents" value={docsTotal} hint={d.documents.verified ? `${d.documents.verified} verified` : undefined} icon={<FileCheck2 className="h-4 w-4" />} tone="green" />
+
+      {/* Hero Welcome Banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-950 via-royal-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lift border border-ink-800">
+        <div className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-royal-500/20 blur-3xl pointer-events-none" />
+        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 rounded-full bg-royal-500/20 border border-royal-400/30 px-3 py-1 text-xs font-semibold text-royal-200">
+              <Sparkles className="h-3.5 w-3.5 text-saffron-400" /> {d.exam.exam ?? "NEET UG"} admission journey{d.exam.year ? ` · ${d.exam.year}` : ""}
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Welcome back, {user?.full_name.split(" ")[0]} 👋
+            </h1>
+            <p className="text-sm sm:text-base text-ink-300">
+              Track your real-time counselling schedule, official round cutoffs, and AI-predicted government college matches.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <ButtonLink
+              to="/app/mentor"
+              icon={<Sparkles className="h-4 w-4" />}
+              className="shadow-glow hover:scale-[1.02] transition-transform"
+            >
+              Ask AI Mentor
+            </ButtonLink>
+            <ButtonLink
+              to="/app/rank-predictor"
+              variant="secondary"
+              className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-md"
+            >
+              Rank Predictor
+            </ButtonLink>
+          </div>
+        </div>
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader title="Recommended next steps" icon={<ListChecks className="h-4 w-4" />} />
+
+      {/* Heavy Metric Stat Cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Profile Completion */}
+        <div className="group relative overflow-hidden rounded-2xl border border-ink-100 bg-white p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Profile Readiness</span>
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-royal-500 to-indigo-600 text-white shadow-sm">
+              <Target className="h-5 w-5" />
+            </div>
+          </div>
+          <p className="mt-3 font-display text-3xl font-extrabold text-ink-950">{d.profile_completion.percent}%</p>
+          <div className="mt-2 flex items-center justify-between text-xs text-ink-500">
+            <span>{d.profile_completion.missing.length ? `${d.profile_completion.missing.length} fields remaining` : "Profile complete"}</span>
+            <Link to="/app/profile" className="font-semibold text-royal-600 hover:text-royal-700">Edit →</Link>
+          </div>
+        </div>
+
+        {/* Exam Score / Rank */}
+        <div className="group relative overflow-hidden rounded-2xl border border-ink-100 bg-white p-5 shadow-sm transition-all duration-150 hover:border-saffron-400 hover:shadow-card">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Exam AIR / Score</span>
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-saffron-500 to-amber-600 text-white shadow-sm">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+          </div>
+          <p className="mt-3 font-display text-3xl font-extrabold text-ink-950">
+            {d.exam.air ? `AIR ${num(d.exam.air)}` : d.exam.marks != null ? `${d.exam.marks} marks` : "Not added"}
+          </p>
+          <p className="mt-2 text-xs text-ink-500">
+            {d.exam.air
+              ? (d.exam.result_verified ? "Verified from scorecard" : "Self-reported")
+              : d.last_rank_estimate?.range_low
+                ? `Estimate: ${num(d.last_rank_estimate.range_low)}–${num(d.last_rank_estimate.range_high)}`
+                : "Add score to predict colleges"}
+          </p>
+        </div>
+
+        {/* Saved Colleges */}
+        <div className="group relative overflow-hidden rounded-2xl border border-ink-100 bg-white p-5 shadow-sm transition-all duration-150 hover:border-rose-400 hover:shadow-card">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Saved Colleges</span>
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-sm">
+              <Heart className="h-5 w-5" />
+            </div>
+          </div>
+          <p className="mt-3 font-display text-3xl font-extrabold text-ink-950">{d.saved_colleges}</p>
+          <div className="mt-2 flex items-center justify-between text-xs text-ink-500">
+            <span>Target preference list</span>
+            <Link to="/app/saved" className="font-semibold text-royal-600 hover:text-royal-700">View →</Link>
+          </div>
+        </div>
+
+        {/* Documents */}
+        <div className="group relative overflow-hidden rounded-2xl border border-ink-100 bg-white p-5 shadow-sm transition-all duration-150 hover:border-emerald-400 hover:shadow-card">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Documents</span>
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+              <FileCheck2 className="h-5 w-5" />
+            </div>
+          </div>
+          <p className="mt-3 font-display text-3xl font-extrabold text-ink-950">{docsTotal}</p>
+          <p className="mt-2 text-xs text-emerald-600 font-medium">
+            {d.documents.verified ? `${d.documents.verified} verified & counselling ready` : "Ready for verification"}
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2 rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="Recommended Next Steps" subtitle="Actionable items tailored to your admission status" icon={<ListChecks className="h-4 w-4" />} />
           <ul className="divide-y divide-ink-100">
             {d.recommended_actions.map((a) => (
-              <li key={a.label}><Link to={a.link} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-ink-50"><div><p className="font-semibold">{a.label}</p><p className="text-sm text-ink-500">{a.why}</p></div><span className="text-royal-600">→</span></Link></li>
+              <li key={a.label}>
+                <Link to={a.link} className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-ink-50 transition-colors">
+                  <div>
+                    <p className="font-semibold text-ink-900">{a.label}</p>
+                    <p className="text-sm text-ink-500">{a.why}</p>
+                  </div>
+                  <div className="grid h-8 w-8 place-items-center rounded-full bg-royal-50 text-royal-600 font-bold">→</div>
+                </Link>
+              </li>
             ))}
-            {!d.recommended_actions.length && <li className="px-5 py-6 text-sm text-ink-500">You're all caught up.</li>}
+            {!d.recommended_actions.length && <li className="px-5 py-6 text-sm text-ink-500">You're all caught up with your recommended actions.</li>}
           </ul>
         </Card>
-        <Card>
-          <CardHeader title="Upcoming deadlines" subtitle="Verified official dates only" icon={<CalendarClock className="h-4 w-4" />} />
+
+        <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="Upcoming Deadlines" subtitle="Verified official dates only" icon={<CalendarClock className="h-4 w-4" />} />
           <ul className="divide-y divide-ink-100">
-            {d.upcoming_deadlines.map((x) => <li key={x.title + x.ends_at} className="px-5 py-3"><p className="text-sm font-semibold">{x.title}</p><p className="text-xs text-ink-500">{x.authority} · {dateTime(x.ends_at)}</p></li>)}
-            {!d.upcoming_deadlines.length && <li className="px-5 py-6 text-sm text-ink-500">No verified deadlines in the next 30 days{d.counselling.length ? "" : " — start a counselling tracker to get them"}.</li>}
+            {d.upcoming_deadlines.map((x) => (
+              <li key={x.title + x.ends_at} className="px-5 py-3.5">
+                <p className="text-sm font-semibold text-ink-900">{x.title}</p>
+                <p className="text-xs text-ink-500 mt-0.5">{x.authority} · {dateTime(x.ends_at)}</p>
+              </li>
+            ))}
+            {!d.upcoming_deadlines.length && (
+              <li className="px-5 py-6 text-sm text-ink-500">
+                No verified deadlines in the next 30 days{d.counselling.length ? "" : " — start a counselling tracker to get alerts"}.
+              </li>
+            )}
           </ul>
         </Card>
-        <Card className="lg:col-span-2">
-          <CardHeader title="Counselling progress" action={<ButtonLink size="sm" variant="secondary" to="/app/counselling">Open tracker</ButtonLink>} />
+
+        <Card className="lg:col-span-2 rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="Counselling Progress" subtitle="Multi-round seat allotment tracking" action={<ButtonLink size="sm" variant="secondary" to="/app/counselling">Open tracker</ButtonLink>} />
           <div className="space-y-5 p-5">
-            {d.counselling.map((c) => <div key={c.id}><Meter label={`${c.authority} ${c.year} · ${c.stage_label}`} value={c.progress} />{c.next_actions[0] && <p className="mt-1 text-xs text-ink-500">Next: {c.next_actions[0]}</p>}</div>)}
-            {!d.counselling.length && <EmptyState title="No counselling tracker yet" action={<ButtonLink size="sm" to="/app/counselling">Start tracking</ButtonLink>} />}
+            {d.counselling.map((c) => (
+              <div key={c.id}>
+                <Meter label={`${c.authority} ${c.year} · ${c.stage_label}`} value={c.progress} />
+                {c.next_actions[0] && <p className="mt-1.5 text-xs text-ink-500">Next: {c.next_actions[0]}</p>}
+              </div>
+            ))}
+            {!d.counselling.length && (
+              <EmptyState title="No counselling tracker yet" action={<ButtonLink size="sm" to="/app/counselling">Start tracking</ButtonLink>} />
+            )}
           </div>
         </Card>
-        <Card>
-          <CardHeader title="My tasks" />
+
+        <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="My Tasks" subtitle="Counselling & document reminders" />
           <ul className="divide-y divide-ink-100">
-            {d.tasks.map((t) => <li key={t.id} className="flex items-start gap-3 px-5 py-3"><button aria-label="Mark done" onClick={() => toggle.mutate(t.id)} className="mt-0.5 text-ink-400 hover:text-emerald-600"><Circle className="h-5 w-5" /></button>
-              <div><p className="text-sm font-medium">{t.title}</p><p className="text-xs text-ink-500">{t.due_at ? dateTime(t.due_at) : "No due date"} · {t.source}</p></div></li>)}
-            {!d.tasks.length && <li className="px-5 py-6 text-sm text-ink-500">No open tasks.</li>}
+            {d.tasks.map((t) => (
+              <li key={t.id} className="flex items-start gap-3 px-5 py-3.5">
+                <button aria-label="Mark done" onClick={() => toggle.mutate(t.id)} className="mt-0.5 text-ink-400 hover:text-emerald-600 transition-colors">
+                  <Circle className="h-5 w-5" />
+                </button>
+                <div>
+                  <p className="text-sm font-medium text-ink-900">{t.title}</p>
+                  <p className="text-xs text-ink-500 mt-0.5">{t.due_at ? dateTime(t.due_at) : "No due date"} · {t.source}</p>
+                </div>
+              </li>
+            ))}
+            {!d.tasks.length && <li className="px-5 py-6 text-sm text-ink-500">No open tasks right now.</li>}
           </ul>
         </Card>
+
         {!!d.eligible_routes.length && (
-          <Card className="lg:col-span-3"><CardHeader title="Admission routes with strong or competitive options" />
-            <div className="flex flex-wrap gap-3 p-5">{d.eligible_routes.map((r) => <Link key={r.quota} to="/app/analysis" className="rounded-xl border border-ink-200 px-4 py-3 hover:border-royal-300"><p className="text-xs text-ink-500">{r.quota}</p><p className="text-lg font-bold">{r.options} options</p></Link>)}</div>
+          <Card className="lg:col-span-3 rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+            <CardHeader title="Admission Routes with Strong or Competitive Options" subtitle="Historical matching based on your score profile" />
+            <div className="flex flex-wrap gap-3 p-5">
+              {d.eligible_routes.map((r) => (
+                <Link key={r.quota} to="/app/analysis" className="rounded-xl border border-ink-200 bg-ink-50/50 px-4 py-3 hover:border-royal-300 hover:bg-white transition-all">
+                  <p className="text-xs text-ink-500 font-semibold">{r.quota}</p>
+                  <p className="text-lg font-bold text-royal-600">{r.options} options</p>
+                </Link>
+              ))}
+            </div>
           </Card>
         )}
       </div>
-      {d.entitlements.tier === 0 && <Alert tone="info" title="You're on the Free plan">Detailed analysis, the choice-filling simulator and document AI are on paid plans. <Link to="/app/plans" className="link">See plans</Link></Alert>}
-    </>
+
+      {d.entitlements.tier === 0 && (
+        <Alert tone="info" title="You're on the Free plan">
+          Detailed analysis, the choice-filling simulator and document AI are on paid plans.{" "}
+          <Link to="/app/plans" className="link font-semibold">
+            See plans & upgrade →
+          </Link>
+        </Alert>
+      )}
+    </div>
   );
 }
 
@@ -107,7 +257,7 @@ export function ProfilePage() {
   }, [dirty]);
   const save = useMutation({
     mutationFn: () => {
-      const keys = ["full_name", "preferred_language", "date_of_birth", "gender", "nationality", "domicile_state", "category_code", "is_pwd", "board", "class12_year", "class12_pcb_percent", "class12_overall_percent",
+      const keys = ["full_name", "preferred_language", "date_of_birth", "gender", "nationality", "domicile_state", "category_code", "state_category_code", "is_pwd", "board", "class12_year", "class12_pcb_percent", "class12_overall_percent",
         "target_exam", "exam_year", "exam_roll_no", "marks", "air", "category_rank", "percentile", "preferred_courses", "preferred_states", "institution_preference", "budget_per_year_inr", "goals", "guardian_name", "guardian_phone"];
       const nums = new Set(["class12_year", "class12_pcb_percent", "class12_overall_percent", "exam_year", "marks", "air", "category_rank", "percentile", "budget_per_year_inr"]);
       const body: Record<string, unknown> = {};
@@ -136,7 +286,11 @@ export function ProfilePage() {
             <Select label="Gender" value={v("gender")} onChange={set("gender")} placeholder="Prefer not to say" options={[{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "other", label: "Other" }]} />
             <Select label="Nationality" value={v("nationality")} onChange={set("nationality")} options={[{ value: "indian", label: "Indian" }, { value: "oci", label: "OCI" }, { value: "pio", label: "PIO" }, { value: "foreign", label: "Foreign national" }]} />
             <Select label="Domicile state" value={v("domicile_state")} onChange={set("domicile_state")} placeholder="Select" options={(ref.data?.states ?? []).map((s) => ({ value: s.code, label: s.name }))} />
-            <Select label="Category" value={v("category_code")} onChange={set("category_code")} placeholder="Select" options={(ref.data?.categories ?? []).filter((c) => !c.is_pwd).map((c) => ({ value: c.code, label: c.name }))} />
+            <Select label="Category (central list)" value={v("category_code")} onChange={set("category_code")} placeholder="Select" options={(ref.data?.categories ?? []).filter((c) => !c.is_pwd && !isStateCategory(c.code)).map((c) => ({ value: c.code, label: c.name }))} />
+            {stateCategories(ref.data?.categories, v("domicile_state")).length > 0 && (
+              <Select label="State category (for state quota)" value={v("state_category_code")} onChange={set("state_category_code")} placeholder="Not applicable"
+                options={stateCategories(ref.data?.categories, v("domicile_state")).map((c) => ({ value: c.code, label: c.name }))} />
+            )}
             <Select label="Language" value={v("preferred_language")} onChange={set("preferred_language")} options={[{ value: "en", label: "English" }, { value: "hi", label: "हिन्दी" }]} />
             <div className="flex items-end"><Checkbox label="Person with benchmark disability (PwD)" checked={!!f.is_pwd} onChange={(x) => { setF((s) => ({ ...s, is_pwd: x })); setDirty(true); }} /></div>
           </div>
@@ -177,6 +331,7 @@ export function ProfilePage() {
 }
 
 export function AnalysisPage() {
+  const [sp] = useSearchParams();
   const prof = useQuery({ queryKey: ["profile"], queryFn: () => api<ProfileResp>("/me/profile") });
   const m = useMutation({ mutationFn: (b: Record<string, unknown>) => api<Analysis>("/me/analysis", { body: b }) });
   const sim = useMutation({ mutationFn: (b: Record<string, unknown>) => api<{ base: { summary: Record<string, number> }; scenarios: { label: string; summary: Record<string, number>; explanation: string }[] }>("/me/analysis/simulate", { body: b }) });
@@ -185,13 +340,15 @@ export function AnalysisPage() {
   return (
     <>
       <NoIndex title="Admission analysis" />
-      <PageHeader title="Admission analysis" subtitle="Uses your saved profile; change any field below to explore." />
+      <div className="print:hidden">
+        <PageHeader title="Admission analysis" subtitle="Uses your saved profile; change any field below to explore." />
+      </div>
       {prof.data && (
-        <Card className="card-pad"><AnalysisForm loading={m.isPending} onSubmit={(b) => m.mutate(b)} initial={{ rank: p.air ? String(p.air) : "", category_code: String(p.category_code ?? "GEN"), domicile_state: String(p.domicile_state ?? ""),
+        <Card className="card-pad print:hidden"><AnalysisForm loading={m.isPending} onSubmit={(b) => m.mutate(b)} initial={{ rank: sp.get("rank") ?? (p.air ? String(p.air) : ""), category_code: sp.get("category") ?? String(p.category_code ?? "GEN"), domicile_state: sp.get("domicile") ?? String(p.domicile_state ?? ""),
           institution_preference: String(p.institution_preference ?? "any"), budget_per_year_inr: p.budget_per_year_inr ? String(p.budget_per_year_inr) : "" }} /></Card>
       )}
-      <div className="mt-6">{m.error ? <ErrorState error={m.error} /> : m.data && <AnalysisResults data={m.data} />}</div>
-      <Card className="mt-8">
+      <div className="mt-6 print:mt-0">{m.error ? <ErrorState error={m.error} /> : m.data && <AnalysisResults data={m.data} />}</div>
+      <Card className="mt-8 print:hidden">
         <CardHeader title="Scenario simulator" subtitle="See how options change under different choices. Uses your profile rank." icon={<Scale className="h-4 w-4" />} />
         <div className="flex flex-wrap items-end gap-3 p-5">
           <Input label="Alternative budget (₹/yr)" type="number" value={budget} onChange={(e) => setBudget(e.target.value)} />
@@ -326,7 +483,7 @@ export function TasksQuickAdd() {
 }
 
 // Tool wrappers inside the portal
-export const AppRankPredictor = () => (<><NoIndex title="Rank predictor" /><PageHeader title="Rank predictor" /><RankPredictorTool embedded /></>);
+export const AppRankPredictor = () => (<><NoIndex title="Rank predictor" /><div className="print:hidden"><PageHeader title="Rank predictor" /></div><RankPredictorTool embedded /></>);
 export const AppColleges = () => (<><NoIndex title="Explore colleges" /><PageHeader title="Explore colleges" /><CollegeFinder /></>);
 export const AppCollegeDetail = () => { const { slug = "" } = useParams(); return <CollegeDetailView slug={slug} />; };
 export const AppCompare = () => (<><NoIndex title="Compare colleges" /><PageHeader title="Compare colleges" /><CompareTool /></>);

@@ -30,7 +30,7 @@ test.describe("public website", () => {
     await page.getByRole("button", { name: "Estimate my rank range" }).click();
     await expect(page.getByText("Estimated All India Rank range")).toBeVisible();
     await expect(page.getByText("not an official rank", { exact: false }).first()).toBeVisible();
-    await page.getByRole("link", { name: "See colleges for this rank" }).click();
+    await page.getByRole("link", { name: /See all matching colleges/ }).click();
     await page.getByRole("button", { name: "Analyse colleges" }).click();
     await expect(page.getByText(/Strong historical match|Competitive option|Aspirational option/).first()).toBeVisible();
   });
@@ -152,7 +152,7 @@ test.describe("staff", () => {
     await login(page, "admin@e2e.example.com");
     await expect(page).toHaveURL(/\/admin/);
     await dismissCookies(page);
-    await expect(page.getByText("Platform overview")).toBeVisible();
+    await expect(page.getByText("Platform Command Center")).toBeVisible();
     await page.goto("/admin/imports");
     await page.getByLabel("Dataset").selectOption("colleges");
     const csv = "College Name,Code,State,Type,City\nE2E Import College,E2E900,Maharashtra,government,Thane\nBroken Row,E2E901,Atlantis,government,Nowhere\n";

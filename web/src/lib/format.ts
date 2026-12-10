@@ -11,7 +11,14 @@ export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Bool
 
 export const INSTITUTION_TYPES: Record<string, string> = {
   government: "Government", private: "Private", deemed: "Deemed University", central: "Central", aiims: "AIIMS", jipmer: "JIPMER", esic: "ESIC", afmc: "AFMC",
+  unverified: "Type not yet verified",
 };
+
+/** State reservation lists (e.g. BR_EBC, HR_BCA) are prefixed with the state code; central categories are not. */
+export const isStateCategory = (code: string) => /^[A-Z]{2}_/.test(code) && !/^(SC|ST)_/.test(code);
+export function stateCategories<T extends { code: string; is_pwd: boolean }>(cats: T[] | undefined, state: string | null | undefined): T[] {
+  return state ? (cats ?? []).filter((c) => !c.is_pwd && c.code.startsWith(`${state}_`)) : [];
+}
 export const CLASS_STYLE: Record<string, string> = {
   strong_match: "bg-emerald-50 text-emerald-700 ring-emerald-500/20",
   competitive: "bg-royal-50 text-royal-700 ring-royal-500/20",

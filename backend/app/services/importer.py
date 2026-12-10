@@ -71,7 +71,7 @@ class Dataset:
 
 
 ROUNDS = ("R1", "R2", "R3", "MOPUP", "STRAY", "FINAL")
-INST_TYPES = ("government", "private", "deemed", "central", "aiims", "jipmer", "esic", "afmc")
+INST_TYPES = ("government", "private", "deemed", "central", "aiims", "jipmer", "esic", "afmc", "unverified")
 COLLEGE_REF = F("college", required=True, ref="college", aliases=("college_code", "institute", "institute_name", "college_name", "college_id"))
 
 DATASETS: dict[str, Dataset] = {

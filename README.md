@@ -9,7 +9,14 @@ PraveshIQ helps NEET UG aspirants and their parents go from a score to a college
 
 The data model and engines are exam-agnostic. NEET PG, INI-CET, BDS, AYUSH, Nursing and Engineering (JoSAA) are configuration and data, not new code.
 
-> **Important:** this repository contains **no admission data** (ranks, cutoffs, fees, seats, dates). These must be imported from official sources through the admin Import Centre and verified before publishing. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Until then, every page shows an honest "no verified data yet" state instead of numbers.
+> **Admission data:** the database seed contains none. `data/official/` ships converted official files:
+> - NTA exam statistics and qualifying cut-offs, 2019–2026;
+> - Haryana and Bihar 2024 state-counselling closing ranks;
+> - 4,797 marks→AIR points.
+>
+> Each file records its source document and checksum. Load them with `cd backend && python manage.py load-official-data --verify-by <reviewer email>`.
+> Everything not yet imported (MCC AIQ, other states, other years, fees) shows an honest "no verified data yet" state.
+> See [data/official/README.md](data/official/README.md) and [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 ## What's in the box
 

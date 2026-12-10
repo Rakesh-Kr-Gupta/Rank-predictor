@@ -70,6 +70,7 @@ def student_input(db: Session, user: User, overrides: dict | None = None) -> eli
     s = elig.StudentInput()
     if p:
         s = elig.StudentInput(exam_code=p.target_exam, exam_year=p.exam_year, marks=p.marks, rank=p.air, category_code=p.category_code or "GEN",
+                              state_category_code=p.state_category_code,
                               is_pwd=p.is_pwd, domicile_state=p.domicile_state, nationality=p.nationality,
                               course_code=(p.preferred_courses or ["MBBS"])[0], class12_pcb_percent=p.class12_pcb_percent,
                               date_of_birth=p.date_of_birth, preferred_states=list(p.preferred_states or []),

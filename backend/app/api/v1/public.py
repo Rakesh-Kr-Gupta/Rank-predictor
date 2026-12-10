@@ -326,6 +326,7 @@ class QuickEligibilityIn(BaseModel):
     marks: float | None = None
     rank: int = Field(ge=1, le=5_000_000)
     category_code: str = "GEN"
+    state_category_code: str | None = Field(None, max_length=20)
     is_pwd: bool = False
     domicile_state: str | None = None
     course_code: str = "MBBS"

@@ -18,19 +18,19 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
   useEffect(() => { setOpen(false); }, [loc.pathname]);
   const unread = useQuery({ queryKey: ["unread"], queryFn: () => api<{ total: number }>("/me/notifications", { query: { unread: true, page_size: 1 } }), refetchInterval: 60_000, enabled: !!user });
   const SideNav = (
-    <nav aria-label={`${portal} navigation`} className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+    <nav aria-label={`${portal} navigation`} className="scrollbar-thin flex-1 space-y-3.5 overflow-y-auto overscroll-contain px-3 py-3">
       {sections.map((s, i) => {
         const items = s.items.filter((it) => !it.perm || can(it.perm));
         if (!items.length) return null;
         return (
           <div key={i}>
-            {s.title && <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-400">{s.title}</p>}
+            {s.title && <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-ink-400">{s.title}</p>}
             <ul className="space-y-0.5">
               {items.map((it) => (
                 <li key={it.to}>
-                  <NavLink to={it.to} end={it.end} className={({ isActive }) => cx("flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition",
-                    isActive ? "bg-royal-600 text-white shadow-glow" : "text-ink-600 hover:bg-ink-100 hover:text-ink-900")}>
-                    <it.icon className="h-[18px] w-[18px] shrink-0" />{it.label}
+                  <NavLink to={it.to} end={it.end} className={({ isActive }) => cx("flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition",
+                    isActive ? "bg-royal-600 text-white shadow-sm" : "text-ink-600 hover:bg-ink-100 hover:text-ink-900")}>
+                    <it.icon className="h-4 w-4 shrink-0" />{it.label}
                   </NavLink>
                 </li>
               ))}
@@ -41,8 +41,8 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
     </nav>
   );
   return (
-    <div className="min-h-screen bg-ink-50 lg:grid lg:grid-cols-[272px_1fr]">
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-ink-200/70 bg-white lg:flex">
+    <div className="min-h-screen bg-ink-50 lg:grid lg:grid-cols-[272px_1fr] print:block print:bg-white">
+      <aside className="sticky top-0 hidden h-screen flex-col border-r border-ink-200/70 bg-white lg:flex print:hidden">
         <div className="flex h-16 items-center border-b border-ink-100 px-5"><Logo to="/" /></div>
         <p className="px-6 pt-3 text-xs font-semibold text-royal-600">{portal}</p>
         {SideNav}
@@ -58,7 +58,7 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
         </div>
       )}
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink-200/70 bg-white/85 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink-200/70 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8 print:hidden">
           <button className="rounded-lg p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
           <span className="truncate text-sm text-ink-500">Welcome, <b className="text-ink-900">{user?.full_name}</b></span>
           <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
             </Link>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><Outlet /></main>
+        <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0"><Outlet /></main>
       </div>
     </div>
   );

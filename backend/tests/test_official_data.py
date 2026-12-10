@@ -1,0 +1,180 @@
+"""Official-data converters (docx -> Import Centre CSV), the loader, and the eligibility rules they rely on.
+
+Converter fixtures are tiny hand-made tables in the printed layout of each authority's list; they never reach a
+real database outside the test DB.
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+from sqlalchemy import func, select
+
+from app.models import College, Cutoff, MarksRankPoint, QualifyingCutoff, SourceDocument
+from app.services import eligibility as elig
+from app.services.official_data import LoadError, load_dir
+from tests.conftest import make_user
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location("official_data_script", ROOT / "backend" / "scripts" / "official_data.py")
+conv = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(conv)
+
+
+def _docx(path: Path, tables: list[list[list[str]]]) -> Path:
+    docx = pytest.importorskip("docx")
+    d = docx.Document()
+    for rows in tables:
+        t = d.add_table(rows=len(rows), cols=len(rows[0]))
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                t.cell(r, c).text = v
+    d.save(str(path))
+    return path
+
+
+def _rows(path: Path) -> list[dict]:
+    return list(csv.DictReader(path.open(encoding="utf-8")))
+
+
+HR_HDR = ["SrNo", "LoginId", "NEET\n Rank", "NEET\nScore", "CandName", "Institute", "Allotted Course\nRound - 1", "Allotted Category Round -",
+          "Remark Round - 1", "Institute", "Allotted Course\nRound - 2", "Allotted Category Round -", "Remark Round - 2"]
+
+
+def test_haryana_converter_keeps_quotas_and_categories_apart(tmp_path):
+    a, b = "Alpha Govt. Medical College, Town", "Beta Medical College, City"
+    src = _docx(tmp_path / "hr.docx", [
+        [HR_HDR,
+         ["1", "100", "1000", "690", "NAME ONE", "-", "-", "-", "Not Participated", a, "M.B.B.S.", "OPEN_CAT", "Allotted"],
+         ["2", "101", "1500", "688", "NAME TWO", a, "M.B.B.S.", "OPEN_CAT", "Joined", a, "M.B.B.S.", "OPEN_CAT", "No Change"]],
+        # header is printed only once; this table continues the list
+        [["3", "102", "400000", "300", "NAME THREE", "-", "-", "-", "Not Participated", b, "M.B.B.S.", "MGT", "Allotted"],
+         ["4", "103", "900000", "200", "NAME FOUR", "-", "-", "-", "Not Participated", b, "M.B.B.S.", "NRI Category - II", "Allotted"],
+         ["5", "104", "20000", "640", "NAME FIVE", "-", "-", "-", "Not Participated", a, "B.D.S.", "BCA_PWBD", "Allotted"],
+         ["6", "105", "25000", "630", "NAME SIX", "-", "-", "-", "Not Participated", a, "M.B.B.S.", "SC_ESM_FF Priority-VI", "Allotted"]],
+    ])
+    out = tmp_path / "out"
+    rep = conv.convert_haryana(src, out, 2024)
+    assert rep["candidates"] == 6 and rep["excluded"] == {"category:SC_ESM_FF Priority-VI": 1}
+    cut = {(r["college"], r["course_code"], r["quota_code"], r["category_code"], r["round"]): r for r in _rows(out / "hr_2024_cutoffs.csv")}
+    ka, kb = conv.college_ref(a, "HR"), conv.college_ref(b, "HR")
+    assert cut[(ka, "MBBS", "SQ", "GEN", "R2")]["closing_rank"] == "1500" and cut[(ka, "MBBS", "SQ", "GEN", "R2")]["seats_allotted"] == "2"
+    assert cut[(ka, "MBBS", "SQ", "GEN", "R1")]["closing_rank"] == "1500"
+    assert (kb, "MBBS", "MGMT", "GEN", "R2") in cut and (kb, "MBBS", "NRI", "GEN", "R2") in cut
+    assert (ka, "BDS", "SQ", "HR_BCA_PWD", "R2") in cut
+    assert not any(k[3] == "GEN" and k[2] == "SQ" and k[0] == kb for k in cut), "management/NRI seats must never become open seats"
+    cols = {r["name"]: r["institution_type"] for r in _rows(out / "hr_2024_colleges.csv")}
+    assert cols == {a: "government", b: "unverified"}
+    pts = _rows(out / "hr_2024_marks_rank.csv")
+    assert len(pts) == 6 and {"marks", "rank"} <= set(pts[0])
+    text = "".join(p.read_text() for p in out.iterdir())
+    assert "NAME ONE" not in text and "100," not in text.replace("1000", ""), "no candidate names or login ids in outputs"
+    man = json.loads((out / "manifest.json").read_text())
+    assert {f["dataset"] for f in man["files"]} == {"colleges", "cutoffs", "marks_rank"}
+    assert all(f["source"]["sha256"] and f["source"]["reliability"] == "secondary" for f in man["files"])
+
+
+BR_HDR16 = ["UGMAC ID", "NEET APL", "NAME", "SEX", "CAT", "RANK", "UR R", "CAT R", "RCG R", "DQ R", "", "INSTITUTE", "COURSE",
+            "ALLOTTED \nCATEGORY", "SEAT TYPE", "REMARK"]
+BR_HDR15 = [h for h in BR_HDR16 if h != ""]
+
+
+def test_bihar_converter_handles_both_layouts_and_excludes_uncertain_seats(tmp_path):
+    src = _docx(tmp_path / "br.docx", [
+        [BR_HDR16,
+         ["724001", "2401", "A", "M", "BC", "20", "UR- 1", "", "", "", "P.M.C.PATNA", "", "M.B.B.S.", "UR", "GENERAL SEAT", "Against UR seat"],
+         ["724002", "2402", "B", "F", "UR", "1094", "UR- 5", "", "", "", "P.M.C.PATNA", "", "M.B.B.S.", "UR", "FEMALE SEAT", "x"]],
+        [BR_HDR15,
+         ["724003", "2403", "C", "F", "EBC", "9706", "", "", "", "", "N.M.C. PATNA", "M.B.B.S.", "EBC", "GENERAL SEAT", "x"],
+         ["724004", "2404", "D", "M", "BC", "9900", "", "", "", "", "N.M.C. PATNA", "M.B.B.S.", "RCG", "GENERAL SEAT", "x"],
+         ["724005", "2405", "E", "M", "UR", "50000", "", "", "", "", "N.M.C. PATNA", "M.B.B.S.", "DQ", "GENERAL SEAT", "x"],
+         ["724006", "2406", "F", "M", "UR", "70000", "", "", "", "", "B.V.C. PATNA", "B.V.Sc. & A.H.", "UR", "GENERAL SEAT", "x"]],
+    ])
+    out = tmp_path / "out"
+    rep = conv.convert_bihar(src, out, 2024)
+    assert rep["candidates"] == 6 and rep["seats"] == 4
+    assert rep["excluded"] == {"seat_type:FEMALE SEAT": 1, "category:DQ": 1}
+    cut = {(r["college"], r["course_code"], r["category_code"]): r["closing_rank"] for r in _rows(out / "br_2024_cutoffs.csv")}
+    assert cut == {(conv.college_ref("P.M.C.PATNA", "BR"), "MBBS", "GEN"): "20", (conv.college_ref("N.M.C. PATNA", "BR"), "MBBS", "BR_EBC"): "9706",
+                   (conv.college_ref("N.M.C. PATNA", "BR"), "MBBS", "BR_RCG"): "9900", (conv.college_ref("B.V.C. PATNA", "BR"), "BVSC", "GEN"): "70000"}
+
+
+def test_nta_category_mapping():
+    assert conv.nta_categories("UR") == ["GEN"]
+    assert conv.nta_categories("UR/EWS") == ["GEN", "EWS"]
+    assert conv.nta_categories("UR/EWS-PwBD") == ["GEN_PWD", "EWS_PWD"]
+    with pytest.raises(ValueError):
+        conv.nta_categories("OBC-NCL-XYZ")
+
+
+def _mini_official_dir(tmp: Path) -> Path:
+    tmp.mkdir()
+    (tmp / "c.csv").write_text("name,state_code,institution_type\nGamma Govt. Medical College,BR,government\n")
+    ref = conv.college_ref("Gamma Govt. Medical College", "BR")
+    (tmp / "k.csv").write_text("exam_code,year,college,course_code,authority_code,quota_code,category_code,round,opening_rank,closing_rank,seats_allotted\n"
+                               f"NEET_UG,2024,{ref},MBBS,BR_BCECE,SQ,BR_EBC,FINAL,9000,11000,4\n"
+                               f"NEET_UG,2024,{ref},MBBS,BR_BCECE,SQ,GEN,FINAL,3000,7000,9\n"
+                               f"NEET_UG,2024,{ref},MBBS,BR_BCECE,NRI,GEN,FINAL,900000,950000,2\n")
+    src = {"title": "Test list", "publisher": "Test Board", "url": None, "reliability": "secondary", "doc_kind": "allotment",
+           "sha256": "ab" * 32, "data_year": 2024}
+    (tmp / "manifest.json").write_text(json.dumps({"files": [
+        {"file": "c.csv", "dataset": "colleges", "order": 20, "source": src},
+        {"file": "k.csv", "dataset": "cutoffs", "order": 30, "source": src}]}))
+    return tmp
+
+
+def test_loader_imports_with_provenance_and_is_idempotent(db, tmp_path):
+    d = _mini_official_dir(tmp_path / "off")
+    plain = make_user(db, "student", email="nobody@example.com")
+    with pytest.raises(LoadError):
+        load_dir(db, d, verify_by=plain.email)
+    reviewer = make_user(db, "super_admin", email="rev@example.com", name="Reviewer")
+    rep = load_dir(db, d, verify_by=reviewer.email)
+    assert [r["inserted"] for r in rep] == [1, 3]
+    c = db.scalar(select(Cutoff).where(Cutoff.category_code == "BR_EBC"))
+    assert c.publish_status == "published" and c.verification_status == "verified" and c.verified_by_id == reviewer.id
+    doc = db.get(SourceDocument, c.source_document_id)
+    assert doc.sha256 == "ab" * 32 and doc.data_year == 2024
+    again = load_dir(db, d, verify_by=reviewer.email)
+    assert [(r["inserted"], r["updated"]) for r in again] == [(0, 0), (0, 0)]
+    assert db.scalar(select(func.count()).select_from(College)) == 1
+
+
+def test_loader_without_reviewer_leaves_drafts(db, tmp_path):
+    load_dir(db, _mini_official_dir(tmp_path / "off"))
+    assert {c.publish_status for c in db.scalars(select(Cutoff))} == {"draft"}
+
+
+def test_state_category_and_restricted_quotas(db, tmp_path):
+    reviewer = make_user(db, "super_admin", email="rev@example.com", name="Reviewer")
+    load_dir(db, _mini_official_dir(tmp_path / "off"), verify_by=reviewer.email)
+    # EBC candidate from Bihar: competes for EBC seats (11,000) as well as open seats; NRI seats are not shown unasked
+    r = elig.analyse(db, elig.StudentInput(rank=10_000, category_code="OBC", state_category_code="BR_EBC", domicile_state="BR"))
+    got = {(o["quota_code"], o["category_code"]) for o in r["options"]}
+    assert ("SQ", "BR_EBC") in got and ("NRI", "GEN") not in got
+    assert r["seat_categories_considered"] == ["OBC", "BR_EBC", "GEN"]
+    # same state category claimed by a non-domicile candidate is never applied
+    r = elig.analyse(db, elig.StudentInput(rank=10_000, category_code="OBC", state_category_code="BR_EBC", domicile_state="HR"))
+    assert all(o["category_code"] != "BR_EBC" for o in r["options"])
+    # NRI seats appear when the NRI quota is requested
+    r = elig.analyse(db, elig.StudentInput(rank=900_000, quotas=["NRI"], domicile_state="BR"))
+    assert {o["quota_code"] for o in r["options"]} == {"NRI"}
+
+
+def test_repository_official_data_is_consistent(db):
+    """The shipped data/official files validate cleanly against the seeded reference data (no row may be dropped)."""
+    d = ROOT / "data" / "official"
+    if not (d / "manifest.json").exists():
+        pytest.skip("data/official not present")
+    rep = load_dir(db, d)
+    man = json.loads((d / "manifest.json").read_text())
+    assert [r["file"] for r in rep] == [f["file"] for f in man["files"]]
+    for r, f in zip(rep, man["files"]):
+        assert r["inserted"] == f["rows"], f["file"]
+    assert db.scalar(select(func.count()).select_from(QualifyingCutoff)) == 78
+    assert db.scalar(select(func.count()).select_from(MarksRankPoint)) > 4000
+    # every imported row carries provenance
+    assert db.scalar(select(func.count()).select_from(Cutoff).where(Cutoff.source_document_id.is_(None))) == 0

@@ -49,6 +49,22 @@ STATES = [  # (code, name, kind, GST state code)
 CATEGORIES = [("GEN", "General / Unreserved (Open)", "GEN"), ("OBC", "OBC (Non-Creamy Layer)", "OBC"), ("SC", "Scheduled Caste", "SC"),
               ("ST", "Scheduled Tribe", "ST"), ("EWS", "Economically Weaker Section", "EWS")]
 
+# State reservation lists. Codes and names follow the labels printed in each state's official allotment lists; base_category
+# is the nearest central category, used only for grouping and qualifying-percentile lookups. A state category is matched
+# only when a student selects it explicitly (it never widens a central OBC/SC choice).
+STATE_CATEGORIES = [  # (code, name, base_category)
+    ("HR_BCA", "Haryana Backward Classes Block A (BCA)", "OBC"), ("HR_BCB", "Haryana Backward Classes Block B (BCB)", "OBC"),
+    ("HR_DSC", "Haryana Deprived Scheduled Castes (SC_DEPRIVED)", "SC"),
+    ("BR_BC", "Bihar Backward Class (BC)", "OBC"), ("BR_EBC", "Bihar Extremely Backward Class (EBC)", "OBC"),
+    ("BR_RCG", "Bihar RCG (code as printed by BCECE)", "OBC"),
+]
+
+# State counselling authorities whose documents have been imported. Add others in Admin as their data arrives.
+STATE_AUTHORITIES = [  # (code, name, state, website)
+    ("HR_UHSR", "Pt. B.D. Sharma University of Health Sciences, Rohtak (Haryana UG counselling)", "HR", "https://uhsr.ac.in"),
+    ("BR_BCECE", "Bihar Combined Entrance Competitive Examination Board (UGMAC)", "BR", "https://bceceboard.bihar.gov.in"),
+]
+
 QUOTAS = [
     ("AIQ", "All India Quota", False, "Seats in government colleges filled through central counselling."),
     ("SQ", "State Quota", True, "Seats reserved for candidates meeting the state's domicile rules."),
@@ -111,6 +127,8 @@ SOURCES = [  # official portals; monitoring is off until a data admin enables it
     ("AIIMS Examinations", None, "https://www.aiimsexams.ac.in", "INI-CET."),
     ("Ministry of Ayush — AACCC", None, "https://aaccc.gov.in", "AYUSH counselling."),
     ("JoSAA", None, "https://josaa.nic.in", "Engineering (IIT/NIT) counselling."),
+    ("UHSR Rohtak — Haryana UG counselling", "HR_UHSR", "https://uhsr.ac.in", "Haryana state-quota MBBS/BDS allotment lists."),
+    ("BCECE Board — Bihar UGMAC", "BR_BCECE", "https://bceceboard.bihar.gov.in", "Bihar UGMAC MBBS/BDS/BVSc allotment and admitted lists."),
 ]
 
 PLAN_ENTITLEMENTS = {
@@ -196,6 +214,9 @@ def seed(db: Session) -> dict:
     for code, name, base in CATEGORIES:
         _upsert(db, Category, {"code": code}, {"name": name, "base_category": base, "is_pwd": False})
         _upsert(db, Category, {"code": f"{code}_PWD"}, {"name": f"{name} — PwD", "base_category": base, "is_pwd": True})
+    for code, name, base in STATE_CATEGORIES:
+        _upsert(db, Category, {"code": code}, {"name": name, "base_category": base, "is_pwd": False})
+        _upsert(db, Category, {"code": f"{code}_PWD"}, {"name": f"{name} — PwD", "base_category": base, "is_pwd": True})
     for code, name, dom, desc in QUOTAS:
         _upsert(db, Quota, {"code": code}, {"name": name, "requires_domicile": dom, "description": desc})
     for code, name, stream, body, mx, basis in EXAMS:
@@ -205,6 +226,8 @@ def seed(db: Session) -> dict:
         _upsert(db, Course, {"code": code}, {"name": name, "level": level, "stream": stream, "exam_code": exam, "duration_years": dur})
     _upsert(db, CounsellingAuthority, {"code": "MCC"}, {"name": "Medical Counselling Committee", "level": "central", "website": "https://mcc.nic.in",
                                                         "exams": ["NEET_UG", "NEET_PG", "NEET_MDS"]})
+    for code, name, st, web in STATE_AUTHORITIES:
+        _upsert(db, CounsellingAuthority, {"code": code}, {"name": name, "level": "state", "state_code": st, "website": web, "exams": ["NEET_UG"]})
     for code, name in (("PHY", "Physics"), ("CHE", "Chemistry"), ("BIO", "Biology")):
         _upsert(db, Subject, {"code": code}, {"name": name, "exam_code": "NEET_UG"})
     db.flush()

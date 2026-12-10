@@ -29,6 +29,13 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // Release builds run "lintVital" on every plugin module too. AGP's lint crashes on image_picker_android's
+        // sources (NoSuchMethodError in JavaDocParser), which fails the APK build. Lint still runs via `flutter analyze`
+        // and `./gradlew lint`; only the blocking vital check during assembleRelease is skipped.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

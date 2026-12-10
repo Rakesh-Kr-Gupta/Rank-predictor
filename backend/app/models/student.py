@@ -18,6 +18,7 @@ class StudentProfile(Base, TimestampMixin):
     nationality: Mapped[str] = mapped_column(String(20), default="indian")
     domicile_state: Mapped[str | None] = mapped_column(ForeignKey("states.code"))
     category_code: Mapped[str | None] = mapped_column(ForeignKey("categories.code"))
+    state_category_code: Mapped[str | None] = mapped_column(ForeignKey("categories.code"))
     is_pwd: Mapped[bool] = mapped_column(Boolean, default=False)
     board: Mapped[str | None] = mapped_column(String(60))
     class12_year: Mapped[int | None] = mapped_column(Integer)

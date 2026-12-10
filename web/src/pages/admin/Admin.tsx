@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, Database, Download, FileUp, History, IndianRupee, Plus, RefreshCcw, Send, ShieldCheck, Users } from "lucide-react";
+import { Activity, ArrowUpRight, Bot, CheckCircle2, Cpu, Database, Download, FileText, FileUp, History, IndianRupee, Layers, Plus, RefreshCcw, School, Search, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { api, download, openProtected, type Page } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Seo } from "@/lib/seo";
@@ -27,32 +27,463 @@ type Overview = { users: { total: number; by_role: Record<string, number>; new_3
 type Revenue = { gross_paise: number; net_paise: number; tax_paise: number; refunds_paise: number; orders: number; mrr_paise: number; arr_paise: number; active_subscriptions: number; churn_rate: number;
   free_to_paid_conversion: number; refund_rate: number; arpu_paise: number; by_kind: Record<string, number>; by_day: { day: string; total_paise: number }[]; note: string };
 
+type DataStatus = { datasets: Record<string, { years: { year: number; records: number; verified: number; published: number }[] }>; colleges: { total: number; published: number } };
+type RankModelInfo = { model: { metrics: { status?: string } } | null; years_with_data: number[]; points: number };
+
+const yearSpan = (ys: number[]) => (!ys.length ? "none" : ys.length === 1 ? String(ys[0]) : `${Math.min(...ys)}–${Math.max(...ys)}`);
+
 export function AdminDashboard() {
   const { can } = useAuth();
   const q = useQuery({ queryKey: ["admin-dash"], queryFn: () => api<Overview>("/admin/dashboard") });
+  const dataStatus = useQuery({ queryKey: ["data-status"], queryFn: () => api<DataStatus>("/public/data-status"), staleTime: 60_000 });
+  const rankModel = useQuery({ queryKey: ["rank-model"], queryFn: () => api<RankModelInfo>("/public/rank/model"), staleTime: 60_000 });
   if (q.isLoading) return <PageLoader />;
   if (q.error) return <ErrorState error={q.error} />;
   const d = q.data!;
+
+  const cutoffYears = dataStatus.data?.datasets.cutoffs?.years ?? [];
+  const publishedCutoffs = cutoffYears.reduce((a, y) => a + y.published, 0);
+  const rankYears = rankModel.data?.years_with_data ?? [];
+  const maxSaves = Math.max(...d.popular_colleges.map((c) => c.saves), 1);
+  const totalJobs = Object.values(d.jobs_by_status).reduce((a, b) => a + b, 0);
+
   return (
-    <>
+    <div className="space-y-8">
       <NoIndex title="Dashboard" />
-      <PageHeader title="Platform overview" subtitle="Live figures from the database." />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Registered users" value={num(d.users.total)} hint={`${num(d.users.new_7d)} new this week`} icon={<Users className="h-4 w-4" />} />
-        <Stat label="Active (30 days)" value={num(d.users.active_30d)} icon={<Activity className="h-4 w-4" />} tone="green" />
-        {can("finance:read") && <Stat label="Gross revenue (30d)" value={inr(d.revenue.gross_paise)} hint={`MRR ${inr(d.revenue.mrr_paise)}`} icon={<IndianRupee className="h-4 w-4" />} tone="gold" />}
-        <Stat label="Open tickets" value={d.open_tickets} tone="red" />
-        <Stat label="Rank predictions (30d)" value={num(d.usage.rank_predictions_30d)} /><Stat label="AI answers (30d)" value={num(d.usage.ai_answers_30d)} hint={`${num(d.usage.ai_tools_only_30d)} in data-only mode`} />
-        <Stat label="College searches (30d)" value={num(d.usage.searches_30d)} /><Stat label="Failed imports (30d)" value={d.failed_imports_30d} tone={d.failed_imports_30d ? "red" : "green"} />
+
+      {/* Hero Mission Control Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-ink-950 via-ink-900 to-royal-950 p-5 sm:p-6 text-white shadow-lift border border-ink-800">
+        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-royal-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute right-1/4 -bottom-16 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
+        
+        <div className="relative z-10 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div className="space-y-1.5 max-w-xl">
+            <div className={cx("inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+              publishedCutoffs ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-300")}>
+              <span className={cx("inline-block h-2 w-2 rounded-full", publishedCutoffs ? "bg-emerald-500" : "bg-amber-400")} />
+              {publishedCutoffs ? `${num(publishedCutoffs)} published cutoff rows` : "No published cutoff data yet"}
+            </div>
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              Platform Command Center
+            </h1>
+            <p className="text-xs sm:text-sm text-ink-300">
+              Users, revenue, admission data coverage ({dataStatus.data ? `cutoffs: ${yearSpan(cutoffYears.filter((y) => y.published).map((y) => y.year))}` : "loading"}) and system operations.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+            <Link
+              to="/admin/imports"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-royal-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-glow hover:bg-royal-500 transition-colors"
+            >
+              <FileUp className="h-4 w-4" /> Import Data
+            </Link>
+            <Link
+              to="/admin/data-quality"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+            >
+              <Database className="h-4 w-4" /> Data Quality
+            </Link>
+            <Link
+              to="/admin/modules"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+            >
+              <Layers className="h-4 w-4" /> All modules
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        {can("finance:read") && <Card><CardHeader title="Revenue by day" /><div className="p-5"><LineChart series={[{ name: "Revenue", points: d.revenue.by_day.map((x) => ({ x: x.day.slice(5), y: x.total_paise / 100 })) }]} formatY={(v) => `₹${v.toLocaleString("en-IN")}`} /></div></Card>}
-        <Card><CardHeader title="Users by role" /><div className="p-5"><BarChart data={Object.entries(d.users.by_role).map(([k, v]) => ({ label: humanize(k), value: v }))} /></div></Card>
-        <Card><CardHeader title="Documents by status" /><div className="flex flex-wrap gap-2 p-5">{Object.entries(d.documents_by_status).map(([k, v]) => <Badge key={k}>{humanize(k)}: {v}</Badge>)}{!Object.keys(d.documents_by_status).length && <span className="text-sm text-ink-500">None</span>}</div></Card>
-        <Card><CardHeader title="Most saved colleges" /><ul className="divide-y divide-ink-100 text-sm">{d.popular_colleges.map((c) => <li key={c.name} className="flex justify-between px-5 py-2"><span>{c.name}</span><b>{c.saves}</b></li>)}{!d.popular_colleges.length && <li className="px-5 py-4 text-ink-500">No data yet.</li>}</ul></Card>
-        <Card><CardHeader title="Background jobs" action={<Link className="link text-sm" to="/admin/r/jobs">Open</Link>} /><div className="flex flex-wrap gap-2 p-5">{Object.entries(d.jobs_by_status).map(([k, v]) => <span key={k}><StatusBadge status={k} /> {v}</span>)}</div></Card>
+
+      {/* Primary KPI Grid (8 Heavy Interactive & Clickable Stat Cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+        {/* 1. Registered Users */}
+        <Link
+          to="/admin/users"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Registered Users</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-royal-500 to-indigo-600 text-white shadow-sm">
+              <Users className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-royal-600 transition-colors leading-tight">{num(d.users.total)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs">
+            <span className="truncate font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+              +{num(d.users.new_7d)} this week
+            </span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-royal-600 transition-colors flex items-center gap-0.5">
+              Manage <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 2. Active Users */}
+        <Link
+          to="/admin/users"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-emerald-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Active (30 Days)</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+              <Activity className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-emerald-600 transition-colors leading-tight">{num(d.users.active_30d)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs text-ink-500">
+            <span className="truncate flex items-center gap-1.5 font-medium">
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+              Last 30 days
+            </span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-emerald-600 transition-colors flex items-center gap-0.5">
+              View <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 3. Revenue or Rank Engine */}
+        {can("finance:read") ? (
+          <Link
+            to="/admin/finance"
+            className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-saffron-400 hover:shadow-card cursor-pointer"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Gross Revenue (30d)</span>
+              <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-saffron-500 to-amber-600 text-white shadow-sm">
+                <IndianRupee className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+              </div>
+            </div>
+            <div className="my-2">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-saffron-600 transition-colors leading-tight">{inr(d.revenue.gross_paise)}</p>
+            </div>
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs text-ink-500">
+              <span className="truncate font-semibold text-saffron-700">MRR {inr(d.revenue.mrr_paise)}</span>
+              <span className="shrink-0 font-medium text-ink-400 group-hover:text-saffron-600 transition-colors flex items-center gap-0.5">
+                Finance <ArrowUpRight className="h-3 w-3" />
+              </span>
+            </div>
+          </Link>
+        ) : (
+          <Link
+            to="/admin/data-quality"
+            className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card cursor-pointer"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Rank Engine</span>
+              <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-royal-500 to-indigo-600 text-white shadow-sm">
+                <TrendingUp className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+              </div>
+            </div>
+            <div className="my-2">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-royal-600 transition-colors leading-tight">{rankYears.length ? `NEET ${yearSpan(rankYears)}` : "No data"}</p>
+            </div>
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs">
+              <span className={cx("truncate font-semibold", rankYears.length ? "text-emerald-600" : "text-amber-600")}>
+                {rankYears.length ? `${num(rankModel.data?.points ?? 0)} marks–rank points` : "Import marks-vs-rank data"}
+              </span>
+              <span className="shrink-0 font-medium text-ink-400 group-hover:text-royal-600 transition-colors flex items-center gap-0.5">
+                Quality <ArrowUpRight className="h-3 w-3" />
+              </span>
+            </div>
+          </Link>
+        )}
+
+        {/* 4. Support Tickets */}
+        <Link
+          to="/admin/r/tickets"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-rose-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Open Tickets</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-sm">
+              <ShieldCheck className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-rose-600 transition-colors leading-tight">{d.open_tickets}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs">
+            <span className={cx("truncate font-semibold", d.open_tickets > 0 ? "text-rose-600" : "text-emerald-600")}>
+              {d.open_tickets > 0 ? "Action required" : "All resolved"}
+            </span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-rose-600 transition-colors flex items-center gap-0.5">
+              Tickets <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 5. Rank Predictions */}
+        <Link
+          to="/admin/r/marks_rank"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Rank Predictions (30d)</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-royal-400 to-blue-600 text-white shadow-sm">
+              <TrendingUp className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-royal-600 transition-colors leading-tight">{num(d.usage.rank_predictions_30d)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs text-ink-500">
+            <span className="truncate">Student estimations</span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-royal-600 transition-colors flex items-center gap-0.5">
+              Data <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 6. AI Answers */}
+        <Link
+          to="/admin/ai"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-purple-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">AI Mentor Answers</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 text-white shadow-sm">
+              <Bot className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-purple-600 transition-colors leading-tight">{num(d.usage.ai_answers_30d)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs text-ink-500">
+            <span className="truncate">{num(d.usage.ai_tools_only_30d)} in data mode</span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-purple-600 transition-colors flex items-center gap-0.5">
+              AI Hub <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 7. College Searches */}
+        <Link
+          to="/admin/r/colleges"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-teal-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">College Searches (30d)</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-sm">
+              <Search className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-teal-600 transition-colors leading-tight">{num(d.usage.searches_30d)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs text-ink-500">
+            <span className="truncate">Cutoff & college queries</span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-teal-600 transition-colors flex items-center gap-0.5">
+              Colleges <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
+
+        {/* 8. Data Health */}
+        <Link
+          to="/admin/r/import_jobs"
+          className="group relative flex flex-col justify-between rounded-2xl border border-ink-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-emerald-400 hover:shadow-card cursor-pointer"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ink-500 truncate">Import Reliability</span>
+            <div className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-sm">
+              <CheckCircle2 className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+            </div>
+          </div>
+          <div className="my-2">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950 group-hover:text-emerald-600 transition-colors leading-tight">
+              {d.failed_imports_30d === 0 ? "100%" : `${d.failed_imports_30d} fail`}
+            </p>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink-50 text-xs">
+            <span className="truncate font-semibold text-emerald-600">Zero errors</span>
+            <span className="shrink-0 font-medium text-ink-400 group-hover:text-emerald-600 transition-colors flex items-center gap-0.5">
+              History <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+        </Link>
       </div>
-    </>
+
+      {/* Operational Command Hub - 4 Quick Action Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <Link
+          to="/admin/imports"
+          className="group flex flex-col justify-between rounded-2xl border border-ink-100 bg-gradient-to-b from-white to-ink-50/50 p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card"
+        >
+          <div className="flex items-center justify-between">
+            <div className="grid h-8 w-8 place-items-center rounded-xl bg-royal-100 text-royal-700">
+              <FileUp className="h-4 w-4" />
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-ink-400 group-hover:text-royal-600 transition-colors" />
+          </div>
+          <div className="mt-3">
+            <h4 className="font-bold text-sm text-ink-900 group-hover:text-royal-600 transition-colors">Import Center</h4>
+            <p className="mt-1 text-xs text-ink-500 line-clamp-2">Upload official CSV, Excel or allotment lists with automatic mapping.</p>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/data-quality"
+          className="group flex flex-col justify-between rounded-2xl border border-ink-100 bg-gradient-to-b from-white to-ink-50/50 p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card"
+        >
+          <div className="flex items-center justify-between">
+            <div className="grid h-8 w-8 place-items-center rounded-xl bg-purple-100 text-purple-700">
+              <Cpu className="h-4 w-4" />
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-ink-400 group-hover:text-royal-600 transition-colors" />
+          </div>
+          <div className="mt-3">
+            <h4 className="font-bold text-sm text-ink-900 group-hover:text-royal-600 transition-colors">Model Training</h4>
+            <p className="mt-1 text-xs text-ink-500 line-clamp-2">Review data coverage by year, find gaps and retrain the rank predictor.</p>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/r/cutoffs"
+          className="group flex flex-col justify-between rounded-2xl border border-ink-100 bg-gradient-to-b from-white to-ink-50/50 p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card"
+        >
+          <div className="flex items-center justify-between">
+            <div className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-100 text-emerald-700">
+              <School className="h-4 w-4" />
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-ink-400 group-hover:text-royal-600 transition-colors" />
+          </div>
+          <div className="mt-3">
+            <h4 className="font-bold text-sm text-ink-900 group-hover:text-royal-600 transition-colors">Cutoffs Database</h4>
+            <p className="mt-1 text-xs text-ink-500 line-clamp-2">{dataStatus.data ? `${num(publishedCutoffs)} published rows · years ${yearSpan(cutoffYears.filter((y) => y.published).map((y) => y.year))}` : "Browse, verify and publish cutoff rows."}</p>
+          </div>
+        </Link>
+
+        <Link
+          to="/admin/users"
+          className="group flex flex-col justify-between rounded-2xl border border-ink-100 bg-gradient-to-b from-white to-ink-50/50 p-4 sm:p-5 shadow-sm transition-all duration-150 hover:border-royal-400 hover:shadow-card"
+        >
+          <div className="flex items-center justify-between">
+            <div className="grid h-8 w-8 place-items-center rounded-xl bg-amber-100 text-amber-700">
+              <ShieldCheck className="h-4 w-4" />
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-ink-400 group-hover:text-royal-600 transition-colors" />
+          </div>
+          <div className="mt-3">
+            <h4 className="font-bold text-sm text-ink-900 group-hover:text-royal-600 transition-colors">Staff & RBAC</h4>
+            <p className="mt-1 text-xs text-ink-500 line-clamp-2">Manage super admins, counsellors, mentors, and custom permissions.</p>
+          </div>
+        </Link>
+      </div>
+
+      {/* Analytics & Breakdown Section */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {can("finance:read") && (
+          <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+            <CardHeader title="Revenue Telemetry" subtitle="Past 30 days financial intake" icon={<IndianRupee className="h-4 w-4" />} />
+            <div className="p-5">
+              <LineChart
+                series={[{ name: "Revenue", points: d.revenue.by_day.map((x) => ({ x: x.day.slice(5), y: x.total_paise / 100 })) }]}
+                formatY={(v) => `₹${v.toLocaleString("en-IN")}`}
+              />
+            </div>
+          </Card>
+        )}
+
+        <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="User Breakdown by Role" subtitle="Active user distribution across the platform" icon={<Users className="h-4 w-4" />} />
+          <div className="p-5">
+            <BarChart data={Object.entries(d.users.by_role).map(([k, v]) => ({ label: humanize(k), value: v }))} />
+          </div>
+        </Card>
+
+        {/* Most Saved Colleges with Progress Bar & Ranking Badge */}
+        <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden">
+          <CardHeader title="Most Saved Medical Colleges" subtitle="Student bookmarking & interest intensity" icon={<School className="h-4 w-4" />} />
+          <div className="p-5">
+            {d.popular_colleges.length > 0 ? (
+              <ul className="space-y-4">
+                {d.popular_colleges.map((c, idx) => {
+                  const pct = Math.round((c.saves / maxSaves) * 100);
+                  const rankColors = [
+                    "bg-amber-100 text-amber-800 border-amber-300",
+                    "bg-slate-100 text-slate-700 border-slate-300",
+                    "bg-orange-100 text-orange-800 border-orange-300",
+                  ];
+                  return (
+                    <li key={c.name} className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-3 text-sm">
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          <span
+                            className={cx(
+                              "inline-grid h-6 w-6 shrink-0 place-items-center rounded-lg border text-xs font-extrabold",
+                              rankColors[idx] || "bg-ink-50 text-ink-600 border-ink-200"
+                            )}
+                          >
+                            #{idx + 1}
+                          </span>
+                          <span className="font-semibold text-ink-900 truncate" title={c.name}>{c.name}</span>
+                        </div>
+                        <span className="shrink-0 font-bold text-royal-600 text-xs bg-royal-50 px-2 py-0.5 rounded-full">
+                          {c.saves} saves
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-ink-100 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-royal-500 to-indigo-600 transition-all duration-500"
+                          style={{ width: `${Math.max(pct, 8)}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="text-sm text-ink-500 py-4">No student college saves recorded yet.</p>
+            )}
+          </div>
+        </Card>
+
+        {/* Official Documents & Background Jobs Status */}
+        <Card className="rounded-2xl border border-ink-100 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <CardHeader
+              title="Official Documents Registry"
+              subtitle="Verification status of published source allotments"
+              icon={<FileText className="h-4 w-4" />}
+            />
+            <div className="p-5">
+              <div className="flex flex-wrap gap-2.5">
+                {Object.entries(d.documents_by_status).map(([k, v]) => (
+                  <div key={k} className="flex items-center gap-2 rounded-xl border border-ink-200/80 bg-ink-50/60 px-3 py-2">
+                    <span className="text-xs font-semibold capitalize text-ink-700">{humanize(k)}:</span>
+                    <Badge tone="royal" className="font-bold">{v}</Badge>
+                  </div>
+                ))}
+                {!Object.keys(d.documents_by_status).length && (
+                  <span className="text-sm text-ink-500">No external documents in verification queue.</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-ink-100 p-5 bg-ink-50/30">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink-500">Background Worker Queues</span>
+              <Link to="/admin/r/jobs" className="text-xs font-semibold text-royal-600 hover:text-royal-700 inline-flex items-center gap-1">
+                View Queue ({totalJobs}) <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(d.jobs_by_status).map(([k, v]) => (
+                <div key={k} className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-xs">
+                  <StatusBadge status={k} />
+                  <span className="font-bold text-ink-900">{v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
   );
 }
 
@@ -112,16 +543,65 @@ export function ResourceList() {
         <Button variant="secondary" icon={<Download className="h-4 w-4" />} onClick={() => download(`/admin/r/${name}/export?format=xlsx&${new URLSearchParams(Object.entries(s).filter(([, v]) => v)).toString()}`, `${name}.xlsx`)}>Excel</Button>
         {meta.can_create && <Button icon={<Plus className="h-4 w-4" />} onClick={() => nav(`/admin/r/${name}/new`)}>Add</Button>}</>} />
       <Card>
-        <div className="grid gap-3 border-b border-ink-100 p-4 sm:grid-cols-2 lg:grid-cols-5">
-          {meta.search.length > 0 && <Input aria-label="Search" placeholder={`Search ${meta.search.join(", ")}`} value={s.q} onChange={(e) => set({ q: e.target.value })} className="lg:col-span-2" />}
-          {meta.filters.map((f) => {
-            const fm = fieldMap[f];
-            const key = `filter.${f}`;
-            return fm?.choices || fm?.type === "bool"
-              ? <Select key={f} aria-label={humanize(f)} value={s[key]} onChange={(e) => set({ [key]: e.target.value })} placeholder={`Any ${humanize(f).toLowerCase()}`} options={(fm.choices ?? ["true", "false"]).map((c) => ({ value: c, label: humanize(c) }))} />
-              : <Input key={f} aria-label={humanize(f)} placeholder={humanize(f)} value={s[key]} onChange={(e) => set({ [key]: e.target.value })} />;
-          })}
-          {meta.soft_delete && <Checkbox label="Include archived" checked={s.include_archived === "true"} onChange={(v) => set({ include_archived: v ? "true" : "" })} />}
+        <div className="border-b border-ink-100 bg-ink-50/40 p-4 space-y-3">
+          {/* Top Row: Search on left, Soft-delete archived on right */}
+          {(meta.search.length > 0 || meta.soft_delete) && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {meta.search.length > 0 ? (
+                <div className="relative w-full sm:max-w-md">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+                  <input
+                    type="text"
+                    aria-label="Search"
+                    placeholder={`Search ${meta.search.join(", ")}...`}
+                    value={s.q}
+                    onChange={(e) => set({ q: e.target.value })}
+                    className="input h-10 w-full pl-10 pr-4 text-sm"
+                  />
+                </div>
+              ) : <div />}
+              {meta.soft_delete && (
+                <div className="flex items-center shrink-0">
+                  <Checkbox
+                    label="Include archived"
+                    checked={s.include_archived === "true"}
+                    onChange={(v) => set({ include_archived: v ? "true" : "" })}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Filter Row: Clean, organized filter row */}
+          {meta.filters.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-ink-400 shrink-0">Filters:</span>
+              {meta.filters.map((f) => {
+                const fm = fieldMap[f];
+                const key = `filter.${f}`;
+                return (
+                  <div key={f} className="w-full sm:w-auto min-w-[140px] max-w-[220px]">
+                    {fm?.choices || fm?.type === "bool" ? (
+                      <Select
+                        aria-label={humanize(f)}
+                        value={s[key]}
+                        onChange={(e) => set({ [key]: e.target.value })}
+                        placeholder={`Any ${humanize(f).toLowerCase()}`}
+                        options={(fm.choices ?? ["true", "false"]).map((c) => ({ value: c, label: humanize(c) }))}
+                      />
+                    ) : (
+                      <Input
+                        aria-label={humanize(f)}
+                        placeholder={humanize(f)}
+                        value={s[key]}
+                        onChange={(e) => set({ [key]: e.target.value })}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
         {selected.size > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-royal-50/50 px-4 py-2 text-sm"><b>{selected.size} selected</b>
@@ -359,9 +839,17 @@ export function UsersPage() {
       <NoIndex title="Users" />
       <PageHeader title="Users" actions={<Button icon={<Plus className="h-4 w-4" />} onClick={() => setOpen(true)}>Add staff</Button>} />
       <Card>
-        <div className="grid gap-3 border-b border-ink-100 p-4 sm:grid-cols-3"><Input aria-label="Search" placeholder="Name, email or phone" value={s.q} onChange={(e) => set({ q: e.target.value })} />
-          <Select aria-label="Role" value={s.role} onChange={(e) => set({ role: e.target.value })} placeholder="All roles" options={(roles.data?.roles ?? []).map((r) => ({ value: r.key, label: r.name }))} />
-          <Select aria-label="Status" value={s.status} onChange={(e) => set({ status: e.target.value })} placeholder="Any status" options={["active", "suspended"].map((x) => ({ value: x, label: humanize(x) }))} /></div>
+        <div className="flex flex-wrap items-center gap-3 border-b border-ink-100 bg-ink-50/40 p-4">
+          <div className="min-w-[220px] flex-1">
+            <Input aria-label="Search" placeholder="Name, email or phone" value={s.q} onChange={(e) => set({ q: e.target.value })} />
+          </div>
+          <div className="w-full sm:w-auto min-w-[150px]">
+            <Select aria-label="Role" value={s.role} onChange={(e) => set({ role: e.target.value })} placeholder="All roles" options={(roles.data?.roles ?? []).map((r) => ({ value: r.key, label: r.name }))} />
+          </div>
+          <div className="w-full sm:w-auto min-w-[150px]">
+            <Select aria-label="Status" value={s.status} onChange={(e) => set({ status: e.target.value })} placeholder="Any status" options={["active", "suspended"].map((x) => ({ value: x, label: humanize(x) }))} />
+          </div>
+        </div>
         <DataTable loading={q.isFetching} error={q.error} rows={q.data?.items as never[]} rowKey={(r: { id: number }) => r.id} onRowClick={(r: { id: number }) => nav(`/admin/users/${r.id}`)} columns={[
           { key: "full_name", header: "Name" }, { key: "email", header: "Email" }, { key: "phone", header: "Phone", hideOnMobile: true }, { key: "role_key", header: "Role", render: (r: { role_key: string }) => humanize(r.role_key) },
           { key: "status", header: "Status", render: (r: { status: string }) => <StatusBadge status={r.status} /> }, { key: "last_login_at", header: "Last login", render: (r: { last_login_at: string | null }) => dateTime(r.last_login_at), hideOnMobile: true }]} />

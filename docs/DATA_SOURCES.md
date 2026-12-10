@@ -2,7 +2,7 @@
 
 ## Policy (enforced in code, not just documented)
 
-1. **No invented numbers.** Ranks, cutoffs, seats, fees, bonds, stipends and dates come only from official documents or authorised imports. The repository ships **zero** such records.
+1. **No invented numbers.** Ranks, cutoffs, seats, fees, bonds, stipends and dates come only from official documents or authorised imports. The database seed creates **none** of them. Converted official files live in `data/official/` (each with its source document and checksum) and are loaded through the Import Centre pipeline.
 2. **Verify before publishing.** Every admission row has `verification_status` (`unverified → verified | rejected`) and `publish_status` (`draft → published | archived`). Public, student and AI endpoints read **only** rows that are `verified` **and** `published`.
    - The API refuses to publish an unverified row (`publish_after_verify`).
    - The verifier is recorded (`verified_by_id`, `verified_at`).
@@ -50,30 +50,29 @@
 6. **Publish** (`data:publish`). Live within seconds. Re-run `python manage.py train-rank-model` after marks-vs-rank imports.
 7. **Rollback** is available at any time: it restores previous values for every row the batch touched.
 
-## Missing-data report — current state of this deployment
+## Missing-data report — current state (10 Dec 2026)
 
-Generated from the production database schema after `seed`, using `analytics.data_completeness()`. It is also shown live in Admin → Completeness & sources.
+`data/official/` holds the datasets that could be obtained and checked so far. Load them with `python manage.py load-official-data`. Details, mapping rules and exclusions are in [`data/official/README.md`](../data/official/README.md).
 
-| Dataset | Years with verified data | Missing years (2011 – 2026) |
-|---|---|---|
-| Cutoffs (all authorities, rounds) | **none** | all |
-| Seat matrix | **none** | all |
-| Fees | **none** | all |
-| Marks-vs-rank points (rank model) | **none** | all |
-| Exam statistics (candidates appeared/qualified) | **none** | all |
-| Colleges | 0 published | all 36 states / UTs have 0 colleges |
+| Dataset | Years available | Source | Still missing |
+|---|---|---|---|
+| Exam statistics (registered, appeared, qualified) | **2019–2026** | NTA *Key Data Points* | 2017–2018 (CBSE-run years) |
+| Qualifying cut-offs by category (incl. PwD) | **2019–2026** | NTA / PIB press releases; 2022–23 from a secondary copy | 2017–2018 |
+| Marks → AIR points (rank predictor) | **2024** (4,797 points) | Haryana round-2 allotment list | All other years. The predictor works, but with *low* confidence until ≥ 3 years are loaded |
+| Cutoffs: Haryana state counselling | **2024** (R1, R2) | UHSR allotment list (docx copy) | 2017–2023, 2025–2026 |
+| Cutoffs: Bihar UGMAC | **2024** (final) | BCECE admitted list (docx copy) | Female-reserved seats; other years |
+| Cutoffs: MCC All-India Quota | none | mcc.nic.in (46 PDFs catalogued) | 2019–2026: site blocked from the build environment |
+| Cutoffs: other states | none | state portals | all |
+| Seat matrix, fees, college details | none | MCC, NMC, state fee notices | all |
 
-**Why it is empty:**
+**Why the rest is missing:**
+- The build environment cannot reach `*.nic.in`, `*.gov.in`, state portals or the Internet Archive. The network policy refuses them.
+- Nothing is filled in by hand or estimated.
 
-- The build environment could not reach any official portal: every request to `*.nic.in`, `nmc.org.in` and similar was refused by the network policy.
-- The requirement forbids dummy or fabricated data, so nothing was filled in.
-
-**What this means for users until data is imported:**
-
-- **Rank predictor:** returns `insufficient_data` with an explanation instead of a number.
-- **College finder, cutoffs, seat matrix, fees:** show empty states that link to this report.
-- **AI mentor:** says that no verified data exists for the question.
-- **Everything else works independently of admission data:** accounts, documents, choice-list building, counselling tracking, payments, mentors and admin.
+**What users see meanwhile:**
+- **Rank predictor:** an AIR range with *low* confidence, labelled with the years used.
+- **College analysis:** Haryana and Bihar state-quota seats only. NRI and minority seats appear only when the student asks for them.
+- **Gaps:** shown as "no verified data", never as numbers.
 
 ### First-load plan (recommended order)
 
