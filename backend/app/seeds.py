@@ -72,6 +72,9 @@ QUOTAS = [
     ("AIIMS", "AIIMS", False, None), ("JIPMER", "JIPMER", False, None), ("ESIC_IP", "ESIC Insured Persons", False, None),
     ("AFMC", "Armed Forces Medical College", False, None), ("MGMT", "Management / Private", False, None), ("NRI", "NRI", False, None),
     ("MINORITY", "Minority", False, None), ("OPEN_STATE", "State Open (non-domicile eligible)", False, None),
+    ("INTERNAL", "Institution-internal quota", False,
+     "Seats for the institution's own students or local domicile (DU, IP University, AMU, BHU, Jamia, JIPMER/Puducherry)."),
+    ("CW", "Children/Widows of Armed Forces personnel", False, "Needs a CW priority certificate from the Kendriya Sainik Board."),
 ]
 
 EXAMS = [

@@ -173,8 +173,36 @@ def test_repository_official_data_is_consistent(db):
     man = json.loads((d / "manifest.json").read_text())
     assert [r["file"] for r in rep] == [f["file"] for f in man["files"]]
     for r, f in zip(rep, man["files"]):
-        assert r["inserted"] == f["rows"], f["file"]
+        assert r["rows"] == f["rows"], f["file"]  # every row validated (the loader stops on any invalid row)
+        if f["dataset"] == "colleges":  # a college already loaded from another source is updated, not inserted
+            assert r["inserted"] + r["updated"] <= f["rows"], f["file"]
+        else:
+            assert r["inserted"] == f["rows"], f["file"]
     assert db.scalar(select(func.count()).select_from(QualifyingCutoff)) == 78
     assert db.scalar(select(func.count()).select_from(MarksRankPoint)) > 4000
     # every imported row carries provenance
     assert db.scalar(select(func.count()).select_from(Cutoff).where(Cutoff.source_document_id.is_(None))) == 0
+
+
+def test_mcc_labels_and_institute_identity():
+    # quota labels are matched on letters only (the PDFs split words: 'Deemed/Pai d Seats Quota')
+    assert conv._MCC_QUOTA_KEYS["deemedpaidseatsquota"] == "DEEMED"
+    assert conv._MCC_QUOTA_KEYS["delhiuniversityquota"] == "INTERNAL"
+    assert "foreigncountryquota" not in conv._MCC_QUOTA_KEYS  # unmapped quotas are excluded, never guessed
+    assert conv.mcc_category("EWS PwD") == "EWS_PWD" and conv.mcc_category("Open (Priority: 1)") == "GEN"
+    assert conv._place_state("Kasturba Medical College, Mangalore, India") == "KA"
+    assert conv._place_state("Some College, Pune, Chennai") is None  # two states named: not identified
+    raws = {
+        "Maulana Azad Medical College, New Delhi, Bahadur Shah Zafar Marg, Delhi (NCT), 110002": 5,
+        "GOVT. DENTAL COLLEGE & HOSP.,NAGPUR, Medical Square, Maharashtra, 440003": 3,
+        "GOVT. DENTAL COLLEGE & HOSP.,MUMBAI, P D Mello Road, Maharashtra, 400001": 3,
+        "Maulana Azad Medical College, New Delhi": 2,  # 2019-21 style: no address
+        "Unknown Institute": 1,
+    }
+    from collections import Counter
+
+    ident_of, name_of, _v, unmatched = conv._mcc_institutes(Counter(raws))
+    keys = list(raws)
+    assert ident_of[keys[0]] == ident_of[keys[3]] and ident_of[keys[0]][0] == "DL"
+    assert ident_of[keys[1]] != ident_of[keys[2]]  # generic name: one institute per place
+    assert "Unknown Institute" in unmatched

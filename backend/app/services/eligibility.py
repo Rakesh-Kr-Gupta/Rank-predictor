@@ -111,7 +111,7 @@ def _rule_check(db: Session, s: StudentInput, rule: EligibilityRule) -> dict:
     return {**base, "status": "info", "message": p.get("text") or rule.description}
 
 
-RESTRICTED_QUOTAS = ("NRI", "MINORITY")
+RESTRICTED_QUOTAS = ("NRI", "MINORITY", "INTERNAL", "CW", "ESIC_IP")
 
 
 def _base(code: str) -> str:
@@ -197,7 +197,8 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         stmt = stmt.where(Cutoff.quota_code.in_(s.quotas))
     else:
         # Quotas with a personal eligibility condition are shown only when asked for: NRI seats need NRI status or
-        # sponsorship, minority seats need membership of the institution's community.
+        # sponsorship, minority seats need membership of the institution's community, internal seats need study at or
+        # domicile of the institution, CW seats a Kendriya Sainik Board certificate, ESIC IP seats an insured parent.
         restricted = set(RESTRICTED_QUOTAS)
         if s.nationality in ("oci", "pio", "foreign", "nri"):
             restricted.discard("NRI")

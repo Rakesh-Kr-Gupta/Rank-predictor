@@ -574,6 +574,11 @@ def run_import(db: Session, job: ImportJob, *, progress: Callable[[int], None] |
             before = snapshot(obj)
             changed = False
             for kf, v in row.items():
+                if ds.key == "colleges" and kf == "alt_names":
+                    # several sources spell one college differently: keep every spelling seen so far
+                    v = sorted(set(obj.alt_names or []) | set(v or []))
+                if ds.key == "colleges" and kf == "institution_type" and v == "unverified":
+                    continue  # never downgrade a type another source established
                 if kf != "slug" and getattr(obj, kf, None) != v:
                     setattr(obj, kf, v)
                     changed = True

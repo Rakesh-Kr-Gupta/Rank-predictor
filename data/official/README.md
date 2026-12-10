@@ -22,6 +22,14 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `hr_2024_marks_rank.csv` | Marks → AIR points (rank predictor) | 4,797 | 2024 | 〃 | **secondary** |
 | `br_2024_colleges.csv` | Colleges (Bihar) | 29 | 2024 | Bihar UGMAC 2024 admitted list (BCECE) | **secondary** (docx copy) |
 | `br_2024_cutoffs.csv` | Closing ranks: Bihar UGMAC, final | 132 | 2024 | 〃 | **secondary** |
+| `br_2024_oc_{r1,r2,r3,stray}_cutoffs.csv` | Opening + closing ranks: Bihar UGMAC per round | 437 | 2024 | BCECE opening/closing-rank PDFs (Drive copies) | **secondary** |
+| `br_2026_oc_{r1,r2,r3,stray,final}_cutoffs.csv` | 〃 | 467 | 2026 | bceceboard.bihar.gov.in `UGMAC26_OCR_R1–R5.pdf` | official |
+| `br_2024_oc_colleges.csv`, `br_2026_oc_colleges.csv` | Colleges (Bihar) with alternative spellings | 29 / 38 | 2024, 2026 | 〃 | as above |
+| `hr_{2023…2026}_{round}_cutoffs.csv` | Closing ranks: Haryana state counselling per round | 1,032 | 2023–2026 | UHSR allotment-list PDFs (Drive copies) | **secondary** |
+| `hr_{2023…2026}_pdf_colleges.csv` | Colleges (Haryana) | 85 | 2023–2026 | 〃 | **secondary** |
+| `hr_{2023…2026}_pdf_marks_rank.csv` | Marks → AIR points | 10,426 | 2023–2026 | 〃 | **secondary** |
+| `mcc_{year}_{round}_cutoffs.csv` (30 files) | Opening + closing ranks + seats: MCC (AIQ, Deemed, Central, AIIMS, JIPMER, ESIC, NRI, Minority, internal, CW quotas) for MBBS, BDS, B.Sc Nursing | 51,965 | 2019–2026 | MCC UG allotment-result PDFs, mcc.nic.in archive | official (2026: MCC marks it *provisional*) |
+| `mcc_colleges.csv` | Colleges named in MCC results, with state and alternative spellings | 681 | 2019–2026 | 〃 | official |
 
 ### Mapping rules
 - **Haryana**
@@ -36,6 +44,14 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Excluded and counted in the manifest:
     - female-reserved seats (751), because the platform has no gender filter yet;
     - the labels DQ (116), MM (171) and SM (47), whose meaning is not printed in the list.
+- **MCC** (`official_data.py mcc`, rows pre-extracted with `scripts/mcc_extract.py`; roll numbers are never written)
+  - One row per institute / course / quota / category / round: opening rank = lowest AIR allotted in that round, closing rank = highest, seats = number allotted (fresh allotments and upgrades in that round).
+  - Quota labels are matched on letters only (the PDFs split words). Muslim/Jain/Jamia quotas → MINORITY; DU, IP University, AMU, BHU, Jamia internal and Puducherry-domicile quotas → `INTERNAL`; armed-forces children/widows → `CW`; ESI insured persons → `ESIC_IP`; "Open Seat Quota" → AIIMS / JIPMER / CENTRAL by institute.
+  - The eligibility engine hides NRI, MINORITY, INTERNAL, CW and ESIC_IP seats unless the student asks for that quota.
+  - Institutes: grouped by the state + PIN printed after each name (2022 onwards). Names printed without an address (2019–2021, and many 2026 entries) are bound to the one known institute with the same name, the same printed address, or a name that one institute's name starts with. Otherwise the state comes from a city or state named in the text. Anything still ambiguous is excluded and counted (`unidentified_institutes` in the manifest; ≤2.2 % of seats in every file).
+  - A college renamed between years (for example 2026 deemed universities) may appear twice, once per spelling.
+  - Excluded and counted: female-only seats, Foreign Country quota, AMU self-finance all-India and JMI dental quotas.
+  - Not available: MCC 2017–2018 results are not on the MCC archive; the 2019 Round-2 result is missing there as well.
 - **College type** comes only from the printed name ("Govt.", "Government", "ESIC"). Every other college is `unverified` until an admin confirms its type in Admin → Colleges.
 
 ## Load it
@@ -60,17 +76,20 @@ pip install -r backend/requirements-dev.txt
 python backend/scripts/official_data.py nta     --src <folder with nta_*.csv> --out data/official
 python backend/scripts/official_data.py haryana --src haryana-neet-ug-round-2-seat-allotment-result-2024.docx --out data/official
 python backend/scripts/official_data.py bihar   --src UGMAC2024_FS_ADCL.docx --out data/official
+python backend/scripts/official_data.py bihar-oc    --src <folder with the opening/closing PDFs + sources.json> --out data/official
+python backend/scripts/official_data.py haryana-pdf --src <folder with the allotment PDFs + sources.json> --out data/official
+python backend/scripts/mcc_extract.py <result.pdf> <folder>/<year>_<round>.jsonl   # once per MCC result PDF
+python backend/scripts/official_data.py mcc         --src <folder with selection.json, PDFs and JSONL> --out data/official
 ```
 
-## Not here yet (needs network access to the official sites)
+## Not here yet
 
-| Missing | Source |
+| Missing | Why |
 |---|---|
-| MCC All-India-Quota closing ranks, 2019–2026 (46 result PDFs) | mcc.nic.in / cdnbbsr.s3waas.gov.in |
-| Madhya Pradesh closing ranks with NEET scores, 2018–2026 (70 PDFs) | dme.mponline.gov.in |
-| Other states: UP, Rajasthan, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB, … | each state's counselling site |
-| Marks-vs-rank for years other than 2024 | MP lists, NTA result data |
+| MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
+| Madhya Pradesh, UP, Rajasthan, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
+| Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |
 | College master: fees, intake, seat matrix | NMC, MCC, state fee notices |
 
-These sites are blocked from the build environment. Allow them (see `docs/DATA_SOURCES.md`) or run the download scripts on a normal internet connection. Then convert and load the results the same way.
+Convert and load these the same way when the documents are available.

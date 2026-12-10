@@ -2,7 +2,10 @@
 
     python scripts/official_data.py nta      --src <dir with nta_*.csv>                 --out ../data/official
     python scripts/official_data.py haryana  --src <haryana round-2 allotment .docx>    --out ../data/official
+    python scripts/official_data.py haryana-pdf --src <dir: DMER Haryana allotment PDFs + sources.json> --out ../data/official
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
+    python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
+    python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -188,10 +191,11 @@ HR_COURSE = {"mbbs": "MBBS", "bds": "BDS"}
 
 
 def hr_category(label: str) -> tuple[str, str] | None:
-    lab = clean(label).upper()
-    if lab.startswith("NRI CATEGORY"):
+    # compare letters only: 2026 lists print 'OPEN CAT', earlier ones 'OPEN_CAT', and PDF text can split a word ('P WBD')
+    lab = re.sub(r"[^A-Z]", "", clean(label).upper())
+    if lab.startswith("NRICATEGORY"):
         return ("NRI", "GEN")  # NRI sub-categories I–VI are priority tiers inside the NRI quota
-    return HR_CATEGORY.get(lab)
+    return {re.sub(r"[^A-Z]", "", k): v for k, v in HR_CATEGORY.items()}.get(lab)
 
 
 def convert_haryana(src: Path, out: Path, year: int = 2024) -> dict:
@@ -256,6 +260,94 @@ def convert_haryana(src: Path, out: Path, year: int = 2024) -> dict:
     m.save()
     return {"candidates": rows_read, "seats": len(seats), "cutoff_rows": len(cutoffs), "colleges": len(colleges),
             "marks_rank_points": len(pairs), "excluded": dict(excluded)}
+
+
+def convert_haryana_pdf(src: Path, out: Path) -> dict:
+    """DMER Haryana round-wise allotment PDFs (2023 onwards). ``src`` holds the PDFs and a sources.json naming, per file,
+    its year, round, title, URL and reliability. Single-round lists and the two-block 'previous round / this round' lists
+    are both read by their printed headers; only the current round's block is used. Names, father's names, registration
+    numbers and login ids are never read into the output."""
+    import pdfplumber
+
+    spec = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report, pairs_by_year, colleges_by_year = {}, defaultdict(set), defaultdict(set)
+    for e in spec:
+        seats, excluded, rows_read = [], Counter(), 0
+        with pdfplumber.open(src / e["file"]) as pdf:
+            lay = None
+            for page in pdf.pages:
+                for table in page.extract_tables():
+                    for r in table:
+                        cells = [clean(c) for c in r]
+                        h = [norm_header(c) for c in cells]
+                        if h and h[0] in ("srno",):
+                            inst = [i for i, x in enumerate(h) if x.startswith("allottedinstitute")]
+                            if not inst:
+                                continue
+                            i = inst[-1]  # current-round block
+                            def find(pred, start=0, h=h):
+                                return next((j for j in range(start, len(h)) if pred(h[j])), None)
+                            lay = {"n": len(h), "rank": find(lambda x: x.endswith("rank") or x.endswith("air")),
+                                   "score": find(lambda x: "score" in x), "inst": i,
+                                   "course": find(lambda x: "course" in x, i + 1) if len(inst) > 1 else find(lambda x: "course" in x),
+                                   "cat": find(lambda x: x.startswith("allottedcat"), i + 1) if len(inst) > 1 else find(lambda x: x.startswith("allottedcat"))}
+                            if None in lay.values():
+                                raise SystemExit(f"{e['file']}: unrecognised header {h}")
+                            continue
+                        if lay is None or len(cells) != lay["n"] or not cells[0].isdigit():
+                            continue
+                        rows_read += 1
+                        rank_s, score_s = cells[lay["rank"]].replace(",", ""), cells[lay["score"]]
+                        if not rank_s.isdigit():
+                            excluded["no_rank"] += 1
+                            continue
+                        rank = int(rank_s)
+                        if re.fullmatch(r"-?\d+", score_s):
+                            pairs_by_year[e["year"]].add((int(score_s), rank))
+                        inst, course, cat = cells[lay["inst"]], cells[lay["course"]], cells[lay["cat"]]
+                        if inst in ("", "-") or not course or course == "-":
+                            continue  # nothing allotted in this round
+                        cc = HR_COURSE.get(re.sub(r"[^a-z]", "", course.lower()))
+                        if not cc:
+                            excluded[f"course:{course}"] += 1
+                            continue
+                        qc = hr_category(cat)
+                        if not qc:
+                            excluded[f"category:{cat}"] += 1
+                            continue
+                        seats.append({"year": e["year"], "college": inst, "state_code": "HR", "course_code": cc, "authority_code": "HR_UHSR",
+                                      "quota_code": qc[0], "category_code": qc[1], "round": e["round"], "rank": rank})
+                        colleges_by_year[e["year"]].add(inst)
+        if not rows_read:
+            raise SystemExit(f"{e['file']}: no candidate rows found")
+        source = {"title": e["title"], "publisher": "Department of Medical Education and Research, Haryana", "url": e.get("url"),
+                  "reliability": e["reliability"], "doc_kind": "allotment", "sha256": sha256_of(src / e["file"]),
+                  "data_year": e["year"], "note": e.get("note")}
+        cutoffs = aggregate_cutoffs(seats)
+        name = f"hr_{e['year']}_{e['round'].lower()}_cutoffs.csv"
+        write_csv(out / name, CUTOFF_FIELDS, cutoffs)
+        m.put({"file": name, "dataset": "cutoffs", "order": 31, "rows": len(cutoffs), "years": [e["year"]], "source": source,
+               "seats_counted": len(seats), "excluded": dict(excluded),
+               "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."})
+        report[name] = {"candidates": rows_read, "seats": len(seats), "cutoff_rows": len(cutoffs), "excluded": dict(excluded)}
+        e["_source"] = source
+    for year in sorted(colleges_by_year):
+        first = next(x for x in spec if x["year"] == year)
+        cname = f"hr_{year}_pdf_colleges.csv"
+        write_csv(out / cname, COLLEGE_FIELDS, [{"name": c, "state_code": "HR", "institution_type": institution_type_from_name(c)}
+                                                for c in sorted(colleges_by_year[year])])
+        m.put({"file": cname, "dataset": "colleges", "order": 21, "rows": len(colleges_by_year[year]), "years": [year], "source": first["_source"]})
+        pairs = sorted(pairs_by_year[year], key=lambda p: (-p[0], p[1]))
+        mname = f"hr_{year}_pdf_marks_rank.csv"
+        write_csv(out / mname, MARKS_FIELDS, [{"exam_code": "NEET_UG", "year": year, "marks": sc, "rank": rk, "origin": "allotment_list"}
+                                             for sc, rk in pairs])
+        m.put({"file": mname, "dataset": "marks_rank", "order": 40, "rows": len(pairs), "years": [year], "source": first["_source"],
+               "notes": f"Anonymous (NEET score, NEET AIR) pairs printed in the {year} Haryana allotment lists "
+                        f"({', '.join(x['file'] for x in spec if x['year'] == year)})."})
+        report[mname] = len(pairs)
+    m.save()
+    return report
 
 
 # ---------------------------------------------------------------- Bihar ----
@@ -323,16 +415,501 @@ def convert_bihar(src: Path, out: Path, year: int = 2024) -> dict:
     return {"candidates": rows_read, "seats": len(seats), "cutoff_rows": len(cutoffs), "colleges": len(colleges), "excluded": dict(excluded)}
 
 
+BR_OC_COURSE = {"mbbs": "MBBS", "bds": "BDS", "bvscah": "BVSC"}
+
+
+# Printed spellings of one institute that differ by more than spacing/punctuation. Only corrections that are
+# unambiguous from the documents themselves (same course, same city, one-letter difference) are listed.
+BR_NAME_ALIASES = {"buddhainstofdentalsciencehospital": "budhainstofdentalsciencehospital"}
+
+
+def _name_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def _br_oc_header(h: str) -> str:
+    """The same columns are labelled differently between rounds: 'NEET-AIR OPENING RANK', 'NEET OPENING RANK',
+    'NEET ALL INDIA RANK / OPENING RANK', 'NEET RANK / OPENING RANK'; 'CATEGORTY' is printed in the 2024 stray list."""
+    h = re.sub(r"^neet(allindia|air)?(rank)?(opening|closing)rank$", r"neetair\3rank", h)
+    return "category" if h == "categorty" else h
+
+
+def convert_bihar_oc(src: Path, out: Path) -> dict:
+    """Bihar UGMAC round-wise 'opening and closing rank' PDFs (one row per institute/course/seat type/category).
+
+    ``src`` is a directory holding the PDFs and a sources.json that names, for each file, its year, round, title,
+    URL and reliability. The NEET AIR opening/closing columns are used; the state-merit columns are not.
+    """
+    import pdfplumber
+
+    spec = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report = {}
+    # names already registered (admitted-list conversion) win, so both datasets bind to the same college row
+    known: dict[str, str] = {}
+    for f in sorted(out.glob("br_*_colleges.csv")):
+        if "_oc_" not in f.name:
+            for r in csv.DictReader(f.open(encoding="utf-8")):
+                known.setdefault(_name_key(r["name"]), r["name"])
+    variants: dict[str, Counter] = defaultdict(Counter)
+    colleges_by_year: dict[int, set[str]] = defaultdict(set)
+
+    def key_of(name: str) -> str:
+        k = _name_key(name)
+        return BR_NAME_ALIASES.get(k, k)
+
+    pending: list[tuple[dict, list[dict], Counter]] = []
+    for e in spec:
+        path = src / e["file"]
+        rows, excluded = [], Counter()
+        with pdfplumber.open(path) as pdf:
+            for page in pdf.pages:
+                for table in page.extract_tables():
+                    hdr, top = None, None
+                    for r in table:
+                        cells = [clean(c) for c in r]
+                        h = [_br_oc_header(norm_header(c)) for c in cells]
+                        if h and h[0] in ("institute", "institutename"):
+                            if "neetairclosingrank" in h:  # one-line header (2026)
+                                hdr, top = h, None
+                            else:  # two-line header (2024): 'NEET ALL INDIA RANK' spans OPENING RANK / CLOSING RANK
+                                top = []
+                                for x in h:
+                                    top.append(x or (top[-1] if top else ""))
+                            continue
+                        if top is not None and "openingrank" in h:
+                            hdr = [_br_oc_header(t + b) if b else t for t, b in zip(top, h)]
+                            top = None
+                            continue
+                        if hdr is None or len(cells) != len(hdr) or not cells[0]:
+                            continue
+                        row = dict(zip(hdr, cells))
+                        inst = row.get("institute") or row.get("institutename", "")
+                        course, seat, cat = row.get("course") or row.get("coursename", ""), row["seattype"], row["category"]
+                        o, c = row["neetairopeningrank"].replace(",", ""), row["neetairclosingrank"].replace(",", "")
+                        cc = BR_OC_COURSE.get(re.sub(r"[^a-z]", "", course.lower()))
+                        if not cc:
+                            excluded[f"course:{course}"] += 1
+                            continue
+                        if seat.upper() != "GENERAL":
+                            excluded[f"seat_type:{seat}"] += 1  # female-reserved seats: the platform has no gender filter yet
+                            continue
+                        qc = BR_CATEGORY.get(cat.upper())
+                        if not qc:
+                            excluded[f"category:{cat}"] += 1
+                            continue
+                        if not (o.isdigit() and c.isdigit()):
+                            excluded["missing_rank"] += 1
+                            continue
+                        variants[key_of(inst)][inst] += 1
+                        rows.append({"exam_code": "NEET_UG", "year": e["year"], "college": key_of(inst), "course_code": cc,
+                                     "authority_code": "BR_BCECE", "quota_code": qc[0], "category_code": qc[1], "round": e["round"],
+                                     "opening_rank": int(o), "closing_rank": int(c), "seats_allotted": ""})
+                        colleges_by_year[e["year"]].add(key_of(inst))
+        if not rows:
+            raise SystemExit(f"{e['file']}: no opening/closing rows found")
+        pending.append((e, rows, excluded))
+    canon = {k: known.get(k) or v.most_common(1)[0][0] for k, v in variants.items()}
+    for e, rows, excluded in pending:
+        path = src / e["file"]
+        for r in rows:
+            r["college"] = college_ref(canon[r["college"]], "BR")
+        keys = Counter((r["college"], r["course_code"], r["quota_code"], r["category_code"]) for r in rows)
+        dupes = [k for k, n in keys.items() if n > 1]
+        if dupes:
+            raise SystemExit(f"{e['file']}: {len(dupes)} duplicate seat groups, e.g. {dupes[:2]}")
+        name = f"br_{e['year']}_oc_{e['round'].lower()}_cutoffs.csv"
+        write_csv(out / name, CUTOFF_FIELDS, sorted(rows, key=lambda r: (r["course_code"], r["college"], r["quota_code"], r["category_code"])))
+        source = {"title": f"BCECE Board — {e['title']}", "publisher": "Bihar Combined Entrance Competitive Examination Board",
+                  "url": e.get("url"), "reliability": e["reliability"], "doc_kind": "cutoff", "sha256": sha256_of(path),
+                  "data_year": e["year"], "note": e.get("note")}
+        m.put({"file": name, "dataset": "cutoffs", "order": 31, "rows": len(rows), "years": [e["year"]], "source": source,
+               "excluded": dict(excluded),
+               "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward "
+                        "labels are excluded. Seat counts are not printed in this document."})
+        report[name] = {"rows": len(rows), "excluded": dict(excluded)}
+    for year, names in colleges_by_year.items():
+        first = next(x for x in spec if x["year"] == year)
+        cname = f"br_{year}_oc_colleges.csv"
+        write_csv(out / cname, COLLEGE_FIELDS + ["alt_names"],
+                  [{"name": canon[k], "state_code": "BR", "institution_type": institution_type_from_name(canon[k]),
+                    "alt_names": "|".join(sorted(v for v in variants[k] if v != canon[k]))} for k in sorted(names, key=lambda k: canon[k])])
+        m.put({"file": cname, "dataset": "colleges", "order": 21, "rows": len(names), "years": [year],
+               "source": {"title": f"BCECE Board — {first['title']}", "publisher": "Bihar Combined Entrance Competitive Examination Board",
+                          "url": first.get("url"), "reliability": first["reliability"], "doc_kind": "cutoff",
+                          "sha256": sha256_of(src / first["file"]), "data_year": year, "note": first.get("note")}})
+    m.save()
+    return report
+
+
+# ---------------------------------------------------------------- MCC (All India counselling) ----
+# Quota labels exactly as printed in MCC UG result PDFs (2019/2020 use the abbreviations from each PDF's legend,
+# 2021 onwards print full names). Values are platform quota codes; "OPEN" is resolved per institute below.
+MCC_QUOTA = {
+    "aiq": "AIQ", "all india": "AIQ", "b.sc nursing all india": "AIQ",
+    "open seat quota": "OPEN", "ams": "AIIMS", "jno": "JIPMER", "aon": "CENTRAL", "bon": "CENTRAL", "jon": "CENTRAL",
+    "mng": "DEEMED", "deemed/paid seats quota": "DEEMED",
+    # 2026 prints 'Self-Financed Merit Seat' for the deemed universities' paid seats (the 2026 lists have no
+    # 'Deemed/Paid Seats Quota' label; the same institutes, Open category only)
+    "self-financed merit seat": "DEEMED",
+    "nri": "NRI", "non-resident indian": "NRI", "anr": "NRI", "jnr": "NRI", "non-resident indian(amu)quota": "NRI",
+    "mm": "MINORITY", "jm": "MINORITY", "jmq": "MINORITY", "mw": "MINORITY", "muslim minority quota": "MINORITY",
+    "jain minority quota": "MINORITY", "jamia muslim quota": "MINORITY", "jamia muslim women quota": "MINORITY",
+    "muslim quota": "MINORITY", "muslim obc quota": "MINORITY", "muslim women quota": "MINORITY",
+    "du": "INTERNAL", "ip": "INTERNAL", "amu": "INTERNAL", "bhu": "INTERNAL", "ji": "INTERNAL", "jei": "INTERNAL",
+    "delhi university quota": "INTERNAL", "ip university quota": "INTERNAL", "aligarh muslim university (amu) quota": "INTERNAL",
+    "internal -puducherry ut domicile": "INTERNAL", "b.sc nursing delhi ncr": "INTERNAL",
+    "cw": "CW", "delhi ncr children/widows of personnel of the armed forces (cw) quota": "CW", "b.sc nursing delhi ncr cw quota": "CW", "b.sc nursing ip cw quota": "CW",
+    "jamia internal quota": "INTERNAL", "(amu)self finance internal": "INTERNAL", "muslim st quota": "MINORITY",
+    "non-resident indian(jamia)quota": "NRI",
+    "delhi ncr children/widows of personnel of the armed forces (cw) du quota": "CW",
+    "delhi ncr children/widows of personnel of the armed forces (cw) ip quota": "CW",
+    "esi": "ESIC_IP", "employees state insurance scheme(esi)": "ESIC_IP",
+    "employees state insurance scheme nursing quota (esi- ip quota nursing)": "ESIC_IP",
+}
+_MCC_QUOTA_KEYS: dict = {}  # filled below from MCC_QUOTA (letters only: PDF text can split words, 'Pai d')
+MCC_CATEGORY = {"gn": "GEN", "open": "GEN", "obc": "OBC", "sc": "SC", "st": "ST", "ew": "EWS", "ewno": "EWS", "ews": "EWS"}
+_MCC_QUOTA_KEYS.update({re.sub(r"[^a-z]", "", k): v for k, v in MCC_QUOTA.items()})
+MCC_COURSE = {"mbbs": "MBBS", "bds": "BDS", "bscnursing": "BSC_NURSING"}
+MCC_ROUND = {"R1": "R1", "R2": "R2", "R3": "R3", "MOPUP": "MOPUP", "MOPUPa": "MOPUP", "STRAY": "STRAY", "MOPUP2": "STRAY"}
+STATE_NAMES = {
+    "andaman and nicobar islands": "AN", "andhra pradesh": "AP", "arunachal pradesh": "AR", "assam": "AS", "bihar": "BR",
+    "chandigarh": "CH", "chhattisgarh": "CG", "dadra and nagar haveli": "DH", "daman and diu": "DH",
+    "dadra and nagar haveli and daman and diu": "DH", "delhi": "DL", "delhi (nct)": "DL", "new delhi": "DL", "goa": "GA",
+    "gujarat": "GJ", "haryana": "HR", "himachal pradesh": "HP", "jammu and kashmir": "JK", "jammu & kashmir": "JK",
+    "jharkhand": "JH", "karnataka": "KA", "kerala": "KL", "ladakh": "LA", "lakshadweep": "LD", "madhya pradesh": "MP",
+    "maharashtra": "MH", "manipur": "MN", "meghalaya": "ML", "mizoram": "MZ", "nagaland": "NL", "odisha": "OD", "orissa": "OD",
+    "puducherry": "PY", "pondicherry": "PY", "punjab": "PB", "rajasthan": "RJ", "sikkim": "SK", "tamil nadu": "TN",
+    "telangana": "TS", "tripura": "TR", "uttar pradesh": "UP", "uttarakhand": "UK", "west bengal": "WB",
+}
+_FEMALE = re.compile(r"\(\s*female seats? only\s*\)\s*$", re.I)
+_ADDR = re.compile(r"^(?P<body>.*?),\s*(?P<state>[A-Za-z &().]+?)\s*,\s*(?P<pin>\d{5,6})\s*$")
+_STATE_KEYS = {re.sub(r"[^a-z]", "", k): v for k, v in STATE_NAMES.items()}
+
+
+def mcc_category(label: str) -> str | None:
+    lab = re.sub(r"\(\s*priority\s*:[^)]*\)", "", label, flags=re.I).strip().lower()  # CW priority tier, not a category
+    pwd = re.sub(r"[^a-z]", "", lab).endswith("pwd")
+    base = re.sub(r"[^a-z]", "", lab)
+    base = base[:-3] if pwd else base
+    code = MCC_CATEGORY.get(base)
+    return (f"{code}_PWD" if pwd else code) if code else None
+
+
+def _parse_institute(raw: str):
+    """-> (state_code|None, pin|None, name, rest). Addressed strings (2022+) are '<name>,<address>, <State>, <PIN>' where
+    the name/address separator is a comma without a following space or a comma with a space before it; commas inside
+    the name look like 'KGMC, LUCKNOW'. PDF text can split words ('Karnatak a'), so the state is matched on letters only."""
+    s = re.sub(r"\s+", " ", raw).strip()
+    m = _ADDR.match(s)
+    if not m:
+        return None, None, s, ""
+    st = _STATE_KEYS.get(re.sub(r"[^a-z]", "", m.group("state").lower()))
+    segs = re.split(r"\s+,\s*|,(?=\S)", m.group("body"), maxsplit=1)
+    return st, m.group("pin"), segs[0].strip(" ,"), (segs[1].strip(" ,") if len(segs) > 1 else "")
+
+
+_GENERIC = {"govt", "government", "medical", "dental", "college", "hospital", "hosp", "and", "institute", "inst", "instt",
+            "of", "sciences", "science", "research", "autonomous", "state", "the", "centre", "center", "mc", "sci"}
+
+
+# Cities printed in MCC institute strings that carry no state/PIN (2019-2021 short names, 2026 '<name>,<address>').
+# Each is unambiguous within India; a string naming places of two different states is left unidentified.
+MCC_CITY_STATE = {
+    "mangalore": "KA", "mangaluru": "KA", "manipal": "KA", "mysuru": "KA", "mysore": "KA", "bangalore": "KA",
+    "bengaluru": "KA", "banglore": "KA", "kolar": "KA", "gulbarga": "KA", "kalaburagi": "KA", "vijayapura": "KA",
+    "bijapur": "KA", "hubballi": "KA", "hubli": "KA", "bellary": "KA", "ballari": "KA", "belagavi": "KA", "belgaum": "KA",
+    "davangere": "KA", "tumkur": "KA", "kodagu": "KA", "karwar": "KA", "chamarajanagar": "KA", "mandya": "KA",
+    "shimoga": "KA", "raichur": "KA", "hassan": "KA", "bidar": "KA", "koppal": "KA", "gadag": "KA",
+    "wardha": "MH", "sevagram": "MH", "nagpur": "MH", "pune": "MH", "mumbai": "MH", "navi mumbai": "MH",
+    "panvel": "MH", "vashi": "MH", "nerul": "MH", "loni": "MH", "kolhapur": "MH", "sangli": "MH", "karad": "MH",
+    "aurangabad": "MH", "ahmednagar": "MH", "nashik": "MH", "sawangi": "MH", "juhu": "MH",
+    "chennai": "TN", "kancheepuram": "TN", "kanchipuram": "TN", "hosur": "TN", "trichy": "TN", "tiruchirapalli": "TN",
+    "perambalur": "TN", "madurai": "TN", "coimbatore": "TN", "salem": "TN", "maduranthagam": "TN", "chengalpattu": "TN",
+    "pondicherry": "PY", "puducherry": "PY", "pondycherry": "PY",
+    "kolkata": "WB", "darjeeling": "WB", "burdwan": "WB", "bankura": "WB", "midnapore": "WB",
+    "berhampur": "OD", "bhubaneswar": "OD", "cuttack": "OD", "burla": "OD",
+    "hyderabad": "TS", "secunderabad": "TS", "warangal": "TS", "bibinagar": "TS",
+    "faridkot": "PB", "patiala": "PB", "amritsar": "PB", "ludhiana": "PB",
+    "ghaziabad": "UP", "aligarh": "UP", "varanasi": "UP", "lucknow": "UP", "saifai": "UP", "etawah": "UP",
+    "kasna": "UP", "greater noida": "UP", "badaun": "UP", "gorakhpur": "UP", "meerut": "UP",
+    "thiruvananthapuram": "KL", "kollam": "KL", "kochi": "KL", "kozhikode": "KL", "thrissur": "KL",
+    "patna": "BR", "gwalior": "MP", "indore": "MP", "bhopal": "MP", "jabalpur": "MP", "ambikapur": "CG", "raipur": "CG",
+    "rewari": "HR", "faridabad": "HR", "rohtak": "HR", "alwar": "RJ", "jaipur": "RJ", "jodhpur": "RJ",
+    "hamirpur": "HP", "shimla": "HP", "anantapuramu": "AP", "ananthapuram": "AP", "vijayawada": "AP", "tirupati": "AP",
+    "srinagar garhwal": "UK", "dehradun": "UK", "rishikesh": "UK", "guwahati": "AS", "silchar": "AS",
+    "jammu": "JK", "agartala": "TR", "imphal": "MN", "shillong": "ML", "ranchi": "JH", "goa": "GA",
+    "new delhi": "DL", "delhi": "DL", "chandigarh": "CH",
+}
+
+
+def _place_state(text: str) -> str | None:
+    """The one state named in ``text`` by a state name or a known city; None when none or several are named."""
+    t = " " + re.sub(r"[^a-z]+", " ", text.lower()) + " "
+    found = {v for k, v in {**STATE_NAMES, **MCC_CITY_STATE}.items()
+             if f" {re.sub(r'[^a-z]+', ' ', k).strip()} " in t}
+    if "UK" in found and "srinagar" in t and "garhwal" not in t:
+        found.discard("UK")
+    return found.pop() if len(found) == 1 else None
+
+
+def _generic_name(key_or_name: str) -> bool:
+    words = re.findall(r"[a-z]+", key_or_name.lower())
+    if len(words) == 1:  # a letters-only key: generic if it can be spelled from generic words alone
+        w = words[0]
+        ok = [True] + [False] * len(w)
+        for i in range(len(w)):
+            if ok[i]:
+                for g in _GENERIC:
+                    if w.startswith(g, i):
+                        ok[i + len(g)] = True
+        return ok[-1]
+    return all(x in _GENERIC for x in words)
+
+
+def _after_letters(text: str, n: int) -> str:
+    """The part of ``text`` after its first ``n`` letters/digits."""
+    seen = 0
+    for i, ch in enumerate(text):
+        if seen == n:
+            return text[i:]
+        if ch.isalnum():
+            seen += 1
+    return ""
+
+
+def _mcc_institutes(raws: Counter):
+    """Group printed institute strings into institutes. Returns (ident_of_raw, name_of, variants, unmatched).
+
+    Addressed strings group by (state, name). One name printed with several PIN codes is one institute that moved or
+    re-typed its address (AIIMS Rajkot's temporary/permanent campus), unless the name is made only of generic words
+    ('GOVT. DENTAL COLLEGE & HOSP.,NAGPUR' / ',MUMBAI'): those are separate institutes named after the printed place.
+    Strings printed without an address (2019-2021) bind to the one institute whose name has exactly the same letters."""
+    groups: dict[tuple, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
+    parsed = {}
+    for raw in raws:
+        st, pin, name, rest = _parse_institute(raw)
+        if st and pin:
+            parsed[raw] = (st, pin, name, rest)
+    # split words ('T.V.Tow er road') can hide the name/address separator, leaving part of the address in the name.
+    # At one state+PIN, a name whose letters start with another printed name's letters is that institute.
+    names_at: dict[tuple, set] = defaultdict(set)
+    for st, pin, name, _rest in parsed.values():
+        names_at[(st, pin)].add(_name_key(name))
+    for raw, (st, pin, name, rest) in list(parsed.items()):
+        k = _name_key(name)
+        shorter = [x for x in names_at[(st, pin)] if x != k and len(x) >= 8 and k.startswith(x)
+                   and _after_letters(name, len(x)).lstrip().startswith(",")]  # the extra text is an address
+        if shorter:
+            base = min(shorter, key=len)
+            keep = next(v[2] for v in parsed.values() if v[0] == st and v[1] == pin and _name_key(v[2]) == base)
+            parsed[raw] = (st, pin, keep, rest)
+    for raw, (st, pin, name, rest) in parsed.items():
+        groups[(st, _name_key(name))][pin][_name_key(rest)] += raws[raw]
+    # a name made only of generic words ('GOVT. MEDICAL COLLEGE', 'Autonomous State Medical College') is a different
+    # institute at each PIN and is told apart by the place printed after it; any other name is one institute
+    split_sub: dict[tuple, dict[str, str]] = {}
+    place_of: dict[tuple, dict[str, str]] = {}
+    for g in groups:
+        if _generic_name(g[1]):  # generic names always carry their place, even when printed with one PIN only
+            split_sub[g] = {}
+            place_of[g] = {}
+    places: dict[tuple, Counter] = defaultdict(Counter)
+    for raw, (st, pin, name, rest) in parsed.items():
+        g = (st, _name_key(name))
+        if g in split_sub:
+            places[(g, pin)][re.split(r"\s+,\s*|,", rest)[0].strip(" .")] += raws[raw]
+    for (g, pin), c in places.items():
+        place = c.most_common(1)[0][0]  # the most printed spelling ('NAGPUR', not the split 'NAGP UR')
+        split_sub[g][pin] = _name_key(place) or pin
+        place_of[g][pin] = place
+    ident_of_raw, variants = {}, defaultdict(Counter)
+    for raw, (st, pin, name, _rest) in parsed.items():
+        g = (st, _name_key(name))
+        sub = split_sub[g][pin] if g in split_sub else ""
+        ident = (st, g[1], sub)
+        ident_of_raw[raw] = ident
+        variants[ident][f"{name}, {place_of[g][pin]}" if sub else name] += raws[raw]
+    by_letters: dict[str, set] = defaultdict(set)
+    for ident in variants:
+        by_letters[ident[1] + ident[2]].add(ident)
+    by_address: dict[str, set] = defaultdict(set)
+    for raw, (_st, _pin, _name, rest) in parsed.items():
+        if len(_name_key(rest)) >= 12:
+            by_address[_name_key(rest)].add(ident_of_raw[raw])
+    unmatched = Counter()
+    for raw, n in raws.items():
+        if raw in parsed:
+            continue
+        # (a) the whole string is a known institute name; (b) '<name>,<address>' without state/PIN (2026): the name part
+        # is a known name; (c) the institute was renamed but its printed address is unchanged
+        text = re.sub(r"\s+", " ", raw).strip()
+        chunks = [c for c in re.split(r"\s*,\s*", text) if c]
+        name_part = chunks[0] if chunks else text
+        hits = by_letters.get(_name_key(raw), set())
+        alt = text
+        # the name may run over several comma chunks ('Kasturba Medical College, Mangalore, <address>'): longest first
+        for i in range(len(chunks) - 1, 0, -1):
+            if len(hits) == 1:
+                break
+            hits = by_letters.get(_name_key(" ".join(chunks[:i])), set())
+            alt = ", ".join(chunks[:i])
+        # (c) the institute was renamed but its printed address is unchanged
+        for i in range(1, len(chunks)):
+            if len(hits) == 1:
+                break
+            if len(_name_key(" ".join(chunks[i:]))) >= 12:
+                hits = by_address.get(_name_key(" ".join(chunks[i:])), set())
+                alt = ", ".join(chunks[:i])
+        # (d) a distinctive (non-generic) name that one institute's name starts with, or that starts with it
+        nk = _name_key(name_part)
+        if len(hits) != 1 and len(nk) >= 15 and not _generic_name(nk):
+            alt = name_part
+            hits = {i for i in variants if len(i[1]) >= 15 and not i[2] and (i[1].startswith(nk) or nk.startswith(i[1]))}
+        if len(hits) == 1:
+            ident = next(iter(hits))
+            ident_of_raw[raw] = ident
+            if len(alt) <= 120:
+                variants[ident][alt.strip(" ,")] += 0  # keep as an alternative spelling
+        else:
+            # (e) no known institute: keep it as its own institute when its text names exactly one state or city
+            st = _place_state(text)
+            # keep the place printed right after the name ('Kasturba Medical College, Mangalore' vs ', Manipal')
+            two = len(chunks) > 1 and len(chunks[1]) <= 30 and _place_state(chunks[1])
+            nm = ", ".join(chunks[:2]) if two or _generic_name(_name_key(name_part)) else name_part
+            if st and len(_name_key(nm)) >= 6:
+                ident = (st, _name_key(nm), "")
+                ident_of_raw[raw] = ident
+                variants[ident][nm.strip(" ,")] += n
+            else:
+                unmatched[text] += n
+    name_of = {}
+    for ident, v in variants.items():
+        best = max(v.items(), key=lambda kv: (kv[1], -len(kv[0])))[0]
+        name_of[ident] = best
+    taken = Counter((i[0], _name_key(n)) for i, n in name_of.items())
+    for ident, n in list(name_of.items()):
+        if taken[(ident[0], _name_key(n))] > 1:
+            name_of[ident] = f"{n} ({ident[2] or ident[1]})"
+    return ident_of_raw, name_of, variants, unmatched
+
+
+def convert_mcc(src: Path, out: Path) -> dict:
+    """MCC UG allotment result PDFs, pre-extracted to one JSONL per PDF by scripts/mcc_extract.py.
+
+    ``src`` holds selection.json ({key: {title, url, posted}}), <key>.pdf and <key>.jsonl, key = '<year>_<round>'.
+    Each output row aggregates the seats allotted in that round to one institute/course/quota/category group."""
+    sel = json.loads((src / "selection.json").read_text())
+    keys = sorted(k for k in sel if (src / f"{k}.jsonl").exists())
+    data = {k: [json.loads(line) for line in (src / f"{k}.jsonl").open(encoding="utf-8")] for k in keys}
+    raws: Counter = Counter()
+    for rows in data.values():
+        for r in rows:
+            raws[_FEMALE.sub("", r["institute"]).strip()] += 1
+    ident_of_raw, name_of, variants, unmatched_short = _mcc_institutes(raws)
+
+    # 4. seats
+    m = Manifest(out)
+    report, all_types, used = {}, defaultdict(set), set()
+    for k in keys:
+        year, rkey = int(k[:4]), k[5:]
+        rnd = MCC_ROUND[rkey]
+        seats, excluded = [], Counter()
+        for r in data[k]:
+            raw = r["institute"]
+            if _FEMALE.search(raw):
+                excluded["female_only_seat"] += 1  # the platform has no gender filter yet
+                continue
+            ident = ident_of_raw.get(_FEMALE.sub("", raw).strip())
+            if not ident:
+                excluded["institute_not_identified"] += 1
+                continue
+            cc = MCC_COURSE.get(re.sub(r"[^a-z]", "", r["course"].lower()))
+            if not cc:
+                excluded[f"course:{r['course']}"] += 1
+                continue
+            q = _MCC_QUOTA_KEYS.get(re.sub(r"[^a-z]", "", r["quota"].lower()))
+            if not q:
+                excluded[f"quota:{r['quota']}"] += 1
+                continue
+            name = name_of[ident]
+            if q == "OPEN":
+                q = "AIIMS" if "aiims" in name.lower() else "JIPMER" if "jipmer" in name.lower() else "CENTRAL"
+            cat = mcc_category(r["alloted_cat"])
+            if not cat:
+                excluded[f"category:{r['alloted_cat']}"] += 1
+                continue
+            rank_m = re.match(r"\d+", r["rank"])
+            if not rank_m:
+                excluded["no_rank"] += 1
+                continue
+            all_types[ident].add(q)
+            used.add(ident)
+            seats.append({"year": year, "college": name, "state_code": ident[0], "course_code": cc, "authority_code": "MCC",
+                          "quota_code": q, "category_code": cat, "round": rnd, "rank": int(rank_m.group())})
+        cutoffs = aggregate_cutoffs(seats)
+        s = sel[k]
+        provisional = "provisional" in s["title"].lower()
+        source = {"title": f"MCC — {s['title']}", "publisher": "Medical Counselling Committee (DGHS, MoHFW)", "url": s["url"],
+                  "reliability": "official", "doc_kind": "allotment", "sha256": sha256_of(src / f"{k}.pdf"), "data_year": year,
+                  "note": ("Fetched from the MCC UG archive (mcc.nic.in)."
+                           + (" MCC labels this result PROVISIONAL; a final version was not posted at conversion time." if provisional else "")
+                           + (" 2nd mop-up round for BDS only; stored as STRAY (the last round of 2019)." if rkey == "MOPUP2" else ""))}
+        name_out = f"mcc_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, cutoffs)
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 32, "rows": len(cutoffs), "years": [year], "source": source,
+               "seats_counted": len(seats), "excluded": dict(excluded), "provisional": provisional,
+               "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and "
+                        "upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break "
+                        "suffix (e.g. '1(A)', '1.01') use the integer AIR."})
+        report[name_out] = {"seats": len(seats), "cutoff_rows": len(cutoffs), "excluded": dict(excluded)}
+
+    def inst_type(ident):
+        n = name_of[ident].lower()
+        if "DEEMED" in all_types[ident]:
+            return "deemed"
+        if "aiims" in n or "all india institute of medical" in n:
+            return "aiims"
+        if "jipmer" in n:
+            return "jipmer"
+        if re.search(r"\besic?\b|employees state insurance", n):
+            return "esic"
+        return institution_type_from_name(name_of[ident])
+
+    cols = []
+    for ident in sorted(used, key=lambda i: (i[0], name_of[i])):
+        alts = sorted({a for a in variants[ident] if a != name_of[ident] and _name_key(a) != _name_key(name_of[ident])})
+        cols.append({"name": name_of[ident], "state_code": ident[0], "institution_type": inst_type(ident),
+                     "alt_names": "|".join(a for a in alts if len(a) <= 300)})
+    write_csv(out / "mcc_colleges.csv", COLLEGE_FIELDS + ["alt_names"], cols)
+    newest = max(keys)
+    m.put({"file": "mcc_colleges.csv", "dataset": "colleges", "order": 22, "rows": len(cols), "years": sorted({int(k[:4]) for k in keys}),
+           "source": {"title": "MCC UG allotment results 2019-2026 — institute names, states and PIN codes as printed",
+                      "publisher": "Medical Counselling Committee (DGHS, MoHFW)", "url": "https://mcc.nic.in/archive-ug/",
+                      "reliability": "official", "doc_kind": "allotment", "sha256": sha256_of(src / f"{newest}.pdf"),
+                      "data_year": int(newest[:4]),
+                      "note": "State and PIN come from the address MCC prints after each institute (2022 onwards). Names "
+                              "printed without an address (2019-2021) are bound to the one institute whose name has the same "
+                              "letters; names that match none or several institutes are excluded and counted."},
+           "unidentified_institutes": dict(unmatched_short.most_common())})
+    m.save()
+    report["colleges"] = len(cols)
+    report["unidentified_institute_names"] = len(unmatched_short)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "bihar"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     fn = {"nta": lambda: convert_nta(a.src, a.out), "haryana": lambda: convert_haryana(a.src, a.out, a.year),
-          "bihar": lambda: convert_bihar(a.src, a.out, a.year)}[a.kind]
+          "haryana-pdf": lambda: convert_haryana_pdf(a.src, a.out),
+          "bihar": lambda: convert_bihar(a.src, a.out, a.year), "bihar-oc": lambda: convert_bihar_oc(a.src, a.out),
+          "mcc": lambda: convert_mcc(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

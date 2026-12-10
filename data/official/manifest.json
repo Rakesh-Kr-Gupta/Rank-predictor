@@ -140,6 +140,225 @@
       }
     },
     {
+      "file": "br_2024_oc_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 29,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "BCECE Board — Opening and closing rank of revised first round of UGMAC-2024",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "cutoff",
+        "sha256": "885a0b59f857c63ec6b56ac57cdfadf3b1919e0db9fffb36c2bf191e8619599a",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive (the 2024 files are no longer on bceceboard.bihar.gov.in); not compared with an original."
+      }
+    },
+    {
+      "file": "br_2026_oc_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 38,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — First round opening and closing rank of UGMAC-2026",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R1.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "33ef1e2a664946186f1f7d8adbf6bce307615d8e28ae482bd49fb19d832858a1",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in."
+      }
+    },
+    {
+      "file": "hr_2023_pdf_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 21,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2023-24) as on 31.07.2023",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d6ef74382a8eab014f36a71c081f1b3129ab0c1ebdd1553ff88ce49400a11ad3",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      }
+    },
+    {
+      "file": "hr_2024_pdf_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 21,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Round III (Session 2024-25) as on 15.10.2024",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4bba8ae40aeaf185d1926af8c6584b70425423ed54cc20d54e25831915998358",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      }
+    },
+    {
+      "file": "hr_2025_pdf_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 20,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2025-26) as on 14.08.2025",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c3f1f6d0b76aadf4b0bf8e048fc55e3135314b1fc95f389fd2ab13f2dff8b687",
+        "data_year": 2025,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      }
+    },
+    {
+      "file": "hr_2026_pdf_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 23,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment ROUND-1 (Session 2026-27) as on 02.09.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "0c8c26e33ca84ad251811490175e53cef34593da0db696bba51f7a20dc76df3e",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      }
+    },
+    {
+      "file": "mcc_colleges.csv",
+      "dataset": "colleges",
+      "order": 22,
+      "rows": 681,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "MCC UG allotment results 2019-2026 — institute names, states and PIN codes as printed",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://mcc.nic.in/archive-ug/",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "2194eb4ec8e63b149cc74065eeb303fc108bcc43cd7b4957e7986fdd79d239b2",
+        "data_year": 2026,
+        "note": "State and PIN come from the address MCC prints after each institute (2022 onwards). Names printed without an address (2019-2021) are bound to the one institute whose name has the same letters; names that match none or several institutes are excluded and counted."
+      },
+      "unidentified_institutes": {
+        "JSS Dental College and Hospital, Jagadguru": 211,
+        "GHARWALE GOVT.MED SCI &RESEARCH,SRINAGAR": 83,
+        "Bowring lady Curzon Medical College Reserch Institute": 60,
+        "Government Medical College, Bhavnagar,Government Medical College, Near Life Science Department, Gradi Gate, Maharaja Krishnakumarsinghji B": 60,
+        "Dr Vaishampayan Memorial Medical College, Solapur,In Front of District Civil Court, Solapur.": 60,
+        "Sh. Lal Bahadur Shastri Govt. Med. College. Mandi": 50,
+        "Employees State Insurance Corporation Medical Collage": 46,
+        "ESIC MEDICAL COLLEGE NARODA BAPUNAGAR, AHMEDABAD ,D 34,Balbhavan Road,Opposite Khokhra Municipal Swimming Pool, Khokhra Maninagar East, Ahmedabad – 38": 45,
+        "Sarat Chandra Chattopadhyay Government Medical College & Hospital, ,NH-16, Jadurberia, Uluberia, Howrah - 711316": 45,
+        "Government Medical College and Hospital, Balangir": 44,
+        "Purulia Government Medical College & Hospital,Vill Hatuara PO Vivekanandanagar PS Purulia Muffasil Purulia 723147": 40,
+        "Government Medical College, Chandrapur,KMSK GOVT. MEDICAL COLLEGE CHANDRAPUR, RAM NAGAR, CHANDRAPUR": 38,
+        "Government Medical College, Kadapa ( previously Rajiv Gandhi Institute of Medical Sciences, Kadapa),GOVERNMENT MEDICAL COLLEGE PUTLAMPALLI, YSR KADAPA DIST.": 37,
+        "Government Medical College, Kadapa ( previously Rajiv Gandhi Institute of Medical Sciences, Kadapa) , GOVERNMENT MEDICAL COLLEGE PUTLAMPALLI, YSR KADAPA DIST.": 35,
+        "GOVERNMENT MEDICAL COLLEGE PHULBANI , KANDHAMAL,AT TILAKPADA, POST PAKALGAON, PS / TAHASIL KHAJURIPADA PHULBANI, KANDHAMAL": 33,
+        "Government Medical College, Alibag,Government Medical College, District Civil Hospital area, Beach Road, Limaye wadi, Alibag, Dist. Rai": 32,
+        "PT NEKI RAM SHARMA GOVERNMENT MEDICAL COLLEGE, BHIWANI,PANDIT NEKI RAM SHARMA GOVERNMENT MEDICAL COLLEGE, HANSI ROAD, NEAR VITA MILK PLANT, BHIWANI, HARYAN": 31,
+        "Government Medical College & Hospital (Renamed as Fakir Mohan Medical College & Hospital), Balasore,Remuna, Baleshwar, 756019": 31,
+        "Government Medical College, Karimnagar,The Additional DME /Principal, Government Medical College Karimnagar, Jagtial NH 563, Kothapalli,": 31,
+        "Government Medical College, Banda": 30,
+        "ESIC MEDICAL COLLEGE NARODA, BAPUNAGR,AHMEDABAD,BA PUNAGAR, NEAR NARODA RAILWAY CROSING, HIMMATNAGAR HIGHWAY,PO KUBERNAGAR": 30,
+        "Theni Government Medical College, Theni,G. Vilakku, Shanmugasundarapuram village, Aundipatti Taluk, Theni District, Tamilnadu": 30,
+        "Government Medical College, Bhavnagar , Government Medical College, Near Life Science Department, Gradi Gate, Maharaja Krishnakumarsinghji B": 30,
+        "Dr Vaishampayan Memorial Medical College, Solapur , In Front of District Civil Court, Solapur.": 30,
+        "Purulia Government Medical College and Hospital": 29,
+        "Autonomous State Society Medical College Mirzapur,MAA VINDHYAVASINI AUTONOMOUS STATE MEDICAL COLLEGE PIPARDARH, VISHUNDERPUR, MIRZAPUR": 29,
+        "GOVERMENT MEDICAL COLLEGE, SHEOPUR,GOVERNMENT MEDICAL COLLEGE Village Nagda, near Nageshwar Mandir Sheopur M.P.": 29,
+        "Punyashloka Lokmata Devi Ahilyabai Holkar Autonomous State Medical College Auraiya,Sehud Auraiya": 29,
+        "ESIC, Medical College and Hospital,Indore,ESIC, Medical College and Hospital, Nanda Nagar, Indore, Madhya Pradesh": 25,
+        "Rampurhat Government Medical College & Hospital, Rampurhat,prinrampurhatgmch@gmail.com": 24,
+        "ESIC MEDICAL COLLEGE NARODA BAPUNAGAR, AHMEDABAD , D 34,Balbhavan Road,Opposite Khokhra Municipal Swimming Pool, Khokhra Maninagar East, Ahmedabad – 38": 23,
+        "Sarat Chandra Chattopadhyay Government Medical College & Hospital, , NH-16, Jadurberia, Uluberia, Howrah - 711316": 22,
+        "GHARWALE GOVT.MED SCI &RESEARCH,SRINA GAR": 21,
+        "Government Medical College, Chandrapur , KMSK GOVT. MEDICAL COLLEGE CHANDRAPUR, RAM NAGAR, CHANDRAPUR": 21,
+        "Purulia Government Medical College & Hospital , Vill Hatuara PO Vivekanandanagar PS Purulia Muffasil Purulia 723147": 21,
+        "Rampurhat Government Medical College & Hospital, Rampurhat , prinrampurhatgmch@gmail.com": 21,
+        "PATALIPUTRA MEDICAL COLLEGE, DHANBAD": 20,
+        "Rampurhat Government Medical College & Hospital, Rampurhat,prinrampurhatgmc h@gmail.com": 19,
+        "Autonomous State Medical College, Amethi (U.P.),Autonomous State Medical College, Tiloi, Amethi (U.P.) - 229309": 17,
+        "Government Medical College Janjgir, Champa,government medical college janjgir champa, village- pendri, dist- janjgir champa. C.G": 17,
+        "Government Medical College, Jaisalmer , NH68, Ramgarh Road, Badabagh, Jaisalmer": 16,
+        "Coochbehar Govt Medical": 15,
+        "Goverment Medical College Sheopur, M.P , GMC Sheopur, Village Nagda, Near Nageshwar Temple Dist-Sheopur, M.P": 15,
+        "GOVERNMENT MEDICAL COLLEGE & HOSPITAL, PHULBANI , TILAKPADA, PAKANGAON, PS& TEHSIL- KHAJURIPADA,PHU LBANI": 15,
+        "Govt. Medical College, Kabeerdham ,DISTRICT COURT ROAD, NEAR COLLECTORATE, KAWARDHA, DISTRICT KABIRDHAM PIN 491995": 15,
+        "Theni Government Medical College, Theni , G. Vilakku, Shanmugasundarapuram village, Aundipatti Taluk, Theni District, Tamilnadu": 15,
+        "Government Medical College & Hospital (Renamed as Fakir Mohan Medical College & Hospital), Balasore , Remuna, Baleshwar, 756019": 15,
+        "Government Medical College, Alibag , Government Medical College, District Civil Hospital area, Beach Road, Limaye wadi, Alibag, Dist. Rai": 15,
+        "PT NEKI RAM SHARMA GOVERNMENT MEDICAL COLLEGE, BHIWANI , PANDIT NEKI RAM SHARMA GOVERNMENT MEDICAL COLLEGE, HANSI ROAD, NEAR VITA MILK PLANT, BHIWANI, HARYAN": 15,
+        "GOVERNMENT MEDICAL COLLEGE PHULBANI , KANDHAMAL , AT TILAKPADA, POST PAKALGAON, PS / TAHASIL KHAJURIPADA PHULBANI, KANDHAMAL": 15,
+        "GOVERMENT MEDICAL COLLEGE, SHEOPUR , GOVERNMENT MEDICAL COLLEGE Village Nagda, near Nageshwar Mandir Sheopur M.P.": 15,
+        "Punyashloka Lokmata Devi Ahilyabai Holkar Autonomous State Medical College Auraiya , Sehud Auraiya": 15,
+        "Autonomous State Society Medical College Mirzapur , MAA VINDHYAVASINI AUTONOMOUS STATE MEDICAL COLLEGE PIPARDARH, VISHUNDERPUR, MIRZAPUR": 15,
+        "BAGALKOTE MEDICAL COLLEGE AND RESEARCH INSTITUTE OFFICE, BAGALKOTE , BAGALKOTE MEDICAL COLLEGE AND RESEARCH INSTITUTE SECTOR-11, DISTRICT HOSPITAL CAMPUS, NAVANAGAR BAG": 15,
+        "BAGALKOTE MEDICAL COLLEGE AND RESEARCH INSTITUTE OFFICE, BAGALKOTE,BAGALKOTE MEDICAL COLLEGE AND RESEARCH INSTITUTE SECTOR-11, DISTRICT HOSPITAL CAMPUS, NAVANAGAR BAG": 15,
+        "Govt.Medical Collage Manendragarh,Govt. Medical College Manendragarh, Jhagrakhand Road, Dist- MCB C.G.": 14,
+        "Government Medical College, Karimnagar , The Additional DME /Principal, Government Medical College Karimnagar, Jagtial NH 563, Kothapalli,": 14,
+        "PT NEKI RAM SHARMA GOVT MEDICAL COLLEGE, BHIWANI , PT NEKI RAM SHARMA GOVT MEDICAL COLLEGE, BHIWANI, NEAR VITA MILK OLANT, HANSI ROAD": 13,
+        "Government Medical College, Jaisalmer,Government Medical College, NH68, Ramgarh Road, Badabagh, Jaisalmer": 13,
+        "PT NEKI RAM SHARMA GOVT MEDICAL COLLEGE, BHIWANI,PT NEKI RAM SHARMA GOVT MEDICAL COLLEGE, BHIWANI, NEAR VITA MILK OLANT, HANSI ROAD": 11,
+        "Government medical college, jashpur-kunkuri,Government medical college, Jashpur- Kunkuri, Jhargaon, Jila-Jashpur (C.G.) Pin No. - 496331": 9,
+        "ESIC MEDICAL COLLEGE NARODA, BAPUNAGR,AHMED ABAD , BAPUNAGAR, NEAR NARODA RAILWAY CROSING, HIMMATNAGAR HIGHWAY,PO KUBERNAGAR": 8,
+        "Government Medical College, Kodangal,Survey Number 51, Kokat, Besides Mother and Child Hospital, Tandur, Vikarabad": 8,
+        "Government Medical College, Piduguralla,BRAHMMANAPALLE VILLAGE, STATE HIGHWAY-2,PIDUGURALLA MANDAL , PALNADU DISTRICT": 8,
+        "Government Medical College, Kodangal , Survey Number 51, Kokat, Besides Mother and Child Hospital, Tandur, Vikarabad": 7,
+        "Government Medical College Dantewada,NA": 7,
+        "Government Medical College, Jaisalmer , Government Medical College, NH68, Ramgarh Road, Badabagh, Jaisalmer": 7,
+        "GOVERNMENT MEDICAL COLLEGE CHAPRA (SARAN) , VILL- MALA BLOCK- CHAPRA SADAR": 7,
+        "Govt.Medical Collage Manendragarh , Govt. Medical College Manendragarh, Jhagrakhand Road, Dist- MCB C.G.": 7,
+        "Govt. Medical College, Kabeerdham , DISTRICT COURT ROAD, NEAR COLLECTORATE, KAWARDHA, DISTRICT KABIRDHAM PIN 491995": 7,
+        "Government medical college, jashpur-kunkuri , Government medical college, Jashpur- Kunkuri, Jhargaon, Jila-Jashpur (C.G.) Pin No. - 496331": 7,
+        "Government Medical College, Piduguralla , BRAHMMANAPALLE VILLAGE, STATE HIGHWAY- 2,PIDUGURALLA MANDAL , PALNADU DISTRICT": 7,
+        "GOVERNMENT MEDICAL COLLEGE CHAPRA (SARAN),VILL- MALA BLOCK- CHAPRA SADAR": 7,
+        "Government medical college, jashpur-kunkuri,Government medical college, Jashpur- Kunkuri, Jhargaon, Jila- Jashpur (C.G.) Pin No. - 496331": 7,
+        "Government Medical College, Piduguralla,BRAHMMANAPAL LE VILLAGE, STATE HIGHWAY-2,PIDUGURALLA MANDAL , PALNADU DISTRICT": 7,
+        "GOVERNMENT MEDICAL COLLEGE & HOSPITAL, PHULBANI,TILAKPADA, PAKANGAON, PS& TEHSIL- KHAJURIPADA,PHULBANI": 6,
+        "Government Medical College Janjgir, Champa , government medical college janjgir champa, village- pendri, dist- janjgir champa. C.G": 6
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -193,6 +412,1393 @@
       "notes": "R2 = seat held after round 2 (new allotments plus retained round-1 seats)."
     },
     {
+      "file": "br_2024_oc_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 130,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "BCECE Board — Opening and closing rank of revised first round of UGMAC-2024",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "cutoff",
+        "sha256": "885a0b59f857c63ec6b56ac57cdfadf3b1919e0db9fffb36c2bf191e8619599a",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive (the 2024 files are no longer on bceceboard.bihar.gov.in); not compared with an original."
+      },
+      "excluded": {
+        "seat_type:Female": 71,
+        "category:DQ": 16,
+        "category:MUSLIM MINORITY": 3,
+        "category:SIKH MINORITY": 1
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2024_oc_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 132,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "BCECE Board — Combined (first and second round) opening and closing rank of UGMAC-2024",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "cutoff",
+        "sha256": "2d1420a6da645197002f98563300acc7ec993854388bbdc84c95a6bbd720cb6d",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive (the 2024 files are no longer on bceceboard.bihar.gov.in); not compared with an original."
+      },
+      "excluded": {
+        "seat_type:Female": 71,
+        "category:DQ": 16,
+        "category:MM": 3,
+        "category:SM": 1
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2024_oc_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 118,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "BCECE Board — Third round opening and closing rank of UGMAC-2024",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "cutoff",
+        "sha256": "4bad57dcb6a7723e685044839609e619937fcf64df4ade1366a0801f172d8f4a",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive (the 2024 files are no longer on bceceboard.bihar.gov.in); not compared with an original."
+      },
+      "excluded": {
+        "seat_type:Female": 57,
+        "category:DQ": 12,
+        "category:MM": 3
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2024_oc_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 57,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "BCECE Board — Revised opening and closing rank of UGMAC-2024 stray vacancy round",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "cutoff",
+        "sha256": "22b97d1a7e76eab497ecaf0ac01f1fae1dbeaebdc2c1b9aa52838db025fe3ea3",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive (the 2024 files are no longer on bceceboard.bihar.gov.in); not compared with an original."
+      },
+      "excluded": {
+        "seat_type:Female": 15,
+        "category:DQ": 9
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2026_oc_final_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 23,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — Special stray vacancy round opening and closing rank of UGMAC-2026",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R5.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "3cf6fa1288c10f074f93e7c11c9b87077730fa24372f55de3c72d215958ca1d9",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in. Round 5 (special stray vacancy round) is the last round and is stored as FINAL."
+      },
+      "excluded": {
+        "category:DQ": 5,
+        "course:B.F.Sc.": 6,
+        "course:B.F.Sc.(Self Finance)": 2
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2026_oc_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 131,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — First round opening and closing rank of UGMAC-2026",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R1.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "33ef1e2a664946186f1f7d8adbf6bce307615d8e28ae482bd49fb19d832858a1",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in."
+      },
+      "excluded": {
+        "seat_type:Female": 66,
+        "category:DQ": 15,
+        "category:WARD-QUOTA": 1,
+        "course:B.F.Sc.": 6,
+        "course:B.F.Sc.(Self Finance)": 3,
+        "category:MUSLIM-MINORITY": 2,
+        "category:SIKH-MINORITY": 1
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2026_oc_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 141,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — Round-2 opening and closing rank of UGMAC-2026",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R2.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "cc5fb179f028d653a99f5ef32c8193044f4de1830da55093bf8d46693dc11265",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in."
+      },
+      "excluded": {
+        "seat_type:Female": 74,
+        "category:DQ": 16,
+        "category:WQ": 1,
+        "course:B.F.Sc.": 6,
+        "course:B.F.Sc.(Self Finance)": 3,
+        "category:MM": 2,
+        "category:SM": 1
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2026_oc_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 134,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — Opening and closing rank of UGMAC-2026 round-3",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R3.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "694b5afeaad400151d7ef290e97674521f35b891b33b7a408bd732bae2d9a067",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in."
+      },
+      "excluded": {
+        "seat_type:Female": 69,
+        "category:DQ": 16,
+        "category:MM": 2,
+        "category:SM": 1,
+        "category:WQ": 1,
+        "course:B.F.Sc.(Self Finance)": 3,
+        "course:B.F.Sc.": 6
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "br_2026_oc_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 38,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "BCECE Board — Stray vacancy round opening and closing rank of UGMAC-2026",
+        "publisher": "Bihar Combined Entrance Competitive Examination Board",
+        "url": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R4.pdf",
+        "reliability": "official",
+        "doc_kind": "cutoff",
+        "sha256": "e06d3e34cec063f0a1c88dec6b018c3d55ac02ea2e1c2cf3d57e1ecc8c404fa2",
+        "data_year": 2026,
+        "note": "Fetched from bceceboard.bihar.gov.in."
+      },
+      "excluded": {
+        "category:DQ": 12,
+        "course:B.F.Sc.": 6,
+        "course:B.F.Sc.(Self Finance)": 1,
+        "seat_type:Female": 4,
+        "category:MM": 1,
+        "category:SM": 1
+      },
+      "notes": "NEET AIR opening/closing rank per seat group as printed. Female-reserved seats and the DQ/minority/ward labels are excluded. Seat counts are not printed in this document."
+    },
+    {
+      "file": "hr_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 139,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2023-24) as on 31.07.2023",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d6ef74382a8eab014f36a71c081f1b3129ab0c1ebdd1553ff88ce49400a11ad3",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 2065,
+      "excluded": {
+        "category:BCA_ESM_FF Priority-VI": 1,
+        "category:SC_ESM_FF Priority-III": 1,
+        "category:BCB_ESM_FF Priority-II": 1,
+        "category:OPEN_CAT_P WBD_ESM_FF Priority-VI": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 107,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Round II (Session 2023-24)",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "2b9ace2726c9c0eaff989c4aa928bcfb5178ab15f73372d9154c3569a17e527f",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 1332,
+      "excluded": {
+        "category:BCA_ESM_FF Priority-VI": 1,
+        "category:SC_ESM_FF Priority- II": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 91,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Round III (Session 2023-24) as on 15.09.2023",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "3333967990b6ccdc637d4c52be5427c5545a9ba7486bec2923d4dd337e9fbfb8",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 703,
+      "excluded": {
+        "category:OPEN_CAT_ESM_FF Priority-IV": 3,
+        "category:OPEN_CAT_ESM_FF": 4,
+        "category:OPEN_CAT_ESM_FF Priority-VI": 4,
+        "category:BCA_ESM_FF Priority-VI": 4,
+        "category:BCB_ESM_FF Priority-I": 1,
+        "category:SC_ESM_FF Priority-VI": 1,
+        "category:BCB_ESM_FF Priority-VI": 1,
+        "category:OPEN_CAT_ESM_FF Priority-II": 2,
+        "category:BCB_ESM_FF Priority-IV": 1,
+        "category:EWS_ESM_FF Priority-IV": 2,
+        "category:EWS_ESM_FF": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 20,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Stray Round (Session 2023-24) as on 26.09.2023",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "fb5659fe1a080015d655a80c76ae16bd8a832e878db6df452944f36f957d0a9a",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 124,
+      "excluded": {},
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 109,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Round III (Session 2024-25) as on 15.10.2024",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4bba8ae40aeaf185d1926af8c6584b70425423ed54cc20d54e25831915998358",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 703,
+      "excluded": {
+        "category:BCA_ESM_FF Priority-VI": 3,
+        "category:OPEN_CAT_ESM_FF (DFF)": 1,
+        "category:EWS_ESM_FF Priority-IV": 1,
+        "category:OPEN_CAT_ESM_FF Priority-VI": 4,
+        "category:SC_ESM_FF Priority-VI": 4,
+        "category:SC_DEPRIVED_ESM _FF Priority-VI": 1,
+        "category:OPEN_CAT_ESM_FF Priority-IV": 1,
+        "category:BCB_ESM_FF Priority-VI": 1,
+        "category:SC_DEPRIVED_ESM _FF Priority-III": 1,
+        "category:OPEN_CAT_ESM_FF Priority-I": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 21,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Special Stray Round (Session 2024-25) as on 27.11.2024",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "aa0f5313a58b5f18694613635296ffbe464570cbfd0399049a7391c925a6664d",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website. 2024 has no stray-round list in this set; the special stray round is stored as STRAY. Rounds 1-2 come from the round-2 .docx list."
+      },
+      "seats_counted": 72,
+      "excluded": {
+        "category:OPEN_CAT_ES M_FF (DFF)": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 144,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2025-26) as on 14.08.2025",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c3f1f6d0b76aadf4b0bf8e048fc55e3135314b1fc95f389fd2ab13f2dff8b687",
+        "data_year": 2025,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 2203,
+      "excluded": {
+        "category:OPEN_CAT_ESM_FF (FF)": 3,
+        "category:SC_DEPRIVED_ESM_FF Priority-III": 1,
+        "category:OPEN_CAT_ESM_FF Priority-II": 1,
+        "category:BCB_ESM_FF Priority-III": 1,
+        "category:OPEN_CAT_ESM_FF Priority-I": 1,
+        "category:EWS_ESM_FF Priority-III": 1,
+        "category:OPEN_CAT_ESM_FF Priority- III": 1,
+        "category:SC_DEPRIVED_ESM_FF (FF)": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2026_final_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 9,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Special Stray Round (Session 2026-27) as on 10.11.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "def9d575c19ebf3ae8cfb0b90dbdddbf33d849cbdd459affc6bf707ca53d6c48",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website. Special stray round (after the stray round) is stored as FINAL."
+      },
+      "seats_counted": 12,
+      "excluded": {},
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 132,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment ROUND-1 (Session 2026-27) as on 02.09.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "0c8c26e33ca84ad251811490175e53cef34593da0db696bba51f7a20dc76df3e",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 2517,
+      "excluded": {
+        "category:OPEN CAT ESM FF (DFF)": 6,
+        "category:OPEN CAT ESM FF Priority-IV": 8,
+        "category:OSC": 144,
+        "category:BCA ESM FF Priority- VI": 3,
+        "category:EWS ESM FF Priority- IV": 1,
+        "category:BCB ESM FF Priority- IV": 4,
+        "category:OSC ESM FF Priority- VI": 3,
+        "category:OPEN CAT ESM FF Priority-VI": 7,
+        "category:EWS ESM FF Priority- III": 2,
+        "category:BCB ESM FF Priority- VI": 3,
+        "category:SC DEPRIVED ESM FF Priority-VI": 2,
+        "category:BCA ESM FF Priority- V": 1,
+        "category:OPEN CAT ESM FF Priority-II": 2,
+        "category:BCA ESM FF Priority- III": 1,
+        "category:OPEN CAT ESM FF Priority-III": 1,
+        "category:OSC PWBD": 2
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 124,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment ROUND-2 (Session 2026-27) as on 14.09.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "453795e55b94515b8fd208a69e99ce0e326a63e9adda224c252b123fac2ff7fc",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 1650,
+      "excluded": {
+        "category:OPEN CAT ESM FF Priority-IV": 6,
+        "category:BCA ESM FF Priority-VI": 1,
+        "category:OSC": 101,
+        "category:EWS ESM FF Priority-IV": 1,
+        "category:OSC ESM FF Priority-VI": 2,
+        "category:OPEN CAT ESM FF Priority-VI": 5,
+        "category:SC DEPRIVED ESM FF Priority-VI": 2,
+        "category:OPEN CAT ESM FF Priority-II": 1,
+        "category:OPEN CAT ESM FF (DFF)": 2,
+        "category:BCB ESM FF Priority-IV": 2,
+        "category:BCB ESM FF Priority-VI": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 112,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment ROUND-3 (Session 2026-27) as on 12.10.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5b41e06017f7b9dc64f740bbc681f6c0236f845ee3cd074689aa4a38efcb1cfe",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 1272,
+      "excluded": {
+        "category:OPEN CAT ESM FF Priority-IV": 8,
+        "category:BCA ESM FF Priority-VI": 6,
+        "category:OSC": 77,
+        "category:EWS ESM FF Priority-IV": 3,
+        "category:BCB ESM FF Priority-IV": 3,
+        "category:OPEN CAT ESM FF Priority-VI": 13,
+        "category:SC DEPRIVED ESM FF Priority-VI": 4,
+        "category:BCB ESM FF Priority-VI": 2,
+        "category:OPEN CAT ESM FF (DFF)": 1,
+        "category:OSC ESM FF Priority-IV": 1,
+        "category:OSC ESM FF Priority-VI": 3
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "hr_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 31,
+      "rows": 24,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Stray Round (Session 2026-27) as on 24.10.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1499c7b975df0ec04446323addd02ee7294a83f7494e7718cd297e8386203119",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "seats_counted": 97,
+      "excluded": {
+        "category:OSC": 6,
+        "category:OPEN CAT ESM FF Priority-VI": 1
+      },
+      "notes": "Seats allotted in this round (single-round lists) or held after this round (two-block lists)."
+    },
+    {
+      "file": "mcc_2019_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 193,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "MCC — FINAL ALLOTMENT RESULT FOR MOP UP ROUND",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/08/2022080145.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "dade3e8b7a928c6db8f807d10444d694085b803b46200528f6bcc4f27c0502b2",
+        "data_year": 2019,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 1998,
+      "excluded": {
+        "institute_not_identified": 6
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2019_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1185,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "MCC — Final Result for Round 1 UG 2019 2 July 2019",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/08/2022080135.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "1d310bcdf2ece2ee8081fe493e203f70b6d793f61bc4dfdff88c464ece4bbaac",
+        "data_year": 2019,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 14274,
+      "excluded": {
+        "institute_not_identified": 190
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2019_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 46,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "MCC — FINAL Result BDS 2nd MOPUP Round 06.09.2019",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/08/2022080190.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "4fb3163f4b77817c729184f062a513871b24c6b96e6a08b48ffe9eb5d62b1a38",
+        "data_year": 2019,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in). 2nd mop-up round for BDS only; stored as STRAY (the last round of 2019)."
+      },
+      "seats_counted": 220,
+      "excluded": {
+        "institute_not_identified": 2
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2020_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 261,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT MOPUP ROUND MBBS AND BDS",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/07/2022072982.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c3a6233f13ca176c8556a66743cd0a84f710bbe884ae77f24903803ebf9f9b1e",
+        "data_year": 2020,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 1816,
+      "excluded": {
+        "institute_not_identified": 8
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2020_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1460,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 1 MBBS BDS UG 2020",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/07/2022072721-1.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "e8fa3a29c6605df6b115de228853bf15ec20b8461edff7cf8978288d7c975d35",
+        "data_year": 2020,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 17618,
+      "excluded": {
+        "institute_not_identified": 159
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2020_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1258,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 2 MBBS BDS UG 2020",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/07/2022072916.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c99407fac5621d16704903a276fa3b79cffe9a455d14e58ca1ea3e5a967828e8",
+        "data_year": 2020,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 9448,
+      "excluded": {
+        "institute_not_identified": 128,
+        "category:GN (Group: I)": 158,
+        "category:OBC (Group: I)": 106,
+        "category:EW NO (Group: I)": 39,
+        "category:SC (Group: I)": 59,
+        "category:ST (Group: I)": 15,
+        "category:GN PwD (Group: I)": 1
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2021_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1345,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT UG MOP-UP ROUND UG 2021.",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/06/2022061442.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "039b50eb26b16428f6ea1af182ee0cd38743c9da3fe6fb06fccff049425f5a07",
+        "data_year": 2021,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 4868,
+      "excluded": {
+        "institute_not_identified": 10,
+        "quota:Jamia Millia Islamia Dental(JMI) Quota": 2
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2021_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2321,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 1 UG 2021",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/07/2022072753.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "64f2951ba644b0824974cf6bc58c83c1611b78f47ba951b4d6af568c27eb5e85",
+        "data_year": 2021,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 19978,
+      "excluded": {
+        "institute_not_identified": 84,
+        "quota:Jamia Millia Islamia Dental(JMI) Quota": 2
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2021_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2033,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Result of UG 2021 Round 2.",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/06/2022061436.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "da4672ef01a400fc5a1e1227889182b233ec32d3462e5f5b6913657c08174a61",
+        "data_year": 2021,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 9759,
+      "excluded": {
+        "institute_not_identified": 21,
+        "quota:Jamia Millia Islamia Dental(JMI) Quota": 2
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2021_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 578,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "MCC — FINAL ALLOTMENT RESULT UG STRAY VACANCY ROUND UG.",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2022/06/20220614100.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "06740df98d694729eb8b1eb237b37914fbac0cef7100a2a481cc2e6851b25ea7",
+        "data_year": 2021,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 920,
+      "excluded": {
+        "institute_not_identified": 1,
+        "quota:Jamia Millia Islamia Dental(JMI) Quota": 2
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2022_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1621,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT OF UG 2022 MOP UP ROUND",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/05/2023053132.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b0266213e04686d02b7bb7473e5a50f5899004cec73f210e70bd4dfd7bfe6838",
+        "data_year": 2022,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 4956,
+      "excluded": {
+        "female_only_seat": 226
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2022_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2468,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT FOR ROUND-1 MBBS/BDS and B.Sc NURSING UG 2022",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/05/2023053188-1.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "4da42e3b9ae1f1c33a219f890c417ae4fa07f23ba0b4c36f6ae3f0a588754eb7",
+        "data_year": 2022,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 21941,
+      "excluded": {
+        "quota:Foreign Country Quota": 7,
+        "female_only_seat": 840
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2022_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2104,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 2 UG 2022",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/05/2023053196.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "8eb0b4582a84eeec4ee51bc99cf5dade80ab789bf7e673e2a155a864f2c23792",
+        "data_year": 2022,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 10548,
+      "excluded": {
+        "female_only_seat": 410
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2022_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 365,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT OF UG 2022 STRAY VACANCY ROUND",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/05/2023053124.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "5cd453dcc612bc67b027fc96e4d3bcf57e311cb5a5c5993d76cf94c6fa763917",
+        "data_year": 2022,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 544,
+      "excluded": {
+        "female_only_seat": 100
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2698,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 1 UG 2023",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/07/2023073062.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "ff32260e6b8e13a3f9c2e86e19de664769ec2d895c8b8699d8fcad35327baf0e",
+        "data_year": 2023,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 22487,
+      "excluded": {
+        "female_only_seat": 408,
+        "quota:Foreign Country Quota": 7
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2326,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Status for Round 2 of UG Counselling 2023",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/08/2023081882.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "84ffe5a3855d35a6af2064eb96bb774060613e943b5279353a55dafee1017889",
+        "data_year": 2023,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 10584,
+      "excluded": {
+        "female_only_seat": 417
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2032,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT OF UG 2023 ROUND 3",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/09/2023090732.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "19edccbdc236971c511db4c8b2915927d6f4a77ce18da10a9ad162507d6a4d89",
+        "data_year": 2023,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 6776,
+      "excluded": {
+        "female_only_seat": 227
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 895,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "MCC — RESULT OF STRAY VACANCY ROUND UG 2023",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2023/09/2023092765.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "72a1e18021544fcf47bf5e598db6e84ee28ab927be95d0d515a5051570879af9",
+        "data_year": 2023,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 2140,
+      "excluded": {},
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2892,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "MCC — Final Result of Round 1 NEET UG 2024",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2024/08/2024082536.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b29cba0daa2cf5b15d0c122fcbfec76426145ce12f9142c9cee245c5b400ea8e",
+        "data_year": 2024,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 25351,
+      "excluded": {
+        "quota:Foreign Country Quota": 7,
+        "female_only_seat": 751
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2554,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Result for Round 2 of UG Counselling 2024",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2024/09/2024092017.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "2302cb782dd1b1fc480d5006f10461b2053ca3cc7e45677d747814f81c5fa893",
+        "data_year": 2024,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 11808,
+      "excluded": {
+        "female_only_seat": 573
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2228,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "MCC — FINAL RESULT ROUND 3 UG COUNSELLING 2024",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2024/10/FinalAllotmentStatusUG_R3_111024_Com_compressed.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b82c4f27abbecceb75984e974ac254fe725c59cbc16e89bff08c297139d70805",
+        "data_year": 2024,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 6357,
+      "excluded": {
+        "female_only_seat": 225
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 639,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Result for Stray Vacancy Round UG Counselling 2024",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2024/10/2024103043.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "e14323555d05c7bebac709e9c43b1417198c3e19d70a84d259236a40267dfa4a",
+        "data_year": 2024,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 1014,
+      "excluded": {
+        "female_only_seat": 44
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 3026,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "MCC — Final Result for Round-I of NEET UG Counselling 2025",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/08/20250813289226788.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "95c607c2dbd784c1c0b0a386e9859a022dea36522fc6931727ed9cb67869a8f0",
+        "data_year": 2025,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 25561,
+      "excluded": {
+        "female_only_seat": 1035,
+        "quota:Foreign Country Quota": 7,
+        "quota:(AMU) Self finance All India": 5
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2729,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "MCC — Final Result for Round 2 of UG Counselling 2025",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/09/202509182057444522.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "a4575f18bf6cffe64f603203a16f4b59904046206002b30d10b2d39a2c0980eb",
+        "data_year": 2025,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 14824,
+      "excluded": {
+        "female_only_seat": 428,
+        "institute_not_identified": 66,
+        "quota:(AMU) Self finance All India": 3
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2301,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Result for Round 3 of UG Counselling 2025",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/10/202510231856675154.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "6d670410f5100ab341a29e108b0f3c65ae5c0edfb515fdcf7cae4fa183d807c6",
+        "data_year": 2025,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 8833,
+      "excluded": {
+        "female_only_seat": 208,
+        "institute_not_identified": 101,
+        "quota:(AMU) Self finance All India": 1
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 587,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "MCC — Final Allotment Result for Stray Vacacy Round UG 2025",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/11/2025111596488171.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "bd3cb53e523e97d540e749871a6c67e5779e8d931298e5d751c68df4e412e636",
+        "data_year": 2025,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in)."
+      },
+      "seats_counted": 1086,
+      "excluded": {
+        "institute_not_identified": 4,
+        "female_only_seat": 39
+      },
+      "provisional": false,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 3113,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "MCC — Revised Provisional Result II for UG Counselling Round 1 dated 24.08.2026",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260824777992744.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "7ee258fa88fe41c25604ff673056d12c82b43bb8ce533d1e76f8f10fa036b7bb",
+        "data_year": 2026,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in). MCC labels this result PROVISIONAL; a final version was not posted at conversion time."
+      },
+      "seats_counted": 28625,
+      "excluded": {
+        "female_only_seat": 946,
+        "institute_not_identified": 363,
+        "quota:Foreign Country Quota": 7,
+        "quota:(AMU) Self finance All India": 5
+      },
+      "provisional": true,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2903,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "MCC — Revised Provisional Result UG Round 2 Counselling 2026 dated 12.09.2026",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260912719380471.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "dca4b13b40e5346f1041c8738eab5286cb3e8065dd286d55ccd1a6ee1c434757",
+        "data_year": 2026,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in). MCC labels this result PROVISIONAL; a final version was not posted at conversion time."
+      },
+      "seats_counted": 19970,
+      "excluded": {
+        "female_only_seat": 737,
+        "institute_not_identified": 400,
+        "quota:(AMU) Self finance All India": 4
+      },
+      "provisional": true,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 2714,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "MCC — Provisional Result for Round 3 of UG Counselling 2026",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/202609301921036379.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "51729daccef420ca2ecd04478a2d2b60aa98402ea7fadc4f176c020c6a686679",
+        "data_year": 2026,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in). MCC labels this result PROVISIONAL; a final version was not posted at conversion time."
+      },
+      "seats_counted": 14701,
+      "excluded": {
+        "female_only_seat": 439,
+        "institute_not_identified": 358,
+        "quota:(AMU) Self finance All India": 2
+      },
+      "provisional": true,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "mcc_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 32,
+      "rows": 1090,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "MCC — Provisional Result for Stray Vacancy Round",
+        "publisher": "Medical Counselling Committee (DGHS, MoHFW)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/2026101986676021.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "2194eb4ec8e63b149cc74065eeb303fc108bcc43cd7b4957e7986fdd79d239b2",
+        "data_year": 2026,
+        "note": "Fetched from the MCC UG archive (mcc.nic.in). MCC labels this result PROVISIONAL; a final version was not posted at conversion time."
+      },
+      "seats_counted": 2977,
+      "excluded": {
+        "female_only_seat": 90,
+        "institute_not_identified": 41
+      },
+      "provisional": true,
+      "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
+    },
+    {
+      "file": "hr_2023_pdf_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 40,
+      "rows": 3266,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2023-24) as on 31.07.2023",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d6ef74382a8eab014f36a71c081f1b3129ab0c1ebdd1553ff88ce49400a11ad3",
+        "data_year": 2023,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2023 Haryana allotment lists (Haryana_2023_R1_Allotment.pdf, Haryana_2023_R2_Allotment.pdf, Haryana_2023_R3_Allotment.pdf, Haryana_2023_R4_Allotment.pdf)."
+    },
+    {
       "file": "hr_2024_marks_rank.csv",
       "dataset": "marks_rank",
       "order": 40,
@@ -211,6 +1817,66 @@
         "note": "Converted from a .docx copy of the published allotment list (received via Google Drive, not fetched from uhsr.ac.in). Verify against the original PDF on uhsr.ac.in before publishing."
       },
       "notes": "Anonymous (NEET score, NEET AIR) pairs printed for every registered Haryana candidate."
+    },
+    {
+      "file": "hr_2024_pdf_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 40,
+      "rows": 794,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS allotment Round III (Session 2024-25) as on 15.10.2024",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4bba8ae40aeaf185d1926af8c6584b70425423ed54cc20d54e25831915998358",
+        "data_year": 2024,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2024 Haryana allotment lists (Haryana_2024_R3_Allotment.pdf, Haryana_2024_R5_Allotment.pdf)."
+    },
+    {
+      "file": "hr_2025_pdf_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 40,
+      "rows": 2213,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment Round I (Session 2025-26) as on 14.08.2025",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c3f1f6d0b76aadf4b0bf8e048fc55e3135314b1fc95f389fd2ab13f2dff8b687",
+        "data_year": 2025,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2025 Haryana allotment lists (Haryana_2025_R1_Allotment.pdf)."
+    },
+    {
+      "file": "hr_2026_pdf_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 40,
+      "rows": 4153,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Haryana MBBS/BDS provisional allotment ROUND-1 (Session 2026-27) as on 02.09.2026",
+        "publisher": "Department of Medical Education and Research, Haryana",
+        "url": null,
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "0c8c26e33ca84ad251811490175e53cef34593da0db696bba51f7a20dc76df3e",
+        "data_year": 2026,
+        "note": "Copy received via Google Drive; not compared with the original on the counselling website."
+      },
+      "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2026 Haryana allotment lists (Haryana_2026_R1_Allotment.pdf, Haryana_2026_R2_Allotment.pdf, Haryana_2026_R3_Allotment.pdf, Haryana_2026_R4_Allotment.pdf, Haryana_2026_R5_Allotment.pdf)."
     }
   ]
 }

@@ -58,20 +58,21 @@
 |---|---|---|---|
 | Exam statistics (registered, appeared, qualified) | **2019–2026** | NTA *Key Data Points* | 2017–2018 (CBSE-run years) |
 | Qualifying cut-offs by category (incl. PwD) | **2019–2026** | NTA / PIB press releases; 2022–23 from a secondary copy | 2017–2018 |
-| Marks → AIR points (rank predictor) | **2024** (4,797 points) | Haryana round-2 allotment list | All other years. The predictor works, but with *low* confidence until ≥ 3 years are loaded |
-| Cutoffs: Haryana state counselling | **2024** (R1, R2) | UHSR allotment list (docx copy) | 2017–2023, 2025–2026 |
-| Cutoffs: Bihar UGMAC | **2024** (final) | BCECE admitted list (docx copy) | Female-reserved seats; other years |
-| Cutoffs: MCC All-India Quota | none | mcc.nic.in (46 PDFs catalogued) | 2019–2026: site blocked from the build environment |
+| Marks → AIR points (rank predictor) | **2023–2026** (15,223 points) | Haryana allotment lists (docx/PDF copies) | 2017–2022 |
+| Cutoffs: MCC (AIQ, Deemed, Central, AIIMS, JIPMER, ESIC, NRI, Minority, internal, CW) | **2019–2026**, every round (30 files, 51,965 rows; MBBS, BDS, B.Sc Nursing) | MCC UG allotment-result PDFs, mcc.nic.in archive | 2017–2018 and 2019 Round 2 (not on the archive); 2026 is marked provisional by MCC |
+| Cutoffs: Haryana state counselling | **2023–2026**, per round | UHSR allotment lists (Drive copies, secondary) | 2017–2022; 2024 R1/R2 from PDFs (docx data used) |
+| Cutoffs: Bihar UGMAC | **2024** (per round, secondary) and **2026** (R1–R5, official) | BCECE opening/closing-rank PDFs | Female-reserved seats; 2017–2023, 2025 |
 | Cutoffs: other states | none | state portals | all |
 | Seat matrix, fees, college details | none | MCC, NMC, state fee notices | all |
 
-**Why the rest is missing:**
-- The build environment cannot reach `*.nic.in`, `*.gov.in`, state portals or the Internet Archive. The network policy refuses them.
+**Why some data is still missing:**
+- MCC does not publish 2017–2018 results on its archive.
+- Other states' lists have not been converted yet.
 - Nothing is filled in by hand or estimated.
 
 **What users see meanwhile:**
-- **Rank predictor:** an AIR range with *low* confidence, labelled with the years used.
-- **College analysis:** Haryana and Bihar state-quota seats only. NRI and minority seats appear only when the student asks for them.
+- **Rank predictor:** an AIR range, labelled with the years used (2023–2026 marks–rank points).
+- **College analysis:** MCC all-India seats (2019–2026) plus Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
 - **Gaps:** shown as "no verified data", never as numbers.
 
 ### First-load plan (recommended order)
