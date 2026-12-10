@@ -121,3 +121,30 @@ def test_paid_analysis_requires_entitlement(client, db, student):
     db.get(StudentProfile, student.id).air = 4000
     db.commit()
     assert client.post("/api/v1/me/analysis", headers=auth(student), json={}).status_code == 402
+
+
+def test_stray_round_does_not_inflate_chances(db):
+    from app.models import Cutoff
+
+    cols = synthetic_dataset(db)
+    c0 = cols[0]  # closes ~2,000-2,700 in R2: unlikely for rank 20,000
+    for y in (2021, 2022, 2023, 2024):
+        db.add(Cutoff(year=y, college_id=c0.id, course_code="MBBS", authority_code="MCC", quota_code="AIQ", category_code="GEN",
+                      round="STRAY", opening_rank=19_000, closing_rank=25_000, seats_allotted=1, publish_status="published"))
+    db.commit()
+    res = analyse(db, StudentInput(rank=20_000, category_code="GEN", exam_year=2025), include_unlikely=True)
+    o = next(o for o in res["options"] if o["college"]["id"] == c0.id and o["quota_code"] == "AIQ")
+    assert o["classification"] == "unlikely"  # rated on the last regular round, not on one left-over stray seat
+    assert all(h["round"] == "R2" for h in o["history"])
+    assert any("stray rounds" in r for r in o["reasons"])
+
+
+def test_rank_range_is_calibrated(db):
+    synthetic_dataset(db)
+    mv = rank.train(db, "NEET_UG")
+    db.commit()
+    m = mv.metrics
+    assert m["coverage_target"] == 0.8 and m["band_log_error_q"]
+    assert m["calibrated_range_coverage"] >= m["range_coverage"]
+    res = rank.predict(db, exam_code="NEET_UG", marks=600)
+    assert res["status"] == "ok" and res["band_error"] is not None

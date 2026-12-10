@@ -111,6 +111,7 @@ def _rule_check(db: Session, s: StudentInput, rule: EligibilityRule) -> dict:
     return {**base, "status": "info", "message": p.get("text") or rule.description}
 
 
+LEFTOVER_ROUNDS = ("STRAY", "FINAL")  # FINAL = special stray / last vacancy round in the lists loaded
 RESTRICTED_QUOTAS = ("NRI", "MINORITY", "INTERNAL", "CW", "ESIC_IP")
 
 
@@ -206,11 +207,20 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
     rows = db.scalars(stmt).all()
 
     # final closing rank per (college, authority, quota, category, year) = closing of the last round recorded
+    # Stray / special-stray rounds fill a handful of left-over seats far down the list (MCC 2023: 95 of 210 AIQ
+    # MBBS GEN groups closed >1.5x lower in the stray round than in Round 3). Judging chances on them would be
+    # misleadingly optimistic, so the last *regular* round decides; a stray closing is shown as a note.
+    def _round_key(c: Cutoff) -> tuple[int, int]:
+        return (0 if c.round in LEFTOVER_ROUNDS else 1, ROUND_ORDER.get(c.round, 0))
+
     last_round: dict[tuple, Cutoff] = {}
+    leftover: dict[tuple, Cutoff] = {}
     for c in rows:
         k = (c.college_id, c.authority_code, c.quota_code, c.category_code, c.year)
-        if k not in last_round or ROUND_ORDER.get(c.round, 0) > ROUND_ORDER.get(last_round[k].round, 0):
+        if k not in last_round or _round_key(c) > _round_key(last_round[k]):
             last_round[k] = c
+        if c.round in LEFTOVER_ROUNDS and (k not in leftover or ROUND_ORDER.get(c.round, 0) > ROUND_ORDER.get(leftover[k].round, 0)):
+            leftover[k] = c
     grouped: dict[tuple, list[Cutoff]] = defaultdict(list)
     for (cid, auth, quota, cat, _y), c in last_round.items():
         grouped[(cid, auth, quota, cat)].append(c)
@@ -261,6 +271,13 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
             reasons.append("Only one year of closing-rank data is available, so year-to-year movement is unknown.")
         if cls == "unlikely" and not include_unlikely:
             continue
+        late = [leftover[(cid, auth, quota, cat, c.year)] for c in cutoffs[:LOOKBACK_YEARS]
+                if (cid, auth, quota, cat, c.year) in leftover and leftover[(cid, auth, quota, cat, c.year)] is not c]
+        if late:
+            reasons.append("Left-over seats in later stray rounds went to ranks up to "
+                           + ", ".join(f"{x.year}: {x.closing_rank:,}" + (f" ({x.seats_allotted} seat{'s' if x.seats_allotted != 1 else ''})"
+                                                                         if x.seats_allotted else "") for x in late)
+                           + "; such seats are few and not counted in this rating.")
         reasons.insert(0, f"Your rank {s.rank:,}{' (estimated)' if s.rank_is_estimate else ''} vs. last-round closing ranks "
                           + ", ".join(f"{c.year}: {c.closing_rank:,} ({c.round})" for c in cutoffs[:LOOKBACK_YEARS]))
         fee = fees.get((cid, quota))

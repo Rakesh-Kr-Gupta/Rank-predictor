@@ -30,6 +30,7 @@ MODEL_NAME = "rank-interp"
 MODEL_VERSION = "1.0.0"
 RECENCY_DECAY = 0.6
 MIN_REL_BAND = 0.05
+COVERAGE_TARGET = 0.8  # ranges are widened until this share of held-out past years falls inside them
 BANDS = [(1, 1_000), (1_001, 10_000), (10_001, 50_000), (50_001, 200_000), (200_001, 10**9)]
 
 
@@ -144,10 +145,13 @@ def estimate(
     values = [p["scaled_rank"] for p in covered]
     point = _weighted_median(values, weights)
     low, high = min(values), max(values)
+    # err = the COVERAGE_TARGET quantile of |ln(estimate / true rank)| seen when each past year was predicted from the
+    # others (leave-one-year-out). Widening by it makes the range honest about how much NEET varies year to year
+    # (paper difficulty: 652 marks was AIR 68 in 2025, 695 marks was AIR 2,059 in 2024).
     err = (band_errors or {}).get(band_for(point))
     if err:
-        low *= max(0.0, 1 - err)
-        high *= 1 + err
+        low = min(low, point * math.exp(-err))
+        high = max(high, point * math.exp(err))
     if len(covered) == 1:  # a single year cannot express year-to-year variation
         low *= 0.85
         high *= 1.15
@@ -157,7 +161,9 @@ def estimate(
     high = max(high, point * (1 + MIN_REL_BAND))
     spread = high / max(low, 1)
     density = min(p["points_near_score"] for p in covered)
-    if len(covered) >= 3 and spread <= 1.35 and density >= 2:
+    if err and math.exp(err) > 1.9:
+        confidence = "low"  # past years were predicted this badly: say so, whatever the current spread
+    elif len(covered) >= 3 and spread <= 1.35 and density >= 2:
         confidence = "high"
     elif len(covered) >= 2 and spread <= 1.9:
         confidence = "medium"
@@ -188,6 +194,7 @@ def build_curves(points: dict[int, list[tuple[float, int]]], appeared: dict[int,
 
 def evaluate(points: dict[int, list[tuple[float, int]]], appeared: dict[int, int]) -> dict:
     """Leave-one-year-out evaluation. Returns MAPE overall, by year and by rank band."""
+    logs_by_band: dict[str, list[tuple[float, int, int, int, int]]] = defaultdict(list)
     errs_by_band: dict[str, list[float]] = defaultdict(list)
     errs_by_year: dict[int, list[float]] = defaultdict(list)
     in_range = 0
@@ -203,12 +210,19 @@ def evaluate(points: dict[int, list[tuple[float, int]]], appeared: dict[int, int
                 continue
             e = abs(res["point_estimate"] - true_rank) / true_rank
             errs_by_band[band_for(true_rank)].append(e)
+            logs_by_band[band_for(res["point_estimate"])].append(
+                (abs(math.log(res["point_estimate"] / true_rank)), res["range_low"], res["range_high"], true_rank,
+                 res["point_estimate"]))
             errs_by_year[y].append(e)
             if res["range_low"] <= true_rank <= res["range_high"]:
                 in_range += 1
     all_errs = [e for v in errs_by_band.values() for e in v]
     if not all_errs:
         return {"status": "insufficient_data", "evaluated_points": 0}
+    # band widening (by the band of the *estimate*, which is what predict() knows) and the coverage it gives
+    log_q = {b: round(float(np.quantile([x[0] for x in v], COVERAGE_TARGET)), 4) for b, v in logs_by_band.items() if len(v) >= 5}
+    cal_in = sum(1 for b, v in logs_by_band.items() for _e, lo, hi, t, pt in v
+                 if min(lo, pt * math.exp(-log_q.get(b, 0))) <= t <= max(hi, pt * math.exp(log_q.get(b, 0))))
     return {
         "status": "ok",
         "method": "leave-one-year-out",
@@ -217,6 +231,9 @@ def evaluate(points: dict[int, list[tuple[float, int]]], appeared: dict[int, int
         "mape": round(float(np.mean(all_errs)), 4),
         "median_ape": round(float(np.median(all_errs)), 4),
         "range_coverage": round(in_range / len(all_errs), 4),
+        "calibrated_range_coverage": round(cal_in / len(all_errs), 4),
+        "band_log_error_q": log_q,
+        "coverage_target": COVERAGE_TARGET,
         "by_band": {b: {"n": len(v), "mape": round(float(np.mean(v)), 4)} for b, v in sorted(errs_by_band.items())},
         "by_year": {str(y): {"n": len(v), "mape": round(float(np.mean(v)), 4)} for y, v in sorted(errs_by_year.items())},
     }
@@ -270,7 +287,9 @@ def predict(
     )
     band_errors = None
     if mv and mv.dataset_version == dv and mv.metrics.get("status") == "ok":
-        band_errors = {b: v["mape"] for b, v in mv.metrics.get("by_band", {}).items()}
+        band_errors = mv.metrics.get("band_log_error_q")
+        if band_errors is None:  # metrics from an older model version: retrain to calibrate
+            limitations.append("Model evaluation predates range calibration; ranges are not error-adjusted. Retrain the model.")
     elif mv is None or mv.dataset_version != dv:
         limitations.append("Model evaluation is not current for the loaded dataset; ranges are not error-adjusted.")
 

@@ -54,6 +54,19 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Not available: MCC 2017–2018 results are not on the MCC archive; the 2019 Round-2 result is missing there as well.
 - **College type** comes only from the printed name ("Govt.", "Government", "ESIC"). Every other college is `unverified` until an admin confirms its type in Admin → Colleges.
 
+## How accurate are predictions on this data?
+
+**Rank from marks (backtest).** Each year 2023–2026 was predicted from the other three years, over 14,604 points.
+- The typical error is large: the median is 33%. NEET difficulty swings a lot between years. For example, 652 marks was AIR 68 in 2025, while 695 marks was AIR 2,059 in 2024.
+- The predictor therefore widens each range by the error it actually made in that rank band. After widening, 80% of held-out ranks fall inside the range, against 48% before.
+- These bands are fitted on the same backtest, so 80% is the target the calibration was built to hit, not a measurement on fresh data.
+- Confidence is shown as *low* whenever past errors in that band were large.
+- Every answer also lists what the score meant in each individual year.
+
+**College chances** compare the rank with the closing rank of the last *regular* round (R1, R2, R3 or mop-up) in each year.
+- Stray and special-stray rounds are left out of the rating, because they fill a few left-over seats at much worse ranks. In MCC 2023, 95 of 210 AIQ MBBS GEN groups closed more than 1.5× higher in the stray round than in Round 3.
+- Stray-round closing ranks are still shown, as a note on the result.
+
 ## Load it
 
 ```bash
