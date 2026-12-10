@@ -174,7 +174,8 @@ def test_repository_official_data_is_consistent(db):
     assert [r["file"] for r in rep] == [f["file"] for f in man["files"]]
     for r, f in zip(rep, man["files"]):
         assert r["rows"] == f["rows"], f["file"]  # every row validated (the loader stops on any invalid row)
-        if f["dataset"] == "colleges":  # a college already loaded from another source is updated, not inserted
+        # a college, or a (marks, AIR) point printed in two lists of one year, is loaded once
+        if f["dataset"] in ("colleges", "marks_rank"):
             assert r["inserted"] + r["updated"] <= f["rows"], f["file"]
         else:
             assert r["inserted"] == f["rows"], f["file"]
