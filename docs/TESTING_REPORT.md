@@ -7,7 +7,7 @@
 
 | Suite | Result | Command |
 |---|---|---|
-| Backend unit + integration + security (pytest), incl. loading all 75 official data files (~70k rows) | **81 / 81 passed** (10 Dec) | `cd backend && pytest -q` |
+| Backend unit + integration + security (pytest), incl. loading all official data files (MCC, MP, Haryana, Bihar, NTA) | **84 / 84 passed** (17 Dec) | `cd backend && pytest -q` |
 | Backend lint (ruff) | clean | `ruff check app tests` |
 | Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
 | Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |

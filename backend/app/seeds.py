@@ -63,6 +63,7 @@ STATE_CATEGORIES = [  # (code, name, base_category)
 STATE_AUTHORITIES = [  # (code, name, state, website)
     ("HR_UHSR", "Pt. B.D. Sharma University of Health Sciences, Rohtak (Haryana UG counselling)", "HR", "https://uhsr.ac.in"),
     ("BR_BCECE", "Bihar Combined Entrance Competitive Examination Board (UGMAC)", "BR", "https://bceceboard.bihar.gov.in"),
+    ("MP_DME", "Directorate of Medical Education, Madhya Pradesh (MP state combined counselling)", "MP", "https://dme.mponline.gov.in"),
 ]
 
 QUOTAS = [

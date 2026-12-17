@@ -30,6 +30,9 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `hr_{2023…2026}_pdf_marks_rank.csv` | Marks → AIR points | 10,426 | 2023–2026 | 〃 | **secondary** |
 | `mcc_{year}_{round}_cutoffs.csv` (30 files) | Opening + closing ranks + seats: MCC (AIQ, Deemed, Central, AIIMS, JIPMER, ESIC, NRI, Minority, internal, CW quotas) for MBBS, BDS, B.Sc Nursing | 51,965 | 2019–2026 | MCC UG allotment-result PDFs, mcc.nic.in archive | official (2026: MCC marks it *provisional*) |
 | `mcc_colleges.csv` | Colleges named in MCC results, with state and alternative spellings | 681 | 2019–2026 | 〃 | official |
+| `mp_{2018…2026}_{round}_cutoffs.csv` (31 files) | Opening + closing AIR, closing NEET score, seats: MP state counselling (DME), MBBS + BDS, govt + private | 4,732 | 2018–2026 | DME Madhya Pradesh opening-closing lists, dme.mponline.gov.in (2026 R1 from the allotment list) | official |
+| `mp_colleges.csv` | MP colleges by DME institute code | 49 | 2018–2026 | 〃 | official |
+| `mp_{2018…2026}_marks_rank.csv` | Marks → AIR points (every printed opening/closing pair) | 15,252 | 2018–2026 | 〃 | official |
 
 ### Mapping rules
 - **Haryana**
@@ -52,13 +55,19 @@ Every file here was converted from a published document by `backend/scripts/offi
   - A college renamed between years (for example 2026 deemed universities) may appear twice, once per spelling.
   - Excluded and counted: female-only seats, Foreign Country quota, AMU self-finance all-India and JMI dental quotas.
   - Not available: MCC 2017–2018 results are not on the MCC archive; the 2019 Round-2 result is missing there as well.
+- **Madhya Pradesh** (`official_data.py mp`, rows pre-extracted with `scripts/mp_extract.py`; names and roll numbers are never written)
+  - Values are copied from DME's own opening-closing lists. 2026 Round 1 has no such list, so it is aggregated from the allotment list.
+  - Category/class `UR/X` → GEN, `PH` → the PwD category, `NRI` → quota NRI. MP-domicile seats → `SQ`; seats open to non-domicile candidates → `OPEN_STATE`.
+  - Excluded and counted: GS (government-school), SN (Sainik) and FF (freedom-fighter) horizontal seats, which need a certificate the platform does not model; 10 rows of the 2019 Round-1 list whose text overprints. The 2018 re-allocation rounds (RKDF, Modern/Advance) and the 2025 special court round are not loaded.
+  - One DME institute code = one college across years. When exactly one MCC college has the same name, MCC's spelling is used, so AIQ and state cutoffs land on one college.
+  - Marks → rank: every printed (opening score, opening AIR) and (closing score, closing AIR) pair. Not one pair in 2018–2026 contradicts its year's order.
 - **College type** comes only from the printed name ("Govt.", "Government", "ESIC"). Every other college is `unverified` until an admin confirms its type in Admin → Colleges.
 
 ## How accurate are predictions on this data?
 
-**Rank from marks (backtest).** Each year 2023–2026 was predicted from the other three years, over 14,604 points.
-- The typical error is large: the median is 33%. NEET difficulty swings a lot between years. For example, 652 marks was AIR 68 in 2025, while 695 marks was AIR 2,059 in 2024.
-- The predictor therefore widens each range by the error it actually made in that rank band. After widening, 80% of held-out ranks fall inside the range, against 48% before.
+**Rank from marks (backtest).** Each year 2018–2026 was predicted from the other years, over 29,846 points (Haryana + MP lists).
+- The typical error is large: the median is 28%. NEET difficulty swings a lot between years. For example, 652 marks was AIR 68 in 2025, while 695 marks was AIR 2,059 in 2024.
+- The predictor therefore widens each range by the error it actually made in that rank band. After widening, 84% of held-out ranks fall inside the range, against 72% before.
 - These bands are fitted on the same backtest, so 80% is the target the calibration was built to hit, not a measurement on fresh data.
 - Confidence is shown as *low* whenever past errors in that band were large.
 - Every answer also lists what the score meant in each individual year.
@@ -100,7 +109,7 @@ python backend/scripts/official_data.py mcc         --src <folder with selection
 | Missing | Why |
 |---|---|
 | MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
-| Madhya Pradesh, UP, Rajasthan, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
+| UP, Rajasthan, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
 | Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |
 | College master: fees, intake, seat matrix | NMC, MCC, state fee notices |

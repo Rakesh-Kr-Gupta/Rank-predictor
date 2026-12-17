@@ -254,6 +254,33 @@
       }
     },
     {
+      "file": "mp_colleges.csv",
+      "dataset": "colleges",
+      "order": 21,
+      "rows": 49,
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh UG opening-closing lists 2018-2026 — institute codes, names and types as printed",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "f11b4fe78b716ff9d0704aadc964eded1bd81f82f17789b49e88f9b71bce1394",
+        "data_year": 2026,
+        "note": "One DME institute code is one college across years; the name is the latest printed one, or MCC's spelling when exactly one MCC college has the same name."
+      }
+    },
+    {
       "file": "mcc_colleges.csv",
       "dataset": "colleges",
       "order": 22,
@@ -1779,6 +1806,736 @@
       "notes": "Opening/closing rank = lowest/highest AIR among seats allotted in this round (fresh allotments and upgrades; seats retained from an earlier round are not repeated). Ranks printed with a tie-break suffix (e.g. '1(A)', '1.01') use the integer AIR."
     },
     {
+      "file": "mp_2018_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 52,
+      "years": [
+        2018
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Mop Up Round Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2018, 24-08-2018",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/Mop Up Round Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2018, 24-08-2018.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c42aebdaa6fbf6adf45a37d34f681839372664e253b34673e1b5605b6b052cfe",
+        "data_year": 2018,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2018_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 135,
+      "years": [
+        2018
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — 4 lists: First Round Opening and Closing (AI Rank and NEET Score) – MP State Govt BDS College, 08_07_2018; First Round Opening and Closing (AI Rank and NEET Score) – MP State Govt MBBS Colleges, 08_07_2018; First Round Opening and Closing (AI Rank and NEET Score) – MP State Private BDS Colleges, 08_07_2018; First Round Opening and Closing (AI Rank and NEET Score) – MP State Private MBBS Colleges, 08_07_2018",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/First Round Opening and Closing (AI Rank and NEET Score) – MP State Govt BDS College, 08_07_2018.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c7d0e31acec9a571be9fc615b014293baa2d78b576e6f2207dd7b9fd0adf5f9e",
+        "data_year": 2018,
+        "note": "Fetched from dme.mponline.gov.in. Other lists of this round: https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/First Round Opening and Closing (AI Rank and NEET Score) – MP State Govt MBBS Colleges, 08_07_2018.pdf, https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/First Round Opening and Closing (AI Rank and NEET Score) – MP State Private BDS Colleges, 08_07_2018.pdf, https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/First Round Opening and Closing (AI Rank and NEET Score) – MP State Private MBBS Colleges, 08_07_2018.pdf"
+      },
+      "excluded": {
+        "class:FF": 17,
+        "class:SN": 23
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2018_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 130,
+      "years": [
+        2018
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2018, 15.08.2018",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/dme ug 2018 sr opening and  closing.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "af5e5d3fe875eb01530b68f3e35408ee6362624907e8e4ee1059fe06fa2ad526",
+        "data_year": 2018,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:FF": 11,
+        "class:SN": 22
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2018_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 17,
+      "years": [
+        2018
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — BDS Mop Up Round-2 Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2018, 05-09-2018",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2018/BDS Mop Up Round-2 Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2018, 05-09-2018.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "850f895b4926c2760a5591e21e0f7827a95045d796447ad9f7995cb8b273da81",
+        "data_year": 2018,
+        "note": "Fetched from dme.mponline.gov.in. BDS 2nd mop-up round; stored as STRAY (the last round of that year)."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2019_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 61,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Mop Up Round Opening and Closing – MP State NEET UG COUNSELLING 2019 - (11-08-2019)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2019/MOP UP Round Opening Closing.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "bedc98c09f8cd09984f5726f660dcee17d406e77fec705ba61d5f59a156690d3",
+        "data_year": 2019,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2019_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 181,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2019, 12.07.2019",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2019/First Round Opening and Closing (AI Rank and NEET Score) – MP State NEET UG COUNSELLING 2019, 12.07.2019.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "44f4ce01a182e96d59193832cac3b2f321b8f8a84974ad92988d440023cf1092",
+        "data_year": 2019,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:FF": 30,
+        "class:SN": 45
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2019_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 154,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Revised Second Round Opening and Closing after removing Not upgraded candidates – MP State NEET UG COUNSELLING 2019, (03.08.2019)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2019/Revised opening closing SR.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "7f20f2a034decd3dbb8f18a57362044233171f54f4da5ccc1c80f1d70f04c62d",
+        "data_year": 2019,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 20,
+        "class:FF": 8
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2019_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 22,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — BDS Course MOP UP Round -2 Opening and Closing – MP State NEET UG COUNSELLING 2019 (05-09-2019)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2019/BDS MOP UP Round 2 Opening and Closing.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "95c4853cea5157648212396bcdfcd65e71054dc3ed042cda9e983b19ceb8eabe",
+        "data_year": 2019,
+        "note": "Fetched from dme.mponline.gov.in. BDS 2nd mop-up round; stored as STRAY (the last round of that year)."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2020_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 71,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Opening and Closing – MP State NEET UG COUNSELLING 2020 - (27-12-2020)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Ql_DME/DMECounselling_Public/DMEUG/2020/MOP UP Opening Closing DME UG 2020.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "9d9faa70db0c6966e5316edb3afbb72b92b99351be2ff2e83defa7dd8dbea463",
+        "data_year": 2020,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2020_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 192,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Opening and Closing – MP State NEET UG COUNSELLING 2020 - (19-11-2020)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Ql_DME/DMECounselling_Public/DMEUG/2020/First Round Opening Closing DME UG 2020.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "9827e82a21e968add6cf84da661f5fe3f3d18a281db5931e1989c2ff6f2d9711",
+        "data_year": 2020,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 44,
+        "class:FF": 22
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2020_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 164,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening and Closing - MP State Combined NEET UG Counselling (MBBS/BDS) 2020 (Date- 16.12.2020)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Ql_DME/DMECounselling_Public/DMEUG/2020/Opening Closing Second Round DME UG.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "74df9bdf52aa405ea02bc836373db00cbce5909488ab9ae667ef998b311a4cc4",
+        "data_year": 2020,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 19,
+        "class:FF": 5
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2020_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 20,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round -2 Opening and Closing (BDS Course) – MP State NEET UG COUNSELLING 2020 (07-01-2021)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Ql_DME/DMECounselling_Public/DMEUG/2020/Opening Closing for MOP UP 2.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "3308a6611358ffd8675d88d7797b5c589c41ae74eb7929ee4ae2f017d03250df",
+        "data_year": 2020,
+        "note": "Fetched from dme.mponline.gov.in. BDS 2nd mop-up round; stored as STRAY (the last round of that year)."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2021_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 81,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Allotment Opening Closing - MP State Combined NEET-UG Counselling 2021 (MBBS/BDS Course) (Date:- 31.03.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2021/DME UG MOP UP Round Allotment Opening Closing 2021.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c3fe6ed7e750a83803ca261c9ff1faefe580217e9cb0ad0fdacd657839eb1de7",
+        "data_year": 2021,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 1
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2021_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 208,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Allotment Opening Closing - MP State Combined NEET-UG Counselling 2021 (MBBS/BDS Course) (Date:- 31.01.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2021/First Round Allotment Opening Closing DME UG 2021.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "4283746be251e6e1046e5f19a69403a4356d2e5f7ca0ef86b1c0af0eef6367fb",
+        "data_year": 2021,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:FF": 22,
+        "class:SN": 49
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2021_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 168,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening Closing - MP State Combined NEET-UG Counselling 2021 (MBBS/BDS Course) (Date:- 10.03.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2021/DME UG Second Round Allotment Opening Closing 2021.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "5d62ac5997ebe3650060da75e1d622daabeb4ce130b34e019b31641e0558441e",
+        "data_year": 2021,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 17,
+        "class:FF": 3
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2021_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 5,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round 2 Allotment Opening Closing - MP State NEET-UG Counselling 2021 (BDS Course) (Date:- 19.04.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2021/DME UG BDS Course MOP UP Round 2 Allotment Opening Closing 2021.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b3f6ce116dccbfe4e70f365389eff288303f784aba6a507e05cc4aef585dfaaa",
+        "data_year": 2021,
+        "note": "Fetched from dme.mponline.gov.in. BDS 2nd mop-up round; stored as STRAY (the last round of that year)."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2022_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 80,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2022 (MBBS/BDS Course) (Date:- 16.12.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2022/MOP UP Round Allotment Opening Closing DME UG 2022.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "0069e9a188041a682b23e8aeec0acd7b6a44ad63017dd1a7ddf9e03d91e6b82e",
+        "data_year": 2022,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {},
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2022_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 190,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2022 (MBBS/BDS Course) (Date:- 28.10.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2022/MP State DME UG First Round Allotment Opening Closing 2022.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "5c08dd9524687c4434b685b8b88e03a7188397b28a4dc98bc5a603a12db2097b",
+        "data_year": 2022,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 45,
+        "class:FF": 20
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2022_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 166,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2022 (MBBS/BDS Course) (Date:- 30.11.2022)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2022/Second Round DME UG Allotment Opening Closing 2022.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "6bebb3a079e5f731b7be72552eb181eae4ff5e19c726de18cdef4be9724fb06c",
+        "data_year": 2022,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 14,
+        "class:FF": 4
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2023_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 88,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2023 (MBBS/BDS Course) (Date:- 15.09.2023)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2023/MOP UP Round Allotment Opening Closing DME UG 2023.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "eaef46e5d4eb8cb9cdbb18bef5ca6f441714e267234e66bd5b0d4a66a08d7f9c",
+        "data_year": 2023,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 19,
+        "class:SN": 1
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 219,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2023 (MBBS/BDS Course) (Date:- 07.08.2023)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2023/First Round DME UG Allotment Opening Closing 2023.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b3d15fd5a1eebc88f819fc27738dc63b4e1eac2219804e3f1297e93e1131832a",
+        "data_year": 2023,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:FF": 29,
+        "class:GS": 138,
+        "class:SN": 53
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 185,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2023 (MBBS/BDS Course) (Date:- 28.08.2023)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/QL_DME/DMECounselling_Public/DMEUG/2023/Second Round Allotment Opening Closing DME UG 2023.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "dd1a0a9dd8eb4761b7dabadf32925f8dbb5d66933bbc144e49015a3cd1a85e3b",
+        "data_year": 2023,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 44,
+        "class:FF": 4,
+        "class:SN": 15
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2024_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 188,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2024 (MBBS/BDS Course) (Date:- 18.10.2024)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2024/MOP UP Round DME UG Allotment Opening Closing 2024_64.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "dee33e19801d94c1591e8f4fa02f3b40ee0c906d9d45c3fe2fc249148e0c919c",
+        "data_year": 2024,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 4,
+        "class:FF": 2,
+        "class:GS": 19
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 251,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2024 (MBBS/BDS Course) (Date:- 29.08.2024)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2024/First Round Allotment Opening Closing of MP State NEET UG Counselling 2024_27.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "8eaf9d513c7895a9c43a7f87b150abb20ee06915f1aee9ef521174c23598cf9e",
+        "data_year": 2024,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 240,
+        "class:SN": 52,
+        "class:FF": 16
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 212,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2024 (MBBS/BDS Course) (Date:- 25.09.2024)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2024/DME UG Second Round Allotment Opening Closing 2024_50.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "80fa89a1fbc92c25dfed60231ac68e0a95fedd6b5a0d678c6968c4ec4d3b65ee",
+        "data_year": 2024,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 94,
+        "class:SN": 9,
+        "class:FF": 1
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2025_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 235,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — MOP UP Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2025 (MBBS/BDS Course) (Date:- 05.11.2025)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/DISPLAY_OPENING_CLOSING MOPUP ROUND V2_93.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "108b52bc9fa53c9c9eb3be877c7f3455515fd16e7265ea13931af3134a4ee1d1",
+        "data_year": 2025,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 54,
+        "class:FF": 3,
+        "class:SN": 5
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 254,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Revised Allotment Opening Closing - MP State Combined NEET UG Counselling 2025 (MBBS/BDS Course) (Date:- 20.08.2025)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/2025_DME_UG_ Revised First Round Allotment Opening Closing _FR_V002_34.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "6185511c35f4fb1750ea22e43283453c3da13cdc062bf2aa8515e820b5c3beea",
+        "data_year": 2025,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:FF": 36,
+        "class:GS": 251,
+        "class:SN": 62
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 249,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2024 (MBBS/BDS Course) (Date:- 22.09.2025)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2025/Display Second Round Allotment Opening Closing 2025_DME_UG_SR_REPORT_65.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "f583d2edc2283231dc349ecfa18567524fa3624202fdf27f96bffd8442f4f78d",
+        "data_year": 2025,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 135,
+        "class:SN": 26,
+        "class:FF": 7
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2026_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 213,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Mopup Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 10.10.2026)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2026/Display Mopup Round Allotment Opening Closing_55.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "f11b4fe78b716ff9d0704aadc964eded1bd81f82f17789b49e88f9b71bce1394",
+        "data_year": 2026,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 10,
+        "class:FF": 7,
+        "class:GS": 22
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 291,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — First Round Allotment List (Provisional) - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 24.08.2026)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2026/Display 2026_DME_UG_ALLOTMENT_REPORT_FR_31.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "ff1c234983664e5157f673065108f3c322ecf4dd95539514a95b62e320881701",
+        "data_year": 2026,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:SN": 72,
+        "class:GS": 305,
+        "class:FF": 21
+      },
+      "notes": "Aggregated from the provisional allotment list (DME did not post an opening-closing list for this round): lowest/highest AIR and the NEET score of the last seat. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
+      "file": "mp_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 33,
+      "rows": 250,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh — Revised Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 11.09.2026)",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/ql_dme/DMECounselling_Public/DMEUG/2026/Revised Second Round Allotment Opening Closing 2026_DME_UG_SR_REPORT_42.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "524db770af19cf32dbb05139a012ac4655e476b8328c831d42d106b72da9cd88",
+        "data_year": 2026,
+        "note": "Fetched from dme.mponline.gov.in."
+      },
+      "excluded": {
+        "class:GS": 107,
+        "class:SN": 14,
+        "class:FF": 4
+      },
+      "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
+    },
+    {
       "file": "hr_2023_pdf_marks_rank.csv",
       "dataset": "marks_rank",
       "order": 40,
@@ -1877,6 +2634,177 @@
         "note": "Copy received via Google Drive; not compared with the original on the counselling website."
       },
       "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2026 Haryana allotment lists (Haryana_2026_R1_Allotment.pdf, Haryana_2026_R2_Allotment.pdf, Haryana_2026_R3_Allotment.pdf, Haryana_2026_R4_Allotment.pdf, Haryana_2026_R5_Allotment.pdf)."
+    },
+    {
+      "file": "mp_2018_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 647,
+      "years": [
+        2018
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2018 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c7d0e31acec9a571be9fc615b014293baa2d78b576e6f2207dd7b9fd0adf5f9e",
+        "data_year": 2018
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2019_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 807,
+      "years": [
+        2019
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2019 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "44f4ce01a182e96d59193832cac3b2f321b8f8a84974ad92988d440023cf1092",
+        "data_year": 2019
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2020_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 878,
+      "years": [
+        2020
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2020 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "9827e82a21e968add6cf84da661f5fe3f3d18a281db5931e1989c2ff6f2d9711",
+        "data_year": 2020
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2021_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 918,
+      "years": [
+        2021
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2021 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "4283746be251e6e1046e5f19a69403a4356d2e5f7ca0ef86b1c0af0eef6367fb",
+        "data_year": 2021
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2022_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 853,
+      "years": [
+        2022
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2022 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "5c08dd9524687c4434b685b8b88e03a7188397b28a4dc98bc5a603a12db2097b",
+        "data_year": 2022
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2023_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 1137,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2023 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "b3d15fd5a1eebc88f819fc27738dc63b4e1eac2219804e3f1297e93e1131832a",
+        "data_year": 2023
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2024_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 1510,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2024 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "8eaf9d513c7895a9c43a7f87b150abb20ee06915f1aee9ef521174c23598cf9e",
+        "data_year": 2024
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2025_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 1860,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2025 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "6185511c35f4fb1750ea22e43283453c3da13cdc062bf2aa8515e820b5c3beea",
+        "data_year": 2025
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "mp_2026_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 41,
+      "rows": 6642,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "DME Madhya Pradesh opening-closing lists 2026 — (NEET score, AIR) pairs",
+        "publisher": "Directorate of Medical Education, Madhya Pradesh",
+        "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "ff1c234983664e5157f673065108f3c322ecf4dd95539514a95b62e320881701",
+        "data_year": 2026
+      },
+      "dropped_out_of_order": 0
     }
   ]
 }

@@ -207,3 +207,19 @@ def test_mcc_labels_and_institute_identity():
     assert ident_of[keys[0]] == ident_of[keys[3]] and ident_of[keys[0]][0] == "DL"
     assert ident_of[keys[1]] != ident_of[keys[2]]  # generic name: one institute per place
     assert "Unknown Institute" in unmatched
+
+
+def test_mp_category_classes_and_number_layouts():
+    spec = importlib.util.spec_from_file_location("mp_extract", ROOT / "backend" / "scripts" / "mp_extract.py")
+    mpx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mpx)
+    # 4-number layout (AIR, AIR, score, score) and the 2019 8-number layout (AIR, merit rank, percentile, score)
+    assert mpx._numbers(["4624", "13656", "686", "668"]) == (4624, 13656, 686.0, 668.0)
+    assert mpx._numbers(["31847", "31847", "1236", "1236", "97.71", "97.71", "532", "532"]) == (31847, 31847, 532.0, 532.0)
+    assert mpx._numbers(["13656", "4624", "686", "668"]) is None  # out of order: never guessed
+    g = conv._mp_seat_groups
+    assert g({"cat": "UR/X/OP", "domicile": "Y"}) == ("SQ", "GEN")
+    assert g({"cat": "OBC/PH/OP", "domicile": "Y"}) == ("SQ", "OBC_PWD")
+    assert g({"cat": "UR/X/OP", "domicile": "N"}) == ("OPEN_STATE", "GEN")
+    assert g({"cat": "NRI", "domicile": "Y"}) == ("NRI", "GEN")
+    assert g({"cat": "SC/GS/OP", "domicile": "Y"}) == "class:GS"  # government-school seats need a certificate: excluded

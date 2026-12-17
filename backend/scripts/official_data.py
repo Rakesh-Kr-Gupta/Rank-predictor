@@ -898,9 +898,191 @@ def convert_mcc(src: Path, out: Path) -> dict:
     return report
 
 
+# --- Madhya Pradesh DME state counselling (dme.mponline.gov.in), pre-extracted by scripts/mp_extract.py -------------
+MP_CATEGORY = {"UR": "GEN", "OBC": "OBC", "SC": "SC", "ST": "ST", "EWS": "EWS"}
+# horizontal reservations that need a personal certificate the platform does not model: excluded and counted
+MP_EXCLUDED_CLASS = {"GS": "MP government-school students (GS)", "SN": "Sainik / ex-servicemen wards (SN)",
+                     "FF": "Freedom-fighter wards (FF)"}
+
+
+def _mp_seat_groups(rec: dict) -> tuple[str, str] | str:
+    """(quota, category) for one printed category/class, or the reason it is excluded."""
+    cat = rec["cat"]
+    if cat == "NRI" or cat.split("/")[1:2] == ["NRI"]:
+        return ("NRI", "GEN")
+    base, cls, *_ = cat.split("/")
+    if cls in MP_EXCLUDED_CLASS:
+        return f"class:{cls}"
+    if base not in MP_CATEGORY or cls not in ("X", "PH"):
+        return f"category:{cat}"
+    quota = "SQ" if rec.get("domicile", "Y") in ("Y", "") else "OPEN_STATE"
+    return (quota, MP_CATEGORY[base] + ("_PWD" if cls == "PH" else ""))
+
+
+def convert_mp(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round, kind (oc|allot), title, url, note}]}), the PDFs and
+    one <file>.jsonl per PDF. Writes per-round cutoffs, one college list and one marks-rank file per year."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    data = {f["file"]: [json.loads(line) for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8")] for f in files}
+    # institutes are numbered by DME; one code is one institute across years. Its name = the most recent printed name.
+    names: dict[str, Counter] = defaultdict(Counter)
+    latest: dict[str, int] = {}
+    types: dict[str, Counter] = defaultdict(Counter)
+    for f in files:
+        for r in data[f["file"]]:
+            if f["kind"] == "oc" and r["code"] and r["name"]:
+                if f["year"] >= latest.get(r["code"], 0):
+                    if f["year"] > latest.get(r["code"], 0):
+                        names[r["code"]] = Counter()
+                    latest[r["code"]] = f["year"]
+                    names[r["code"]][re.sub(r"\s+", " ", r["name"]).strip()] += 1
+                if r["type"]:
+                    types[r["code"]][r["type"]] += 1
+    all_names: dict[str, set] = defaultdict(set)
+    for f in files:
+        for r in data[f["file"]]:
+            if f["kind"] == "oc" and r["code"] and r["name"]:
+                all_names[r["code"]].add(re.sub(r"\s+", " ", r["name"]).strip())
+    name_of = {c: v.most_common(1)[0][0] for c, v in names.items()}
+    courses: dict[str, set] = defaultdict(set)  # a course cell that ran together is read from the institute's other lists
+    for f in files:
+        for r in data[f["file"]]:
+            if f["kind"] == "oc" and r["code"] and r["course"] in ("MBBS", "BDS"):
+                courses[r["code"]].add(r["course"])
+    # the 2026 round-1 allotment list prints names, not codes: bind each to the code whose name has the same letters
+    key_code = {}
+    for c, ns in all_names.items():
+        for n in ns:
+            key_code.setdefault(_name_key(n), set()).add(c)
+    # use the MCC spelling for an institute MCC also lists, so both authorities' cutoffs land on one college
+    mcc = {}
+    mcc_file = out / "mcc_colleges.csv"
+    if mcc_file.exists():
+        for row in csv.DictReader(mcc_file.open(encoding="utf-8")):
+            if row["state_code"] == "MP":
+                for n in [row["name"]] + [a for a in (row.get("alt_names") or "").split("|") if a]:
+                    mcc.setdefault(_name_key(n), set()).add(row["name"])
+    display = {}
+    for c, n in name_of.items():
+        hits = set().union(*(mcc.get(_name_key(x), set()) for x in all_names[c]))
+        display[c] = next(iter(hits)) if len(hits) == 1 else n
+
+    m = Manifest(out)
+    report = {}
+    points: dict[int, set] = defaultdict(set)
+    used: set[str] = set()
+    by_round: dict[tuple, list] = defaultdict(list)  # 2018 round 1 was printed as four lists (govt/private x MBBS/BDS)
+    for f in files:
+        by_round[(f["year"], f["round"])].append(f)
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for f in parts:
+            for r in data[f["file"]]:
+                if f["kind"] == "allot":
+                    codes = key_code.get(_name_key(r["college"]), set())
+                    if len(codes) != 1:
+                        excluded["institute_not_identified"] += 1
+                        continue
+                    code = next(iter(codes))
+                    points[year].add((r["score"], r["rank"]))
+                    lo, hi, sc, n = r["rank"], r["rank"], r["score"], 1
+                else:
+                    code = r["code"]
+                    points[year].add((r["open_score"], r["open_rank"]))
+                    points[year].add((r["close_score"], r["close_rank"]))
+                    lo, hi, sc, n = r["open_rank"], r["close_rank"], r["close_score"], r["seats"] or 0
+                if code not in display:
+                    excluded["institute_not_identified"] += 1
+                    continue
+                course = r["course"] if r["course"] in ("MBBS", "BDS") else (
+                    next(iter(courses[code])) if len(courses[code]) == 1 else "")
+                if not course:
+                    excluded["course_not_readable"] += r.get("seats") or 1
+                    continue
+                g = _mp_seat_groups(r)
+                if isinstance(g, str):
+                    excluded[g] += r.get("seats") or 1
+                    continue
+                o = groups.setdefault((code, course, *g), {"open": None, "close": None, "score": None, "seats": 0})
+                if o["open"] is None or lo < o["open"]:
+                    o["open"] = lo
+                if o["close"] is None or hi > o["close"]:
+                    o["close"], o["score"] = hi, sc
+                o["seats"] += n
+                used.add(code)
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(display[c], "MP"), "course_code": crs,
+                 "authority_code": "MP_DME", "quota_code": q, "category_code": cat, "round": rnd, "opening_rank": o["open"],
+                 "closing_rank": o["close"], "closing_marks": o["score"], "seats_allotted": o["seats"] or ""}
+                for (c, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"mp_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS + ["closing_marks"], rows)
+        f = parts[0]
+        title = f["title"] if len(parts) == 1 else f"{len(parts)} lists: " + "; ".join(p["title"] for p in parts)
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 33, "rows": len(rows), "years": [year],
+               "source": {"title": f"DME Madhya Pradesh — {title}"[:480], "publisher": "Directorate of Medical Education, Madhya Pradesh",
+                          "url": f["url"], "reliability": "official", "doc_kind": "allotment", "sha256": sha256_of(src / f["file"]),
+                          "data_year": year,
+                          "note": "Fetched from dme.mponline.gov.in." + (" " + f["note"] if f.get("note") else "")
+                                  + (" Other lists of this round: " + ", ".join(p["url"] for p in parts[1:]) if len(parts) > 1 else "")},
+               "excluded": dict(excluded),
+               "notes": ("Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. "
+                         if f["kind"] == "oc" else
+                         "Aggregated from the provisional allotment list (DME did not post an opening-closing list for this "
+                         "round): lowest/highest AIR and the NEET score of the last seat. ")
+                        + "MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; "
+                          "NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    def itype(c):
+        t = types[c].most_common(1)[0][0] if types[c] else ""
+        return "government" if t == "GOVT" else "private" if t == "Private" else institution_type_from_name(display[c])
+
+    cols = [{"name": display[c], "state_code": "MP", "institution_type": itype(c), "official_code": f"MP-DME-{c}",
+             "alt_names": "|".join(sorted(n for n in all_names[c] if _name_key(n) != _name_key(display[c])))}
+            for c in sorted(used, key=lambda c: display[c])]
+    write_csv(out / "mp_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], ROUND_ORDER[f["round"]]))
+    m.put({"file": "mp_colleges.csv", "dataset": "colleges", "order": 21, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "DME Madhya Pradesh UG opening-closing lists 2018-2026 — institute codes, names and types as printed",
+                      "publisher": "Directorate of Medical Education, Madhya Pradesh",
+                      "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+                      "reliability": "official", "doc_kind": "allotment", "sha256": sha256_of(src / newest["file"]),
+                      "data_year": newest["year"],
+                      "note": "One DME institute code is one college across years; the name is the latest printed one, or "
+                              "MCC's spelling when exactly one MCC college has the same name."}})
+    # marks -> AIR: every printed opening/closing pair (and each 2026 round-1 seat) is a real (score, AIR) pair.
+    # Pairs that contradict the year's order (a higher score with a worse rank) are dropped and counted.
+    for year, pts in sorted(points.items()):
+        srt = sorted(pts, key=lambda p: (p[1], -p[0]))
+        keep, dropped, best = [], 0, None
+        for sc, rk in srt:
+            if best is not None and sc > best + 1e-9:
+                dropped += 1
+                continue
+            keep.append((sc, rk))
+            best = sc if best is None else min(best, sc)
+        rows = [{"exam_code": "NEET_UG", "year": year, "marks": f"{sc:g}", "rank": rk, "origin": "allotment_list"}
+                for sc, rk in sorted(keep, key=lambda p: p[1])]
+        name_out = f"mp_{year}_marks_rank.csv"
+        write_csv(out / name_out, MARKS_FIELDS, rows)
+        m.put({"file": name_out, "dataset": "marks_rank", "order": 41, "rows": len(rows), "years": [year],
+               "source": {"title": f"DME Madhya Pradesh opening-closing lists {year} — (NEET score, AIR) pairs",
+                          "publisher": "Directorate of Medical Education, Madhya Pradesh",
+                          "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx",
+                          "reliability": "official", "doc_kind": "allotment",
+                          "sha256": sha256_of(src / next(f["file"] for f in files if f["year"] == year)), "data_year": year},
+               "dropped_out_of_order": dropped})
+        report[name_out] = {"points": len(rows), "dropped_out_of_order": dropped}
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -909,7 +1091,7 @@ def main(argv: list[str] | None = None) -> int:
     fn = {"nta": lambda: convert_nta(a.src, a.out), "haryana": lambda: convert_haryana(a.src, a.out, a.year),
           "haryana-pdf": lambda: convert_haryana_pdf(a.src, a.out),
           "bihar": lambda: convert_bihar(a.src, a.out, a.year), "bihar-oc": lambda: convert_bihar_oc(a.src, a.out),
-          "mcc": lambda: convert_mcc(a.src, a.out)}[a.kind]
+          "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
