@@ -57,6 +57,8 @@ STATE_CATEGORIES = [  # (code, name, base_category)
     ("HR_DSC", "Haryana Deprived Scheduled Castes (SC_DEPRIVED)", "SC"),
     ("BR_BC", "Bihar Backward Class (BC)", "OBC"), ("BR_EBC", "Bihar Extremely Backward Class (EBC)", "OBC"),
     ("BR_RCG", "Bihar RCG (code as printed by BCECE)", "OBC"),
+    ("RJ_MBC", "Rajasthan More Backward Classes (MBC)", "OBC"),
+    ("RJ_SA", "Rajasthan Scheduled Area (TSP) Scheduled Tribe seats (SA)", "ST"),
 ]
 
 # State counselling authorities whose documents have been imported. Add others in Admin as their data arrives.
@@ -64,6 +66,7 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
     ("HR_UHSR", "Pt. B.D. Sharma University of Health Sciences, Rohtak (Haryana UG counselling)", "HR", "https://uhsr.ac.in"),
     ("BR_BCECE", "Bihar Combined Entrance Competitive Examination Board (UGMAC)", "BR", "https://bceceboard.bihar.gov.in"),
     ("MP_DME", "Directorate of Medical Education, Madhya Pradesh (MP state combined counselling)", "MP", "https://dme.mponline.gov.in"),
+    ("RJ_NEETUG", "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan", "RJ", "https://ug.neetrajasthan.com"),
 ]
 
 QUOTAS = [

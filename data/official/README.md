@@ -33,6 +33,9 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `mp_{2018…2026}_{round}_cutoffs.csv` (31 files) | Opening + closing AIR, closing NEET score, seats: MP state counselling (DME), MBBS + BDS, govt + private | 4,732 | 2018–2026 | DME Madhya Pradesh opening-closing lists, dme.mponline.gov.in (2026 R1 from the allotment list) | official |
 | `mp_colleges.csv` | MP colleges by DME institute code | 49 | 2018–2026 | 〃 | official |
 | `mp_{2018…2026}_marks_rank.csv` | Marks → AIR points (every printed opening/closing pair) | 15,252 | 2018–2026 | 〃 | official |
+| `rj_{2023…2026}_{round}_cutoffs.csv` (13 files) | Opening + closing AIR, seats (2026: closing NEET score): Rajasthan state counselling, MBBS + BDS, govt + private (State, Management, NRI seats) | 5,807 | 2023–2026 | Rajasthan NEET UG Medical & Dental Admission Board allotment lists (Drive copies of the PDFs) | **secondary** |
+| `rj_colleges.csv` | Rajasthan colleges, all printed spellings | 68 | 2023–2026 | 〃 | **secondary** |
+| `rj_{2023,2026}_marks_rank.csv` | Marks → AIR points (every allotted seat with a printed score) | 16,213 | 2023, 2026 | 〃 | **secondary** |
 
 ### Mapping rules
 - **Haryana**
@@ -61,6 +64,15 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Excluded and counted: GS (government-school), SN (Sainik) and FF (freedom-fighter) horizontal seats, which need a certificate the platform does not model; 10 rows of the 2019 Round-1 list whose text overprints. The 2018 re-allocation rounds (RKDF, Modern/Advance) and the 2025 special court round are not loaded.
   - One DME institute code = one college across years. When exactly one MCC college has the same name, MCC's spelling is used, so AIQ and state cutoffs land on one college.
   - Marks → rank: every printed (opening score, opening AIR) and (closing score, closing AIR) pair. Not one pair in 2018–2026 contradicts its year's order.
+- **Rajasthan** (`official_data.py rj`, rows pre-extracted with `scripts/rj_extract.py`; names, father's names, registration IDs and roll numbers are never written)
+  - Source: the board's allotment-list PDFs, from a Google-Drive archive. The board publishes at ug.neetrajasthan.com, which this build environment cannot reach, so the copies are marked **secondary** until their hashes are checked against the originals.
+  - Each list holds every seat held after that round, so one row per college / course / quota / category gives opening AIR = lowest, closing AIR = highest, seats = count. Rounds: R1, R2, R3; the stray and special-stray lists of a year are merged into `STRAY` (shown only as a note, never rated). 2026 uses the revised R1/R2 lists.
+  - Seat code = category + B (open) / G (reserved for women): UR → GEN, OB → OBC, SC, ST, EW/EB → EWS, MB → `RJ_MBC`, SA (ST of the Scheduled/TSP Area) → `RJ_SA`. A code like `MBC OBB` (MBC candidate on an OBC seat) counts for the seat's category.
+  - Government and General (private state-fee) seats → `SQ` (`OPEN_STATE` when the 2026 lists print a non-Rajasthan domicile); Management → `MGMT`; NRI → `NRI`.
+  - Excluded and counted: women-reserved seats (no gender filter yet), holders of a PwD / ex-servicemen / WPP additional category (in 2026 R1 their AIRs ran up to 10 lakh on seats that otherwise closed near 5,000), court-order allotments, and 25 rows whose seat type the PDF cuts off. The 2026 stray lists print no additional category, so their closings may include such holders.
+  - Colleges: the 2023–25 lists abbreviate ("SMS MC, Jaipur"); every spelling is bound by hand to the 2026 name, and to MCC's spelling where MCC lists the college. GMC Bharatpur (2023–25) is the renamed SJP Medical College, Bharatpur (2026).
+  - Not loaded: 2023 Round 2 and the 2023 combined final list print no allotted category (the final list gives the 2023 marks → AIR points only); 2024–2025 print percentiles, not scores, so they give no marks points; 2026 PwBD-only revised lists and the 2026 BDS round 6; the official 2017–2022 lists.
+  - Check: 6,638 MP 2026 (score, AIR) pairs fall inside the AIR range Rajasthan's 2026 lists give for the same score; none contradicts.
 - **College type** comes only from the printed name ("Govt.", "Government", "ESIC"). Every other college is `unverified` until an admin confirms its type in Admin → Colleges.
 
 ## How accurate are predictions on this data?
@@ -109,8 +121,9 @@ python backend/scripts/official_data.py mcc         --src <folder with selection
 | Missing | Why |
 |---|---|
 | MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
-| UP, Rajasthan, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
+| UP, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
 | Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
+| Rajasthan 2017–2022; official-site hash check for 2023–2026 | ug.neetrajasthan.com is not reachable from the build environment |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |
 | College master: fees, intake, seat matrix | NMC, MCC, state fee notices |
 

@@ -223,3 +223,28 @@ def test_mp_category_classes_and_number_layouts():
     assert g({"cat": "UR/X/OP", "domicile": "N"}) == ("OPEN_STATE", "GEN")
     assert g({"cat": "NRI", "domicile": "Y"}) == ("NRI", "GEN")
     assert g({"cat": "SC/GS/OP", "domicile": "Y"}) == "class:GS"  # government-school seats need a certificate: excluded
+
+
+def test_rj_seat_codes_and_horizontal_holders():
+    seat, grp = conv._rj_seat, conv._rj_group
+    # 2023-25 cell and 2026 columns
+    assert seat({"college": "MBBS, SMS MC, Jaipur (Govt. Seat)"}) == ("MBBS", "SMS MC, Jaipur", "Government")
+    assert seat({"college": "BDS-Jaipur Dental College, Jaipur (Gen. Seat)"}) == ("BDS", "Jaipur Dental College, Jaipur", "General")
+    assert seat({"course": "MBBS", "college": "JIET Medical College and Hospital, Jodhpur (Management)"})[2] == "Management"
+    assert seat({"college": "MBBS, Geetanjali MC, Udaipur (Gen. Seat) - Court Order"}) == "court_order"
+    assert seat({"course": "BDS", "college": "Dr. S. S. Tantia Dental College, Hospital &"}) == "seat_type_not_printed"
+    # seat category: 2nd token in 2023-25 ('MBC OBB -' = MBC candidate on an OBC seat), the whole code in 2026
+    assert grp({"cat_allotted": "MBC OBB -", "cat_considered": "MBC - -"}) == ("OBC", "OBB")
+    assert grp({"cat_allotted": "EBB", "cat_considered": "EWS", "addl": "--"}) == ("EWS", "EBB")
+    assert grp({"cat_allotted": "SAB", "cat_considered": "ST", "addl": "--"}) == ("RJ_SA", "SAB")
+    assert grp({"cat_allotted": "GEN URG -", "cat_considered": "GEN - -"}) == "women_reserved_seat"
+    # PwD / ex-servicemen holders can sit far below the category's closing rank: excluded in every layout
+    assert grp({"cat_allotted": "OBC OBB -", "cat_considered": "OBC PwD -"}) == "horizontal_reservation_holder"
+    assert grp({"cat_allotted": "URB", "cat_considered": "General", "addl": "PwBD"}) == "horizontal_reservation_holder"
+    assert grp({"cat_allotted": "URB", "cat_considered": "OBC NCL"}) == ("GEN", "URB")  # 'NCL' is not an extra category
+    assert grp({"cat_allotted": "URB", "cat_considered": "General", "addl": "NRI Verified (Rajasthan)"}) == ("GEN", "URB")
+    # every printed college spelling binds to exactly one college
+    keys = {}
+    for printed, _mcc, alts in conv.RJ_COLLEGES:
+        for n in [printed, *alts]:
+            assert keys.setdefault(conv._name_key(n), printed) == printed

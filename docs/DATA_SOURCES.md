@@ -58,11 +58,12 @@
 |---|---|---|---|
 | Exam statistics (registered, appeared, qualified) | **2019–2026** | NTA *Key Data Points* | 2017–2018 (CBSE-run years) |
 | Qualifying cut-offs by category (incl. PwD) | **2019–2026** | NTA / PIB press releases; 2022–23 from a secondary copy | 2017–2018 |
-| Marks → AIR points (rank predictor) | **2018–2026** (~30,000 points) | MP DME opening-closing lists (official, 2018–2026); Haryana allotment lists (2023–2026, secondary) | 2017 |
+| Marks → AIR points (rank predictor) | **2018–2026** (~46,000 points) | MP DME opening-closing lists (official, 2018–2026); Haryana (2023–2026) and Rajasthan (2023, 2026) allotment lists (secondary) | 2017 |
 | Cutoffs: Madhya Pradesh state counselling (MBBS + BDS, govt + private) | **2018–2026**, every round (31 files) | DME MP opening-closing lists, dme.mponline.gov.in | GS/SN/FF horizontal seats (not modelled) |
 | Cutoffs: MCC (AIQ, Deemed, Central, AIIMS, JIPMER, ESIC, NRI, Minority, internal, CW) | **2019–2026**, every round (30 files, 51,965 rows; MBBS, BDS, B.Sc Nursing) | MCC UG allotment-result PDFs, mcc.nic.in archive | 2017–2018 and 2019 Round 2 (not on the archive); 2026 is marked provisional by MCC |
 | Cutoffs: Haryana state counselling | **2023–2026**, per round | UHSR allotment lists (Drive copies, secondary) | 2017–2022; 2024 R1/R2 from PDFs (docx data used) |
 | Cutoffs: Bihar UGMAC | **2024** (per round, secondary) and **2026** (R1–R5, official) | BCECE opening/closing-rank PDFs | Female-reserved seats; 2017–2023, 2025 |
+| Cutoffs: Rajasthan state counselling (MBBS + BDS, State / Management / NRI seats) | **2023–2026**, R1–R3 + stray (13 files, 5,807 rows) | Admission Board allotment lists (Drive copies, secondary) | 2017–2022; 2023 R2/R3 (no allotted category printed); women-reserved and PwD/ex-servicemen seats |
 | Cutoffs: other states | none | state portals | all |
 | Seat matrix, fees, college details | none | MCC, NMC, state fee notices | all |
 
@@ -73,7 +74,7 @@
 
 **What users see meanwhile:**
 - **Rank predictor:** an AIR range, labelled with the years used (2018–2026 marks–rank points).
-- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
+- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Rajasthan, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
 - **Gaps:** shown as "no verified data", never as numbers.
 
 ### First-load plan (recommended order)

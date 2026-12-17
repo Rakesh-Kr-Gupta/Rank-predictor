@@ -386,6 +386,28 @@
       }
     },
     {
+      "file": "rj_colleges.csv",
+      "dataset": "colleges",
+      "order": 22,
+      "rows": 68,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG allotment lists 2023-2026 — college names and seat types as printed",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan",
+        "url": "https://ug.neetrajasthan.com",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8274bdfd8b7d6c80b1abcb2aa92719479fbd68807ed8e5cbbdbe759095d48a8a",
+        "data_year": 2026,
+        "note": "Each college's short (2023-25) and full (2026) printed names are bound by hand; MCC's spelling is used when MCC lists the same college. Type: from the name, else government when the college has 'Government' seats, else private."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -2536,6 +2558,320 @@
       "notes": "Opening/closing AIR, closing NEET score and seats as printed in DME's opening-closing list. MP-domicile seats -> SQ, seats open to non-domicile candidates -> OPEN_STATE; PH -> PwD category; NRI -> quota NRI. GS, SN and FF horizontal seats are excluded."
     },
     {
+      "file": "rj_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 403,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 1 provisional allotment list (MBBS & BDS) 2023",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1TB4EEvBEeLIX_ur727-FfIzu04-268ec/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "631746578c9a97bb7589fbf9feedef4d07dfa6fc609431e8dbe8d991fcd4038e",
+        "data_year": 2023,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1074,
+        "horizontal_reservation_holder": 59
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 457,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 1 provisional allotment list (MBBS & BDS) 2024",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1vf1I_0o6AtHSJbDNGp1B2RnAR36_t86U/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "dbb4b6f9e6c9d33e6fc4f74cacbf329e31efea8b4f4844dd3a170a69f0174c01",
+        "data_year": 2024,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1200,
+        "horizontal_reservation_holder": 64
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 526,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 1 + Round 2 combined allotment list 2024",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1hT0N9Z55apqjDKQdub7kmPVoG6UYrK28/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "3bc97d1e84e654aa8af2f8bcf374acc3fb958ee90247e37f82aeccb179e5c377",
+        "data_year": 2024,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1314,
+        "horizontal_reservation_holder": 69
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 538,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 3 combined allotment list 2024",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1Qekxv9VM9odcXpim6ML2FDWZjAapGMz6/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4df7f4fcb9f2d550cc50d1bc963276d6f7e667ac17170c254d29ece41e8f54d8",
+        "data_year": 2024,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1399,
+        "horizontal_reservation_holder": 73,
+        "court_order": 74
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 100,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Stray vacancy round allotment list 2024 + Special stray vacancy round allotment list 2024",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1sTl5678XyUzONNAVdhwBmS0q7hMCM9e6/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9fa0f0f24e2865edff30368c3ff5f988e2e9e5f939e711d07dba7c1c8afc1972",
+        "data_year": 2024,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original. Other lists merged into this round: https://drive.google.com/file/d/1F-XJB1lI3kQz8OrFj4y7W50TX9wHsvuj/view"
+      },
+      "excluded": {
+        "women_reserved_seat": 25,
+        "court_order": 76
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 543,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 1 provisional allotment list (MBBS & BDS) 2025",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1a3JfgN8J0nwCHjO4MlPT6FCN3koWxK9r/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1e0655117b78a45141e0f3894fe0d5c2b2a9fb3ddc5d0615b09e5ee1499c6aaa",
+        "data_year": 2025,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1341,
+        "horizontal_reservation_holder": 61,
+        "court_order": 134
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 603,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 2 allotment list 2025",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1OuE1C-aaULDG65nhZS5P-wFyK3AmI0iE/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "f1e32dea3b8c864cf3b25023faf9a32b3ed34647d2dc6de8afc3c25064941ceb",
+        "data_year": 2025,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1457,
+        "horizontal_reservation_holder": 59
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 625,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 3 allotment list 2025",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1-3ftj_U6tyZW4gYM1E5ejqF0hCN4vCAR/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "526c9312b1b5175c150b5cc12a32b24a94a3cb068fe8a9961d8e9061267d3078",
+        "data_year": 2025,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1916,
+        "horizontal_reservation_holder": 63
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 56,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Stray vacancy round allotment list 2025 + Special stray vacancy round allotment list 2025",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/14jRi5uLdqWx2OqSZTtdE1Is4MOHAzMlA/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a170a790c172b51f1e82ad3c5f74fccbfae167001655297272630b1b1bb98a9f",
+        "data_year": 2025,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original. Other lists merged into this round: https://drive.google.com/file/d/17SqiIB1CoaV5v0cuYqF6BzyviTJeY4hU/view"
+      },
+      "excluded": {
+        "women_reserved_seat": 59
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 595,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Revised Round 1 provisional allotment list 04.09.2026",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/14omic6XcAEyggaM-mt0H9bz-5VNnXw0t/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c007fba47ed68a671bd5b2d4048b98f8de473f24e2e2df528a193f538601673a",
+        "data_year": 2026,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1432,
+        "horizontal_reservation_holder": 63,
+        "seat_type_not_printed": 24
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 613,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Revised Round 2 provisional seat allotment result 15.09.2026",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1AZVlW1sqsLNmWXusmG73SwiV-ayF8H9v/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "27e55b3ca0c9c5a4b6399aafb6b016270afb2dec6a9a4d88367fbacf3da97f4e",
+        "data_year": 2026,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 1480,
+        "horizontal_reservation_holder": 60
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 633,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Round 3 provisional seat allotment result 11.10.2026",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1y9ElLaHb-zoa1sPzjbUoJk8G0vN_PfyY/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5aa5ba8cd46cbc52dfd9fe90875c6d87747011a071c6199f5a39712d71a27674",
+        "data_year": 2026,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original."
+      },
+      "excluded": {
+        "women_reserved_seat": 2034,
+        "horizontal_reservation_holder": 62
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "rj_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 34,
+      "rows": 115,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG Medical & Dental Admission Board — Revised stray vacancy round seat allotment result 24.10.2026 + Special stray vacancy round seat allotment result 11.11.2026",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+        "url": "https://drive.google.com/file/d/1dnomqCjwjhy4sE3lOLY3Bs1waMyzhRVg/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8274bdfd8b7d6c80b1abcb2aa92719479fbd68807ed8e5cbbdbe759095d48a8a",
+        "data_year": 2026,
+        "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at https://ug.neetrajasthan.com, which was not reachable from the build environment, so the copy is not yet hash-checked against the original. Other lists merged into this round: https://drive.google.com/file/d/16NNTy_nt1DiMNhv23qpmOMpg2uJGwcmo/view"
+      },
+      "excluded": {
+        "women_reserved_seat": 237,
+        "seat_type_not_printed": 1
+      },
+      "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
       "file": "hr_2023_pdf_marks_rank.csv",
       "dataset": "marks_rank",
       "order": 40,
@@ -2803,6 +3139,46 @@
         "doc_kind": "allotment",
         "sha256": "ff1c234983664e5157f673065108f3c322ecf4dd95539514a95b62e320881701",
         "data_year": 2026
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "rj_2023_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 42,
+      "rows": 6034,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG allotment lists 2023 — (NEET score, AIR) of allotted candidates",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan",
+        "url": "https://drive.google.com/file/d/1f7ZIxMDFyy9YuDKfM0Ilb5r4sKDdNBS5/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1ed160dd4f1d08d2ae49c9a6c3b96fc53c4e8359154361763a3ad386d856cb6a",
+        "data_year": 2023,
+        "note": "Lists used: 2023_final_combined.pdf"
+      },
+      "dropped_out_of_order": 0
+    },
+    {
+      "file": "rj_2026_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 42,
+      "rows": 10179,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Rajasthan NEET UG allotment lists 2026 — (NEET score, AIR) of allotted candidates",
+        "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan",
+        "url": "https://drive.google.com/file/d/1F3zoNqsOgDvolmNh3Hha6cjORjDoGRdP/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b04987fde70fb3dab155f082e76250f7a25a8d2cf445bd93819c60969b88298d",
+        "data_year": 2026,
+        "note": "Lists used: 2026_R1.pdf, 2026_R1_rev.pdf, 2026_R2_rev.pdf, 2026_R3.pdf, 2026_R4_stray_rev.pdf, 2026_R5_special.pdf"
       },
       "dropped_out_of_order": 0
     }

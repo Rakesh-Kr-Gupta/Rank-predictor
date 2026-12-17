@@ -1080,9 +1080,286 @@ def convert_mp(src: Path, out: Path) -> dict:
     return report
 
 
+# --- Rajasthan NEET UG Medical & Dental Admission Board (ug.neetrajasthan.com), pre-extracted by scripts/rj_extract.py
+# Each college: (name printed in the 2026 lists, MCC's spelling when MCC lists the same college, other printed names).
+# The 2023-25 lists abbreviate ('SMS MC, Jaipur'); the table binds every spelling to one college by hand, because short
+# forms like 'GMC, Kota' cannot be matched to a full name safely by text alone.
+RJ_COLLEGES = [
+    ("SMS Medical College, Jaipur", "S.M.S. MEDICAL COLLEGE, JAIPUR", ["SMS MC, Jaipur"]),
+    ("Dr SN Medical College, Jodhpur", "DR.S.N. MEDICAL COLLEGE, JODHPUR", ["SN MC, Jodhpur"]),
+    ("Sardar Patel Medical College, Bikaner", "SARDAR PATEL MEDICAL COLLEGE, BIKANER", ["SP MC, Bikaner"]),
+    ("Jawaharlal Nehru Medical College, Ajmer", "JAWAHAR LAL NEHRU MEDICAL, AJMER", ["JLN MC, Ajmer"]),
+    ("R N T Medical College, Udaipur", "R.N.T. MEDICAL COLLEGE, UDAIPUR", ["RNT MC, Udaipur"]),
+    ("Government Medical College, Kota", "GOVT.MEDICAL COLLEGE, KOTA", ["GMC, Kota"]),
+    ("Jhalawar Medical College, Jhalawar", "JHALAWAR MEDICAL COLLEGE, Jhalawar", ["JMC, Jhalawar"]),
+    ("RUHS College of Medical Sciences, Jaipur", "RUHS College of Medical Sciences", ["RUHS CMS, Jaipur"]),
+    ("Shri Kalyan Govt. Medical College, Sikar", "SHRI KALYAN GOVT MEDICAL COLLEGE SIKAR", ["S.K. GMC, Sikar"]),
+    # renamed: the 2023-25 lists print 'GMC, Bharatpur', the 2026 lists only the new name
+    ("Shri jagannath Pahadiya Medical College, Bharatpur", "SJP Medical College, Bharatpur", ["GMC, Bharatpur"]),
+    ("Government Medical College, Alwar", "College Government Medical College Alwar", ["GMC, Alwar"]),
+    ("Government Medical College, Banswara", "Government Medical College, Banswara, Rajasthan", ["GMC, Banswara"]),
+    ("Government Medical College, Baran", "GOVERNMENT MEDICAL COLLEGE, BARAN, RAJASTHAN", ["GMC, Baran"]),
+    ("Government Medical College, Barmer", "Govt Medical College Barmer Rajasthan", ["GMC, Barmer"]),
+    ("Government Medical College, Bhilwara", "Government Medical College, Bhilwara", ["GMC, Bhilwara"]),
+    ("Government Medical College, Bundi", "GOVERNMENT MEDICAL COLLEGE, BUNDI", ["GMC, Bundi"]),
+    ("Government Medical College, Chittorgarh", "Government Medical College Chittorgarh", ["GMC, Chittorgarh"]),
+    ("Government Medical College, Churu", "Govt Medical College, Churu", ["GMC, Churu"]),
+    ("Government Medical College, Dausa", "GMC DAUSA RAJASTHAN", ["GMC, Dausa"]),
+    ("Government Medical College, Dholpur", "Government Medical College, Dholpur", ["GMC, Dholpur"]),
+    ("Government Medical College, Dungarpur", "Govt Medical College, Dungarpur", ["GMC, Dungarpur"]),
+    ("Government Medical College, Hanumangarh", "Government Medical College, Hanumangarh", ["GMC, Hanumangarh"]),
+    ("Government Medical College, Jaisalmer", None, ["GMC, Jaisalmer"]),
+    ("Government Medical College, Jhunjhunu", "Government Medical College, Jhunjhunu, Rajasthan", ["GMC, Jhunjhunu"]),
+    ("Government Medical College, Karauli", "GMC KARAULI", ["GMC, Karauli"]),
+    ("Government Medical College, Nagaur", "Govt Medical College, Nagaur Bikaner Road, Nagaur", ["GMC, Nagaur"]),
+    ("Government Medical College, Pali", "Government Medical College, Pali", ["GMC, Pali"]),
+    ("Government Medical College, Sawai Madhopur", "Government Medical College, Sawai Madhopur", ["GMC, Sawai Madhopur"]),
+    ("Government Medical College, Sirohi", "Govt. Medical College, Sirohi (rajasthan)", ["GMC, Sirohi"]),
+    ("Government Medical College, Sri Ganganagar", "GOVERNMENT MEDICAL COLLEGE, SRIGANGANAGAR, RAJASTHAN",
+     ["GMC, Sriganganagar"]),
+    ("Government Medical College, Tonk", "Government medical college, tonk", ["GMC, Tonk"]),
+    ("Employees State Insurance Corporation Medical College, Alwar",
+     "Employees State Insurance Corporation Medical College, Alwar", ["ESIC Medical College, Alwar"]),
+    ("ESIC Medical College and Hospital, Jaipur", None, []),
+    ("Government Dental College, Jodhpur", "Government Dental College, Jodhpur", []),
+    ("RUHS College of Dental Sciences, Jaipur", "RUHS College of Dental Science, Jaipur", []),
+    ("American Int. Inst. of Med. Sc., Udaipur", None, []),
+    ("Ananta Institute of Medical Sciences & Research Centre, Rajsamand", None, ["Ananta Institute of Med. Sc., Rajsamand"]),
+    ("Arya Medical College and Hospital, Jaipur", None, []),
+    ("Balvir Singh Tomar Institute of Medical Sciences and Research, Science Tech City, Jaipur", None,
+     ["Balvir Singh Tomar institute of Medical Sciences and research,Jaipur",
+      "Balvir Singh Tomar Institute of Medical Sciences and Research, Science Tech City,"]),
+    ("Dr B. S. Tomar Institute of Medical Sciences and Research, Jagatpura, Jaipur", None, []),
+    ("Bharat Vikas Institute of Medical Sciences, Kota", None, []),
+    ("Dr S S Tantia Medical College Hospital & Research Centre, Sri Ganganagar", None,
+     ["Dr.SS Tantia Medical College,Hospital and Research Center, Sriganganagar"]),
+    ("Geetanjali Institute of Medical Sciences, Jaipur", None, []),
+    ("Geetanjali Medical College & Hospital, Udaipur", None, ["Geetanjali MC, Udaipur"]),
+    ("JIET Medical College and Hospital, Jodhpur", None, ["JIET Medical College, Jodhpur"]),
+    ("JNU Institute for Medical Sciences & Research Centre, Jaipur", None, ["JNU Institute for Med. Sc. & RC, Jaipur"]),
+    ("Mahatma Gandhi Medical College and Hospital, Sitapura, Jaipur", None, ["MG MC, Jaipur"]),
+    ("National Institute of Medical Sciences & Research (NIMS), Jaipur", None, ["NIMS, Jaipur"]),
+    ("Pacific Institute of Medical Sciences, Umarda, Udaipur", None, ["Pacific Insti. of MS, Udaipur"]),
+    ("Pacific Medical College & Hospital, Bhilo Ka Bedla, Udaipur", None, ["Pacific MC & Hospital, Udaipur"]),
+    ("Prince Medical College & Hospital, Sikar", None, []),
+    ("Sudha Medical College, Kota", None, ["Sudha Medical College and Hospital, Kota"]),
+    ("Vyas Medical College & Hospital, Jodhpur", None, []),
+    ("Darshan Dental College & Hospital, Udaipur", None, ["Darshan Dental College, Udaipur"]),
+    ("Daswani Dental College and Research Centre, Kota", None, ["Daswani Dental College, Kota"]),
+    ("Dr. S. S. Tantia Dental College, Hospital & Research Centre Sri Ganganagar", None,
+     ["Dr.SS Tantia Dental College, Hospital and Research Center, Sriganganagar"]),
+    ("Eklavya Dental College, Kotputli", None, []),
+    ("Geetanjali Dental And Research Institute, Udaipur", None, ["Geetanjali Dental College, Udaipur"]),
+    ("Jaipur Dental College, Jaipur", None, []),
+    ("Maharaja Ganga Singh Dental College & Research Centre, Sri Ganganagar", None, ["Maharaja Gangasingh DC, Ganganagar"]),
+    ("Mahatma Gandhi Dental College and Hospital, Jaipur", None, ["MG Dental College, Jaipur"]),
+    ("NIMS Dental College and Hospital, Jaipur", None, ["NIMS Dental College, Jaipur"]),
+    ("Pacific Dental College and Hospital, Udaipur", None, ["Pacific Dental College & Hospital, Udaipur"]),
+    ("Pacific Dental College and Research Centre, Udaipur", None, ["Pacific Dental College & RC, Udaipur"]),
+    ("R.R. Dental College & Hospital, Udaipur", None, ["RR Dental College, Udaipur"]),
+    ("Rajasthan Dental College, Jaipur", None, []),
+    ("SURENDERA DENTAL COLLEGE & RESEARCH INSTITUTE, SRI GANGANAGAR", None, ["Surendra Dental College, Ganganagar"]),
+    ("Vyas Dental College, Jodhpur", None, []),
+]
+# seat-category code = 2 letters + B (open to all) / G (reserved for women). 'EB' (2026) and 'EW' (2023-25) are EWS.
+RJ_CATEGORY = {"UR": "GEN", "OB": "OBC", "SC": "SC", "ST": "ST", "EW": "EWS", "EB": "EWS", "MB": "RJ_MBC", "SA": "RJ_SA"}
+RJ_SEAT = {"govt": "Government", "government": "Government", "gen": "General", "general": "General",
+           "mgmt": "Management", "management": "Management", "nri": "NRI"}
+
+
+def _undouble(s: str) -> str:
+    """'GGMMCC, KKoottaa' -> 'GMC, Kota': some rows of the 2023 combined list print every character twice."""
+    return " ".join(t[::2] if len(t) > 1 and len(t) % 2 == 0 and t[::2] == t[1::2] else t for t in s.split())
+
+
+def _rj_seat(rec: dict) -> tuple[str, str, str] | str:
+    """(course, college text, seat type) from the 2026 columns or the 2023-25 'MBBS, SMS MC, Jaipur (Govt. Seat)' cell."""
+    text = re.sub(r"\s*-\s*Court Order\s*$", "", rec["college"])
+    if text != rec["college"]:
+        return "court_order"
+    course = rec.get("course") or ""
+    if not course:
+        m = re.match(r"^(MBBS|BDS)\s*[,-]\s*(.*)$", text)
+        if not m:
+            return "course_not_readable"
+        course, text = m.group(1), m.group(2)
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", text)
+    if not m:
+        return "seat_type_not_printed"
+    seat = RJ_SEAT.get(re.sub(r"[^a-z]", "", m.group(2).lower().replace("seat", "")))
+    if not seat:
+        return f"seat_type:{m.group(2)}"
+    return course, m.group(1).strip(), seat
+
+
+def _rj_group(rec: dict) -> tuple[str, str] | str:
+    """(quota, category) for one allotted seat, or the reason it is excluded."""
+    code = (rec.get("cat_allotted") or "").split()
+    code = code[1] if len(code) >= 2 else code[0] if code else ""
+    if len(code) != 3 or code[:2] not in RJ_CATEGORY or code[2] not in "BG":
+        return f"category:{rec.get('cat_allotted')}"
+    if code[2] == "G":
+        return "women_reserved_seat"
+    # 2026 prints the verified additional category in its own column; 2023-25 print it as the second token of the
+    # considered category ('OBC PwD -')
+    considered = (rec.get("cat_considered") or "").split()
+    addl = rec.get("addl") or (considered[1] if len(considered) == 3 else "")
+    if addl not in ("", "-", "--") and not addl.startswith("NRI"):
+        return "horizontal_reservation_holder"  # PwBD / ex-servicemen / sports: may hold a horizontally reserved seat
+    return RJ_CATEGORY[code[:2]], code
+
+
+def convert_rj(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round, use (cutoffs|marks), title, url}]}), the PDFs and
+    one <file>.jsonl per PDF from scripts/rj_extract.py. Writes per-round cutoffs, one college list and one
+    marks-rank file per year that prints NEET scores."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    data = {f["file"]: [json.loads(line) for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8")]
+            for f in files}
+    canon: dict[str, str] = {}
+    for printed, _mcc, alts in RJ_COLLEGES:
+        for n in [printed, *alts]:
+            canon[_name_key(n)] = printed
+    display = {p: (mcc or p) for p, mcc, _ in RJ_COLLEGES}
+    printed_names: dict[str, set] = defaultdict(set)
+    seat_types: dict[str, set] = defaultdict(set)
+
+    m = Manifest(out)
+    report: dict = {}
+    points: dict[int, set] = defaultdict(set)
+    points_src: dict[int, list] = defaultdict(list)
+    by_round: dict[tuple, list] = defaultdict(list)
+    for f in files:
+        if f["use"] == "cutoffs":
+            by_round[(f["year"], f["round"])].append(f)
+        # every row with a printed NEET score is a real (score, AIR) pair
+        sno_prev = 0
+        for r in data[f["file"]]:
+            score, air = r.get("score"), r["air"]
+            if str(r["sno"]) != str(sno_prev + 1) and _undouble(str(r["sno"])) == str(sno_prev + 1):
+                score = int(_undouble(str(score))) if score is not None else None  # row printed twice over
+                air = int(_undouble(str(air)))
+            sno_prev += 1
+            if score is not None and 0 < score <= 720:
+                points[f["year"]].add((score, air))
+                if f["file"] not in points_src[f["year"]]:
+                    points_src[f["year"]].append(f["file"])
+    used: set[str] = set()
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for f in parts:
+            rows_f = data[f["file"]]
+            for r in rows_f:
+                s = _rj_seat(r)
+                if isinstance(s, str):
+                    excluded[s] += 1
+                    continue
+                course, college, seat = s
+                c = canon.get(_name_key(college))
+                if not c:
+                    excluded["college_not_identified"] += 1
+                    continue
+                printed_names[c].add(college)
+                seat_types[c].add(seat)
+                g = _rj_group(r)
+                if isinstance(g, str):
+                    excluded[g] += 1
+                    continue
+                cat, _code = g
+                if seat == "NRI":
+                    quota, cat = "NRI", "GEN"
+                elif seat == "Management":
+                    quota = "MGMT"
+                else:  # Government / General (private college state-fee) seats; non-Rajasthan domicile -> open seat
+                    dom = r.get("domicile") or "Rajasthan"
+                    quota = "SQ" if dom.startswith("Rajasthan") else "OPEN_STATE"
+                o = groups.setdefault((c, course, quota, cat), {"open": None, "close": None, "score": None, "seats": 0})
+                if o["open"] is None or r["air"] < o["open"]:
+                    o["open"] = r["air"]
+                if o["close"] is None or r["air"] > o["close"]:
+                    o["close"], o["score"] = r["air"], r.get("score")
+                o["seats"] += 1
+                used.add(c)
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(display[c], "RJ"), "course_code": crs,
+                 "authority_code": "RJ_NEETUG", "quota_code": q, "category_code": cat, "round": rnd,
+                 "opening_rank": o["open"], "closing_rank": o["close"],
+                 "closing_marks": o["score"] if o["score"] is not None else "", "seats_allotted": o["seats"]}
+                for (c, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"rj_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS + ["closing_marks"], rows)
+        f = parts[0]
+        title = f["title"] if len(parts) == 1 else " + ".join(p["title"] for p in parts)
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 34, "rows": len(rows), "years": [year],
+               "source": {"title": f"Rajasthan NEET UG Medical & Dental Admission Board — {title}"[:480],
+                          "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan (SMS Medical College, Jaipur)",
+                          "url": f["url"], "reliability": "secondary", "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copy of the board's PDF kept in a Google Drive archive; the board publishes at "
+                                  "https://ug.neetrajasthan.com, which was not reachable from the build environment, so "
+                                  "the copy is not yet hash-checked against the original."
+                                  + (" Other lists merged into this round: " + ", ".join(p["url"] for p in parts[1:])
+                                     if len(parts) > 1 else "")},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats "
+                        "allotted and, where printed, the NEET score of the highest AIR. Government and General (private "
+                        "state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> "
+                        "MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women "
+                        "(codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a "
+                        "horizontally reserved seat far below the category's closing rank) are excluded and counted."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    def itype(c):
+        t = institution_type_from_name(display[c])
+        if t != "unverified":
+            return t
+        return "government" if "Government" in seat_types[c] else "private"
+
+    cols = [{"name": display[c], "state_code": "RJ", "institution_type": itype(c),
+             "alt_names": "|".join(sorted({n for n in printed_names[c] | {c}
+                                           if _name_key(n) != _name_key(display[c])}))}
+            for c in sorted(used, key=lambda c: display[c])]
+    write_csv(out / "rj_colleges.csv", COLLEGE_FIELDS + ["alt_names"], cols)
+    newest = max((f for f in files if f["use"] == "cutoffs"), key=lambda f: (f["year"], ROUND_ORDER[f["round"]]))
+    m.put({"file": "rj_colleges.csv", "dataset": "colleges", "order": 22, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Rajasthan NEET UG allotment lists 2023-2026 — college names and seat types as printed",
+                      "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan",
+                      "url": "https://ug.neetrajasthan.com", "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / newest["file"]), "data_year": newest["year"],
+                      "note": "Each college's short (2023-25) and full (2026) printed names are bound by hand; MCC's "
+                              "spelling is used when MCC lists the same college. Type: from the name, else government "
+                              "when the college has 'Government' seats, else private."}})
+    for year, pts in sorted(points.items()):
+        srt = sorted(pts, key=lambda p: (p[1], -p[0]))
+        keep, dropped, best = [], 0, None
+        for sc, rk in srt:
+            if best is not None and sc > best:
+                dropped += 1
+                continue
+            keep.append((sc, rk))
+            best = sc if best is None else min(best, sc)
+        rows = [{"exam_code": "NEET_UG", "year": year, "marks": sc, "rank": rk, "origin": "allotment_list"}
+                for sc, rk in sorted(keep, key=lambda p: p[1])]
+        name_out = f"rj_{year}_marks_rank.csv"
+        write_csv(out / name_out, MARKS_FIELDS, rows)
+        first = next(f for f in files if f["file"] == points_src[year][0])
+        m.put({"file": name_out, "dataset": "marks_rank", "order": 42, "rows": len(rows), "years": [year],
+               "source": {"title": f"Rajasthan NEET UG allotment lists {year} — (NEET score, AIR) of allotted candidates",
+                          "publisher": "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan",
+                          "url": first["url"], "reliability": "secondary", "doc_kind": "allotment",
+                          "sha256": sha256_of(src / first["file"]), "data_year": year,
+                          "note": "Lists used: " + ", ".join(points_src[year])},
+               "dropped_out_of_order": dropped})
+        report[name_out] = {"points": len(rows), "dropped_out_of_order": dropped}
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1091,7 +1368,8 @@ def main(argv: list[str] | None = None) -> int:
     fn = {"nta": lambda: convert_nta(a.src, a.out), "haryana": lambda: convert_haryana(a.src, a.out, a.year),
           "haryana-pdf": lambda: convert_haryana_pdf(a.src, a.out),
           "bihar": lambda: convert_bihar(a.src, a.out, a.year), "bihar-oc": lambda: convert_bihar_oc(a.src, a.out),
-          "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out)}[a.kind]
+          "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out),
+          "rj": lambda: convert_rj(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
