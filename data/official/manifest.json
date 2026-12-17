@@ -3181,6 +3181,26 @@
         "note": "Lists used: 2026_R1.pdf, 2026_R1_rev.pdf, 2026_R2_rev.pdf, 2026_R3.pdf, 2026_R4_stray_rev.pdf, 2026_R5_special.pdf"
       },
       "dropped_out_of_order": 0
+    },
+    {
+      "file": "up_2026_marks_rank.csv",
+      "dataset": "marks_rank",
+      "order": 43,
+      "rows": 33043,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "UP DGME — UP State Merit List of NEET-UG-2026, Round 2 (registered candidates)",
+        "publisher": "Directorate General of Medical Education and Training, Uttar Pradesh",
+        "url": "https://drive.google.com/file/d/1fkHwS0Cn0a2HBKGdd8Xb6capNXwJIu86/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ef1bf0e3f69c6a5113cead90fc89c6444b456168e00fdf205345446af7f4fee1",
+        "data_year": 2026,
+        "note": "Copy of DGME's PDF kept in a Google Drive archive; upneet.gov.in sends an incomplete TLS certificate chain, so the original could not be fetched and hash-checked from the build environment. Only NEET marks and AIR are kept."
+      },
+      "dropped_out_of_order": 0
     }
   ]
 }

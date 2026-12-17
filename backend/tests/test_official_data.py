@@ -248,3 +248,17 @@ def test_rj_seat_codes_and_horizontal_holders():
     for printed, _mcc, alts in conv.RJ_COLLEGES:
         for n in [printed, *alts]:
             assert keys.setdefault(conv._name_key(n), printed) == printed
+
+
+def test_up_merit_list_points_keep_order(tmp_path):
+    src, out = tmp_path / "src", tmp_path / "out"
+    src.mkdir()
+    (src / "m.pdf").write_bytes(b"%PDF-1.4 test")
+    (src / "sources.json").write_text(json.dumps({"files": [{"file": "m.pdf", "year": 2026, "title": "t", "url": "https://example.org/m.pdf"}]}))
+    lines = [{"marks": 710, "rank": 7}, {"marks": 690, "rank": 107}, {"marks": 700, "rank": 200},  # 700 after 690: dropped
+             {"marks": 690, "rank": 107}, {"marks": 800, "rank": 1}]  # duplicate and impossible marks: ignored
+    (src / "m.jsonl").write_text("\n".join(json.dumps(x) for x in lines) + "\n")
+    rep = conv.convert_up(src, out)
+    assert rep["up_2026_marks_rank.csv"] == {"points": 2, "dropped_out_of_order": 1}
+    rows = list(csv.DictReader((out / "up_2026_marks_rank.csv").open()))
+    assert [(r["marks"], r["rank"]) for r in rows] == [("710", "7"), ("690", "107")]

@@ -1357,9 +1357,53 @@ def convert_rj(src: Path, out: Path) -> dict:
     return report
 
 
+# --- Uttar Pradesh DGME (upneet.gov.in) state merit lists, pre-extracted by scripts/up_extract.py ---------------------
+def convert_up(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, title, url}]}), the merit-list PDFs and one <file>.jsonl per
+    PDF. UP publishes registered candidates' (NEET marks, NEET AIR); these become marks -> rank points. The merit list
+    names no college, so it yields no cutoffs."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    by_year: dict[int, list] = defaultdict(list)
+    for f in files:
+        by_year[f["year"]].append(f)
+    for year, parts in sorted(by_year.items()):
+        pts = set()
+        for f in parts:
+            for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+                r = json.loads(line)
+                if 0 < r["marks"] <= 720 and r["rank"] > 0:
+                    pts.add((r["marks"], r["rank"]))
+        srt = sorted(pts, key=lambda p: (p[1], -p[0]))
+        keep, dropped, best = [], 0, None
+        for sc, rk in srt:
+            if best is not None and sc > best:
+                dropped += 1
+                continue
+            keep.append((sc, rk))
+            best = sc if best is None else min(best, sc)
+        rows = [{"exam_code": "NEET_UG", "year": year, "marks": sc, "rank": rk, "origin": "allotment_list"} for sc, rk in keep]
+        name_out = f"up_{year}_marks_rank.csv"
+        write_csv(out / name_out, MARKS_FIELDS, rows)
+        f = parts[0]
+        m.put({"file": name_out, "dataset": "marks_rank", "order": 43, "rows": len(rows), "years": [year],
+               "source": {"title": f"UP DGME — {f['title']}"[:480],
+                          "publisher": "Directorate General of Medical Education and Training, Uttar Pradesh",
+                          "url": f["url"], "reliability": "secondary", "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copy of DGME's PDF kept in a Google Drive archive; upneet.gov.in sends an incomplete "
+                                  "TLS certificate chain, so the original could not be fetched and hash-checked from "
+                                  "the build environment. Only NEET marks and AIR are kept."},
+               "dropped_out_of_order": dropped})
+        report[name_out] = {"points": len(rows), "dropped_out_of_order": dropped}
+    m.save()
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1369,7 +1413,8 @@ def main(argv: list[str] | None = None) -> int:
           "haryana-pdf": lambda: convert_haryana_pdf(a.src, a.out),
           "bihar": lambda: convert_bihar(a.src, a.out, a.year), "bihar-oc": lambda: convert_bihar_oc(a.src, a.out),
           "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out),
-          "rj": lambda: convert_rj(a.src, a.out)}[a.kind]
+          "rj": lambda: convert_rj(a.src, a.out),
+          "up": lambda: convert_up(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
