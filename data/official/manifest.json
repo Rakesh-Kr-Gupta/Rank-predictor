@@ -408,6 +408,28 @@
       }
     },
     {
+      "file": "wb_colleges.csv",
+      "dataset": "colleges",
+      "order": 23,
+      "rows": 48,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "WBMCC UG seat-allotment results 2023-2026 — institute names as printed",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://wbmcc.nic.in",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "3be62282151fd6f01a52764cd8c06703e3c652ddf31ae0eb6f50dc75472d0e43",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the colleges MCC also lists. Type: from the name, else private when the college has Private Management Quota seats, else government."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -2870,6 +2892,300 @@
         "seat_type_not_printed": 1
       },
       "notes": "Aggregated from the allotment list (seats held after this round): lowest/highest AIR, seats allotted and, where printed, the NEET score of the highest AIR. Government and General (private state-fee) seats -> SQ (OPEN_STATE when the list prints a non-Rajasthan domicile), Management -> MGMT, NRI -> NRI. MBC -> RJ_MBC, SA (ST of the Scheduled Area) -> RJ_SA. Seats reserved for women (codes ending G) and holders of a PwD/ex-servicemen/WPP additional category (they may hold a horizontally reserved seat far below the category's closing rank) are excluded and counted."
+    },
+    {
+      "file": "wb_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 261,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 1 2023",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/10gL48Vmt_XZ5W-XR3glF0mXT9QTN9ZGc/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "65427035a5b1924256dc7473ff79ce8455b478b5959d859f9a3f3a22616e440b",
+        "data_year": 2023,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 262,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 2 2023",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/11GwWgP73-Y7OONXVgtsQa08qviH92HHX/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d698116055b17486e349d078117fbae0c7de74f81f12657ef6a333eb57748233",
+        "data_year": 2023,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 261,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 3 2023",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1qTlmFU-IOWQgTNI6zHB3MIF7m8sRGFTZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8777fc7d7aec0aa19d9f7a9d0cfd858f7a5ee03dfcc8864478ba66b5dc166c7c",
+        "data_year": 2023,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 261,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result online stray round 2023",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1OJwImnif12p5w0jIwJXNjg41XQwsafQp/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9d1f8230564145b493785b2848ad1f1a7532be2f6cd04b984a905f12881454e3",
+        "data_year": 2023,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 281,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — UG Result Round 1 2024",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/20260324758012597.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "5182430a6e691b7d3bc31af5facd21550c81ec38d165a05f8307d1ed67531810",
+        "data_year": 2024,
+        "note": "Fetched from wbmcc.nic.in (cdnbbsr.s3waas.gov.in)."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 280,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — UG Result Round 2 2024",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/202603241668367082.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "d5040ca58f66fd21f6cde5aa5f14303f0da586c950926d5ecd3081fdac775e77",
+        "data_year": 2024,
+        "note": "Fetched from wbmcc.nic.in (cdnbbsr.s3waas.gov.in)."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 283,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — UG Result Round 3 2024",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/20260324144659106.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "f32e07d0de97ac33909e6629396d5ce7fd349cf51c3b53881681edbc1a9dc80c",
+        "data_year": 2024,
+        "note": "Fetched from wbmcc.nic.in (cdnbbsr.s3waas.gov.in)."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 294,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — UG Result Online Stray Round 2024 + UG Result Online Extended Stray Round 2024 + UG Result Special Stray Vacancy Round 2024 + UG Result Special Stray Vacancy Round 2 2024 + UG Result Special Stray Vacancy Round 3 2024",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/20260324891453841.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "f6cd4cb22ef2ac740d2b557e483a7fad1c7de0d6fb789041d7b39fb3877327f2",
+        "data_year": 2024,
+        "note": "Fetched from wbmcc.nic.in (cdnbbsr.s3waas.gov.in). Other lists merged into this round: https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/202603241889096327.pdf, https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/202603241159814711.pdf, https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/202603241293851153.pdf, https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/03/202603241748664624.pdf"
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 304,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 1 2025",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1_cD1Pg-UQATCN4zkFdyrhHnJqgR42hYh/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "43c839d208e5c0327e9ee506d77dae499de72038fca4de6ace350f227d974726",
+        "data_year": 2025,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 311,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 2 2025",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1X_OkNjf8yVVqT1UurQBKQtdeb0ljRd5c/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "29ade7edb3dcfc5ad0d01e2aff753b2793ad7a197f64933095940356f6140f6b",
+        "data_year": 2025,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 323,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result online stray round 2025 + Special stray vacancy round 2025 + Special stray vacancy round 30-12-2025 + Round 5 (Dental) 09-01-2026",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1zwVRUxHULdfPS9SamDKuenHm_6tBitDW/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6241772e1e79e5e35ee9c768b342d595873695f1d92f8ea6fc63e57c80b4e2a8",
+        "data_year": 2025,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size. Other lists merged into this round: https://drive.google.com/file/d/1tLnGT9qCnnQJssmtJMBfXdbsw0A2Io82/view, https://drive.google.com/file/d/1yxnwnODvDF3v5QYarLQfDxWEQR15snDl/view, https://drive.google.com/file/d/1aOaWyOADY75ViObwhDlxvORXECUb3ZU6/view"
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 259,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 1 2026",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1WFUq6XSYM0mZ7IADYEm1S4Zc_MKI5wx7/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7b90c05ad8a1737b4b345838fe75ef2e6ca37646f44e523092afeff30cde42be",
+        "data_year": 2026,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 264,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Provisional seat allotment result Round 2 2026",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1eqS6XwddkGSRXFG5INWU5uoz9KZhZx7u/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "059f547292206cd4e8ec1b9c1fe1343953ad7ff9376c252f82de127bfa2747e5",
+        "data_year": 2026,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size."
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "wb_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 35,
+      "rows": 18,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "WBMCC UG Medical & Dental — Special stray round (MBBS) and Round 5 (BDS) 2026 + Round 6 (BDS) 2026 + Seat allotment result, second stray round for MBBS 2026",
+        "publisher": "West Bengal Medical Counselling Committee",
+        "url": "https://drive.google.com/file/d/1W0uxj8uJsf9TpRxdKTFJ9TNlisaoMfUU/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "3be62282151fd6f01a52764cd8c06703e3c652ddf31ae0eb6f50dc75472d0e43",
+        "data_year": 2026,
+        "note": "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the 2024 lists matched the files on wbmcc.nic.in byte for byte in size. Other lists merged into this round: https://drive.google.com/file/d/1ArN5Wslz8J5wNhU5MlyxlJa-OQWRMEA4/view, https://cdnbbsr.s3waas.gov.in/s3aae8d1e00b15a30e5901227e97ffbef7/uploads/2026/12/202612171476423876.pdf"
+      },
+      "excluded": {},
+      "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

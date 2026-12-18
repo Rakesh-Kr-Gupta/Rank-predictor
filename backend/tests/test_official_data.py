@@ -262,3 +262,15 @@ def test_up_merit_list_points_keep_order(tmp_path):
     assert rep["up_2026_marks_rank.csv"] == {"points": 2, "dropped_out_of_order": 1}
     rows = list(csv.DictReader((out / "up_2026_marks_rank.csv").open()))
     assert [(r["marks"], r["rank"]) for r in rows] == [("710", "7"), ("690", "107")]
+
+
+def test_wb_category_labels():
+    c = conv._wb_category
+    assert c("UR", "MEDICAL COLLEGE, KOLKATA", 2024) == "GEN"
+    assert c("OBC-A (Non- Creamy Layer)", "MEDICAL COLLEGE, KOLKATA", 2024) == "WB_OBCA"
+    assert c("OBC-B (Non- Creamy Layer) PwD", "MEDICAL COLLEGE, KOLKATA", 2025) == "WB_OBCB_PWD"
+    assert c("UR PwD", "MEDICAL COLLEGE, KOLKATA", 2026) == "GEN_PWD"
+    # 'OBC' is ESIC's central list in every year, and West Bengal's single list elsewhere from 2026
+    assert c("OBC (Non-Creamy Layer)", "ESI PGI MSR AND ESIC MEDICAL COLLEGE JOKA KOLKATA", 2026) == "OBC"
+    assert c("OBC (Non-Creamy Layer)", "MEDICAL COLLEGE, KOLKATA", 2026) == "WB_OBC"
+    assert c("XYZ", "MEDICAL COLLEGE, KOLKATA", 2026) is None

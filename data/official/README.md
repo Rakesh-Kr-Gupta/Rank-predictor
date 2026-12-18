@@ -37,6 +37,8 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `rj_colleges.csv` | Rajasthan colleges, all printed spellings | 68 | 2023–2026 | 〃 | **secondary** |
 | `rj_{2023,2026}_marks_rank.csv` | Marks → AIR points (every allotted seat with a printed score) | 16,213 | 2023, 2026 | 〃 | **secondary** |
 | `up_2026_marks_rank.csv` | Marks → AIR points (UP state merit list, registered candidates) | 33,043 | 2026 | UP DGME *State Merit List of NEET-UG-2026, Round 2* (Drive copy) | **secondary** |
+| `wb_{2023…2026}_{round}_cutoffs.csv` (14 files) | Opening + closing AIR, seats: West Bengal state counselling (WBMCC), MBBS + BDS, State / Private Management / NRI seats | 3,662 | 2023–2026 | WBMCC seat-allotment results (2024 lists and the 2026 second stray round from wbmcc.nic.in; others Drive copies) | 2024: official; others **secondary** |
+| `wb_colleges.csv` | West Bengal colleges | 48 | 2023–2026 | 〃 | **secondary** |
 
 ### Mapping rules
 - **Haryana**
@@ -74,6 +76,12 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Colleges: the 2023–25 lists abbreviate ("SMS MC, Jaipur"); every spelling is bound by hand to the 2026 name, and to MCC's spelling where MCC lists the college. GMC Bharatpur (2023–25) is the renamed SJP Medical College, Bharatpur (2026).
   - Not loaded: 2023 Round 2 and the 2023 combined final list print no allotted category (the final list gives the 2023 marks → AIR points only); 2024–2025 print percentiles, not scores, so they give no marks points; 2026 PwBD-only revised lists and the 2026 BDS round 6; the official 2017–2022 lists.
   - Check: 6,638 MP 2026 (score, AIR) pairs fall inside the AIR range Rajasthan's 2026 lists give for the same score; none contradicts.
+- **West Bengal** (`official_data.py wb`, rows pre-extracted with `scripts/wb_extract.py`; WBMCC's results print no candidate identity at all)
+  - Each result lists every seat held after that round (fresh, retained, upgraded), so one row per institute / course / quota / category gives opening AIR = lowest, closing AIR = highest, seats = count. Stray, extended-stray, special-stray and late BDS rounds of a year are merged into `STRAY` (note only, never rated).
+  - State Quota → `SQ`, Private Management Quota → `MGMT`, NRI Quota → `NRI`. UR → GEN; OBC-A / OBC-B → `WB_OBCA` / `WB_OBCB`; in 2026 WBMCC prints one OBC list → `WB_OBC`; ESIC Joka's "OBC" seats follow the central list in every year → `OBC`. PwD seats → the matching `_PWD` category. No row was excluded.
+  - Completeness: extracted rows equal the rows in each PDF's text (checked on four lists of different years).
+  - Official vs copies: the 2024 lists and the 2026 second stray round were downloaded from wbmcc.nic.in. 2023, 2025 and 2026 come from a Drive archive (filed there under "UttarPradesh"); the Drive copies of the 2024 lists are byte-for-byte the same size as the official files.
+  - Missing: 2025 Round 3 (not in the archive or on the site); 2026 Round 3 (the PDF uses unmapped Type-3 fonts, so its text cannot be read without OCR); 2026 online stray round; 2017–2022.
 - **Uttar Pradesh** (`official_data.py up`, rows pre-extracted with `scripts/up_extract.py`; only NEET marks and AIR are kept, never roll numbers or names)
   - Only the 2026 state merit list (Round 2, 33,043 registered candidates) is used. Its pairs never contradict each other, and 16,806 Rajasthan/MP 2026 pairs with the same marks fall inside its AIR range.
   - **No UP cutoffs yet.** The available UP files (2026 merit lists and seat matrices) name no allotted college. UP's allotment results are only on upneet.gov.in, which sends an incomplete TLS certificate chain (the SSL.com intermediate is missing), so it cannot be fetched safely from the build environment. The Drive folder labelled "UttarPradesh" for 2023–2025 actually holds West Bengal (WBMCC) files.

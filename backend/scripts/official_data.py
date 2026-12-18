@@ -1401,9 +1401,145 @@ def convert_up(src: Path, out: Path) -> dict:
     return report
 
 
+# --- West Bengal Medical Counselling Committee (wbmcc.nic.in), pre-extracted by scripts/wb_extract.py --------------
+# WBMCC institute name -> MCC's spelling of the same college, so state and all-India cutoffs land on one college.
+WB_MCC_NAMES = {
+    "BANKURA SAMMILANI MEDICAL COLLEGE, BANKURA": "BANKURA SAMMILANI MED COLL",
+    "BARASAT GOVERNMENT MEDICAL COLLEGE AND HOSPITAL": "Barasat Government Medical College & Hospital, West Bengal",
+    "BURDWAN DENTAL COLLEGE AND HOSPITAL, BURDWAN": "Burdwan Dental College & Hospital, Burdwan",
+    "BURDWAN MEDICAL COLLEGE, BURDWAN": "BURDWAN MEDICAL COLLEGE",
+    "CALCUTTA NATIONAL MEDICAL COLLEGE, KOLKATA": "CALCUTTA NATIONAL MED COLL",
+    "COLLEGE OF MEDICINE AND JNM HOSPITAL, KALYANI": "COLLEGE OF MEDICINE and JNM HOSPITAL, KALYANI",
+    "COLLEGE OF MEDICINE AND SAGORE DUTTA HOSPITAL, KAMARHATI": "Sagar Dutta Medical College & Hospital, Kolkata",
+    "DEBEN MAHATA GOVERNMENT MEDICAL COLLEGE AND HOSPITAL": "Deben Mahata Government Medical College & Hospital",
+    "DIAMOND HARBOUR GOVT MEDICAL COLLEGE AND HOSPITAL": "Diamond Harbour Govt Medical College",
+    "DR. R. AHMED DENTAL COLLEGE AND HOSPITAL, KOLKATA": "DR. R. AHMED DENT.COLL & HOSP",
+    "ESI PGI MSR AND ESIC MEDICAL COLLEGE JOKA KOLKATA": "ESIC PGIMSR, Joka, Kolkata, WB",
+    "INSTITUTE OF PG MEDICAL EDUCATION AND RESEARCH, KOLKATA": "INST OF PG MED EDU & RESEARCH",
+    "JALPAIGURI GOVERNMENT MEDICAL COLLEGE AND HOSPITAL": "Government Medical College & Hospital, Jalpaiguri",
+    "JHARGRAM GOVERNMENT MEDICAL COLLEGE AND HOSPITAL": "Jhargram Government Medical College and Hospital, West Bengal",
+    "MAHARAJA JITENDRA NARAYAN MEDICAL COLLEGE AND HOSPITAL, COOCHBEHAR":
+        "Maharaja Jitendra Narayan Medical College and Hospital Coochbehar",
+    "MALDA MEDICAL COLLEGE AND HOSPITAL, MALDA": "MALDA MED. COLLEGE, MALDA",
+    "MEDICAL COLLEGE, KOLKATA": "MEDICAL COLLEGE, KOLKATA",
+    "MIDNAPORE MEDICAL COLLEGE, MIDNAPUR": "MIDNAPORE MEDICAL COLLEGE, MIDNAPUR",
+    "MURSHIDABAD MEDICAL COLLEGE AND HOSPITAL, MURSHIDABAD": "Mursidabad M C & Hospital, Mursidabad",
+    "NILRATAN SIRCAR MEDICAL COLLEGE, KOLKATA": "NILRATAN SIRKAR MEDICAL COLLEGE, KOLKATA",
+    "NILRATAN SIRKAR MEDICAL COLLEGE, KOLKATA": "NILRATAN SIRKAR MEDICAL COLLEGE, KOLKATA",
+    "NORTH BENGAL DENTAL COLLEGE": "NORTH BENGAL DENT.COLL",
+    "NORTH BENGAL MEDICAL COLLEGE AND HOSPITAL, DARJEELING": "NORTH BENGAL MED.COLL",
+    "PRAFULLA CHANDRA SEN GOVERNMENT MEDICAL COLLEGE":
+        "Prafulla Chandra Sen Government Medical College & Hospital, Arambagh",
+    "R.G. KAR MEDICAL COLLEGE, KOLKATA": "R.G. KAR MEDICAL COLLEGE",
+    "RAIGANJ GOVT MEDICAL COLLEGE AND HOSPITAL": "Raiganj Government Medical College",
+    "RAMPURHAT GOVT MEDICAL COLLEGE AND HOSPITAL": "RAMPURHAT GOVT MEDICAL COLLEGE RAMPURHAT",
+    "SARAT CHANDRA CHATTOPADHYAY GOVERNMENT MEDICAL COLLEGE AND HOSPITAL":
+        "Sarat Chandra Chattopadhyay Govt. Medical College & Hospital, Uluberia",
+    "TAMRALIPTO GOVERNMENT MEDICAL COLLEGE AND HOSPITAL": "Tamralipto Government Medical College & Hospital, West Bengal",
+}
+WB_QUOTA = {"State Quota": "SQ", "Private Management Quota": "MGMT", "NRI Quota": "NRI"}
+
+
+def _wb_category(cat: str, institute: str, year: int) -> str | None:
+    """Central/state category code for a printed allotted category, or None if unknown."""
+    pwd = cat.endswith(" PwD")
+    base = re.sub(r"\s*\(.*$", "", cat[:-4] if pwd else cat).strip()
+    if base == "OBC":
+        # ESIC Joka follows the central OBC list in every year; from 2026 WBMCC prints one West Bengal OBC list
+        base_code = "OBC" if "ESIC" in institute or year < 2026 else "WB_OBC"
+    else:
+        base_code = {"UR": "GEN", "SC": "SC", "ST": "ST", "EWS": "EWS", "OBC-A": "WB_OBCA", "OBC-B": "WB_OBCB"}.get(base)
+    if not base_code:
+        return None
+    return base_code + ("_PWD" if pwd else "")
+
+
+def convert_wb(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round, title, url, reliability}]}), the PDFs and one
+    <file>.jsonl per PDF. Every list holds all seats held after that round, so a round's cutoff row is the lowest and
+    highest AIR per institute / course / quota / category."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    display = lambda n: WB_MCC_NAMES.get(n, n)  # noqa: E731
+    printed: dict[str, set] = defaultdict(set)
+    quotas_seen: dict[str, set] = defaultdict(set)
+    by_round: dict[tuple, list] = defaultdict(list)
+    for f in files:
+        by_round[(f["year"], f["round"])].append(f)
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for f in parts:
+            for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+                r = json.loads(line)
+                inst = r["institute"]
+                quota = WB_QUOTA.get(r["quota"])
+                cat = _wb_category(r["cat"], inst, year)
+                if r["course"] not in ("MBBS", "BDS") or not quota or not cat:
+                    excluded[f"label:{r['course']}/{r['quota']}/{r['cat']}"] += 1
+                    continue
+                if quota == "NRI":
+                    cat = "GEN"
+                c = display(inst)
+                printed[c].add(inst)
+                quotas_seen[c].add(quota)
+                o = groups.setdefault((c, r["course"], quota, cat), {"open": None, "close": None, "seats": 0})
+                o["open"] = r["air"] if o["open"] is None else min(o["open"], r["air"])
+                o["close"] = r["air"] if o["close"] is None else max(o["close"], r["air"])
+                o["seats"] += 1
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(c, "WB"), "course_code": crs,
+                 "authority_code": "WB_MCC", "quota_code": q, "category_code": cat, "round": rnd,
+                 "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["seats"]}
+                for (c, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"wb_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows)
+        f = parts[0]
+        official = all(p["reliability"] == "official" for p in parts)
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 35, "rows": len(rows), "years": [year],
+               "source": {"title": f"WBMCC UG Medical & Dental — {' + '.join(p['title'] for p in parts)}"[:480],
+                          "publisher": "West Bengal Medical Counselling Committee",
+                          "url": f["url"], "reliability": "official" if official else "secondary",
+                          "doc_kind": "allotment", "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": ("Fetched from wbmcc.nic.in (cdnbbsr.s3waas.gov.in)." if official else
+                                   "Includes copies of WBMCC's PDFs from a Google Drive archive; the copies of the "
+                                   "2024 lists matched the files on wbmcc.nic.in byte for byte in size.")
+                                  + (" Other lists merged into this round: " + ", ".join(p["url"] for p in parts[1:])
+                                     if len(parts) > 1 else "")},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained "
+                        "seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, "
+                        "NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> "
+                        "WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    def itype(c):
+        t = institution_type_from_name(c)
+        if t != "unverified":
+            return t
+        return "private" if "MGMT" in quotas_seen[c] else "government"
+
+    cols = [{"name": c, "state_code": "WB", "institution_type": itype(c),
+             "alt_names": "|".join(sorted(n for n in printed[c] if _name_key(n) != _name_key(c)))}
+            for c in sorted(printed)]
+    write_csv(out / "wb_colleges.csv", COLLEGE_FIELDS + ["alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], ROUND_ORDER[f["round"]]))
+    m.put({"file": "wb_colleges.csv", "dataset": "colleges", "order": 23, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "WBMCC UG seat-allotment results 2023-2026 — institute names as printed",
+                      "publisher": "West Bengal Medical Counselling Committee", "url": "https://wbmcc.nic.in",
+                      "reliability": "secondary", "doc_kind": "allotment", "sha256": sha256_of(src / newest["file"]),
+                      "data_year": newest["year"],
+                      "note": "MCC's spelling is used for the colleges MCC also lists. Type: from the name, else "
+                              "private when the college has Private Management Quota seats, else government."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1414,7 +1550,8 @@ def main(argv: list[str] | None = None) -> int:
           "bihar": lambda: convert_bihar(a.src, a.out, a.year), "bihar-oc": lambda: convert_bihar_oc(a.src, a.out),
           "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out),
           "rj": lambda: convert_rj(a.src, a.out),
-          "up": lambda: convert_up(a.src, a.out)}[a.kind]
+          "up": lambda: convert_up(a.src, a.out),
+          "wb": lambda: convert_wb(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

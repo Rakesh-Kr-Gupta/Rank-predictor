@@ -59,6 +59,8 @@ STATE_CATEGORIES = [  # (code, name, base_category)
     ("BR_RCG", "Bihar RCG (code as printed by BCECE)", "OBC"),
     ("RJ_MBC", "Rajasthan More Backward Classes (MBC)", "OBC"),
     ("RJ_SA", "Rajasthan Scheduled Area (TSP) Scheduled Tribe seats (SA)", "ST"),
+    ("WB_OBCA", "West Bengal OBC-A (Non-Creamy Layer)", "OBC"), ("WB_OBCB", "West Bengal OBC-B (Non-Creamy Layer)", "OBC"),
+    ("WB_OBC", "West Bengal OBC (Non-Creamy Layer), single state list used from 2026", "OBC"),
 ]
 
 # State counselling authorities whose documents have been imported. Add others in Admin as their data arrives.
@@ -67,6 +69,7 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
     ("BR_BCECE", "Bihar Combined Entrance Competitive Examination Board (UGMAC)", "BR", "https://bceceboard.bihar.gov.in"),
     ("MP_DME", "Directorate of Medical Education, Madhya Pradesh (MP state combined counselling)", "MP", "https://dme.mponline.gov.in"),
     ("RJ_NEETUG", "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan", "RJ", "https://ug.neetrajasthan.com"),
+    ("WB_MCC", "West Bengal Medical Counselling Committee", "WB", "https://wbmcc.nic.in"),
 ]
 
 QUOTAS = [
