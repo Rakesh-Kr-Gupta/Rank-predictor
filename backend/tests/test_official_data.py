@@ -274,3 +274,26 @@ def test_wb_category_labels():
     assert c("OBC (Non-Creamy Layer)", "ESI PGI MSR AND ESIC MEDICAL COLLEGE JOKA KOLKATA", 2026) == "OBC"
     assert c("OBC (Non-Creamy Layer)", "MEDICAL COLLEGE, KOLKATA", 2026) == "WB_OBC"
     assert c("XYZ", "MEDICAL COLLEGE, KOLKATA", 2026) is None
+
+
+def test_mh_seat_types():
+    s = conv._mh_seat
+    assert s("OPEN") == ("SQ", "GEN")
+    assert s("OPEN (EMD)") == ("SQ", "GEN")  # reserved-category candidate on an OPEN seat: still an OPEN seat
+    assert s("SEBC") == ("SQ", "MH_SEBC")
+    assert s("NTC") == ("SQ", "MH_NTC")
+    assert s("PWD-OBC PH") == ("SQ", "OBC_PWD")
+    assert s("PWD-OPEN (EMD)") == ("SQ", "GEN_PWD")
+    assert s("PWD PH") == ("SQ", "GEN_PWD")  # 2023 label
+    assert s("I.Q.") == ("MGMT", "GEN")
+    assert s("OPEN MINO") == ("MINORITY", "GEN")
+    assert s("NRI NRI") == ("NRI", "GEN")
+    # horizontal / special seats never set a category's cutoff
+    for q, why in (("OPEN (W)", "women_reserved_seat"), ("OBC(W)", "women_reserved_seat"),
+                   ("OPEN (W) (EMD)", "women_reserved_seat"), ("HOPENW", "women_reserved_seat"),
+                   ("HOBC", "hilly_area_seat"), ("DEF1", "defence_seat"), ("MKB", "border_area_seat"),
+                   ("ORPHANC OrphanC", "orphan_seat"), ("EMOBC (EMR)", "emr_seat_type"),
+                   ("I.Q. MINO", "minority_institutional_seat"), ("AIQ AIQ", "aiq_reverted_seat"),
+                   ("PWD-SC Against PH-SC", "converted_seat"),
+                   ("SEBC Against SEBC", "converted_seat"), ("NTC Inter-se NT2-NT", "converted_seat"), ("XYZ", "unknown_seat_type")):
+        assert s(q) == why, q

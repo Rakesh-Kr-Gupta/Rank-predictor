@@ -430,6 +430,28 @@
       }
     },
     {
+      "file": "mh_colleges.csv",
+      "dataset": "colleges",
+      "order": 24,
+      "rows": 101,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) selection lists 2023-2026 — college codes and names",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1Fryb8qmXi328b_pzz3-mTzslrjPXOPx5/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "40fa9ee672c5d08390e279fbac8cd3df5b1b7257e4e06aff228995580fad91f2",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the government colleges MCC also lists; other colleges keep the CET Cell's printed short name, with its code as official_code. Type: government for government/corporation colleges, private when the college has institutional-quota seats, else unverified."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -3186,6 +3208,480 @@
       },
       "excluded": {},
       "notes": "Aggregated from the seat-allotment result (seats held after this round, including retained seats): lowest/highest AIR and seats. State Quota -> SQ, Private Management Quota -> MGMT, NRI Quota -> NRI. OBC-A/OBC-B -> WB_OBCA/WB_OBCB; from 2026 one West Bengal OBC list -> WB_OBC (ESIC Joka's OBC seats follow the central list -> OBC). PwD seats -> the _PWD category."
+    },
+    {
+      "file": "mh_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 696,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2023 CAP Round 1 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1y-4blB91S4r5LeS4PLH8AiBneJbtpeZA/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a3e5381a302554a9935d2926a15779916f212965e02c4fa32ff8b9c72e753548",
+        "data_year": 2023,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2300,
+        "defence_seat": 164,
+        "hilly_area_seat": 85,
+        "emr_seat_type": 388,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 91,
+        "orphan_seat": 19
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 696,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2023 CAP Round 2 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1jxgn61d1qt0Qzj17QIifyUUehBX_KGVT/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "89991ef85f99dbc1abdbcd1a17d456c5efaa776a3167b1edff02d789b7cec176",
+        "data_year": 2023,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "defence_seat": 164,
+        "women_reserved_seat": 2455,
+        "hilly_area_seat": 85,
+        "emr_seat_type": 677,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 89,
+        "orphan_seat": 19
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 676,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2023 CAP Round 3 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1Z-bDG0rh8DHmkBLeTMTCb2N1nu7OW0jP/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "e1913402f468f2329f67a00def636df23d5f723dcd8fdf9cfbc1b50864676f9a",
+        "data_year": 2023,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2448,
+        "hilly_area_seat": 85,
+        "defence_seat": 164,
+        "emr_seat_type": 717,
+        "converted_seat": 81,
+        "orphan_seat": 44,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 92
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 669,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2023 Round 4 stray vacancy selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1IOB2BTs34uaKJerRl8Ir4TqwhcRdtEAt/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "926b3804a501999a64f6cde815d68743de9f17dfc227c1dbbe393a729bf068b9",
+        "data_year": 2023,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2446,
+        "hilly_area_seat": 85,
+        "defence_seat": 164,
+        "emr_seat_type": 725,
+        "converted_seat": 97,
+        "orphan_seat": 44,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 94
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 811,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2024 CAP Round 1 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1wtBpS9qk7BdQmaR7y-v588Nrq8ZG8ICc/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "da4a238423e91f3d5eb28d0172a7046ca9f5a071aa1c970ef27c31b24aec805a",
+        "data_year": 2024,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2398,
+        "hilly_area_seat": 87,
+        "emr_seat_type": 969,
+        "defence_seat": 170,
+        "border_area_seat": 10,
+        "orphan_seat": 21,
+        "minority_institutional_seat": 98
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 789,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2024 CAP Round 2 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1hEb_hTYZy4HAC4W8GCHfs5vb-hPkbMgC/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b849362c9203c40be25fca1278b5216f0b1c5786932717ac7a373a28b3bd6816",
+        "data_year": 2024,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2384,
+        "hilly_area_seat": 86,
+        "defence_seat": 170,
+        "emr_seat_type": 1073,
+        "border_area_seat": 10,
+        "orphan_seat": 21,
+        "minority_institutional_seat": 95
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 859,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2024 CAP Round 3 selection list (revised, notice no. 19)",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1cWfL4ZARFkfKzL8MAzJAv8H-vc6WfMrD/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6f264943f2692112743ae5ef4afedeef2a3150678de700bdfac34091646d6f3a",
+        "data_year": 2024,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2570,
+        "hilly_area_seat": 100,
+        "defence_seat": 210,
+        "emr_seat_type": 1141,
+        "converted_seat": 77,
+        "border_area_seat": 10,
+        "orphan_seat": 52,
+        "minority_institutional_seat": 99
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 140,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2024 Round 4 stray vacancy 1 (MBBS) selection list + 2024 Round 5 stray vacancy 2 selection list + 2024 Round 6 stray vacancy selection list + 2024 Special stray round (government colleges) selection list + 2024 Round 8 BDS special stray 2 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1LTY0FHWDTEH7DeczDPhfNUYOnCeKsDO3/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "03dd55877a09e7fcc1a53f3e315493e8f661d3a41d3f08ff399cd2b3eabfba05",
+        "data_year": 2024,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files. Other lists merged into this round: https://drive.google.com/file/d/1ZsrMhmP4ISl0Mez7qHoR_a2zL5D2ajXl/view, https://drive.google.com/file/d/1V8ZmrlY-uWZ0sdtPtTzdUvoYc4Q7uuk9/view, https://drive.google.com/file/d/1ItYJmRbjfYEucgrCQRjf6PX83bLVc5HD/view, https://drive.google.com/file/d/1fimFdpamohzpWXrHEu-g4nRwm51vvgbc/view"
+      },
+      "excluded": {
+        "women_reserved_seat": 178,
+        "converted_seat": 15,
+        "orphan_seat": 2,
+        "hilly_area_seat": 1,
+        "emr_seat_type": 113,
+        "defence_seat": 8,
+        "minority_institutional_seat": 11
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 941,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2025 CAP Round 1 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1nTgKPoKgQKSDgGqjSinqCd8kcX8guLPr/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "f40b0a296ef2f0016fe87caab1edbe31965aea923450b964ca2506932fc53bf7",
+        "data_year": 2025,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2639,
+        "hilly_area_seat": 102,
+        "emr_seat_type": 957,
+        "defence_seat": 213,
+        "border_area_seat": 10,
+        "orphan_seat": 28,
+        "minority_institutional_seat": 99
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 910,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2025 CAP Round 2 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1QAX-SeLhPnRNLpoyTMs5RTrb55JA2erI/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "2577090363b8a6dc65953f99d1ae78d373a916f6690d81e8631e4f569584da42",
+        "data_year": 2025,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "hilly_area_seat": 102,
+        "defence_seat": 214,
+        "women_reserved_seat": 2648,
+        "emr_seat_type": 1105,
+        "border_area_seat": 10,
+        "orphan_seat": 27,
+        "minority_institutional_seat": 95
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 908,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2025 CAP Round 3 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1GQ3F9zXh_lnKq9KGu1IMvvhNAToInWP6/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "fe327e4035645f86d42268fa6c931648b8b813fe7b30feadb649d3ffcd487835",
+        "data_year": 2025,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "defence_seat": 214,
+        "women_reserved_seat": 2665,
+        "emr_seat_type": 1159,
+        "hilly_area_seat": 102,
+        "border_area_seat": 10,
+        "converted_seat": 39,
+        "orphan_seat": 52,
+        "minority_institutional_seat": 94
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 909,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2025 Round 4 stray vacancy 1 selection list + 2025 Round 5 stray vacancy 2 selection list + 2025 Round 6 stray vacancy 3 selection list + 2025 Round 7 BDS special stray 1 selection list + 2025 Round 8 BDS special stray 2 selection list + 2025 Round 9 BDS special stray 3 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1mf4EsFFWCqnAlJsYdgDiL7QZeZQWV7N2/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "e9ff169a18842744eb5d5706e829f4d58592a01639db4535ed04238ed923afff",
+        "data_year": 2025,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files. Other lists merged into this round: https://drive.google.com/file/d/1dWwQ-gu4KqoFG4GCaQta0zStG9pJd2mI/view, https://drive.google.com/file/d/1u49ogfpE1W3BUO_KTveFHDFMtNgAw7vb/view, https://drive.google.com/file/d/1o63As9B9MXeuY_D7GCaWPt4oBW8nOZkP/view, https://drive.google.com/file/d/1BlE29S52vbpnb5t_82nWu1ikphxzGx5_/view, https://drive.google.com/file/d/1qJyFr7FUFnGeQjlPAZoTb6yT0_T4j1l1/view"
+      },
+      "excluded": {
+        "defence_seat": 217,
+        "women_reserved_seat": 2689,
+        "emr_seat_type": 1177,
+        "hilly_area_seat": 102,
+        "border_area_seat": 10,
+        "converted_seat": 45,
+        "orphan_seat": 52,
+        "minority_institutional_seat": 97
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 924,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2026 CAP Round 1 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1HV1mUm5aJ_UIvtXeIOz5LG6vhYrFdiy7/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "89794744cc5e39884798c79322c6329c4431641e3375dda0b0a0e1d90f684ec0",
+        "data_year": 2026,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "hilly_area_seat": 98,
+        "defence_seat": 216,
+        "women_reserved_seat": 2596,
+        "emr_seat_type": 958,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 94,
+        "orphan_seat": 21
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 929,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2026 CAP Round 2 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/17iKVAr5cs6SQqQkqWTLgqDNFG3oARfaL/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b0064c49c90389689679200b625b732d6ee6744f05bc14fac61862b24aa23a9c",
+        "data_year": 2026,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "hilly_area_seat": 98,
+        "women_reserved_seat": 2636,
+        "emr_seat_type": 1057,
+        "defence_seat": 216,
+        "border_area_seat": 10,
+        "minority_institutional_seat": 95,
+        "orphan_seat": 21,
+        "aiq_reverted_seat": 243
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 944,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2026 CAP Round 3 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/16FI90HR1wi4HV-sbyjj0xc7gRc9Bcu3r/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "663d3f8e9a405a1c6dac996d67626bc4e9bc4bce6cd9faefacd9fba1e75f192c",
+        "data_year": 2026,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files."
+      },
+      "excluded": {
+        "women_reserved_seat": 2685,
+        "emr_seat_type": 1128,
+        "hilly_area_seat": 100,
+        "defence_seat": 221,
+        "border_area_seat": 10,
+        "converted_seat": 60,
+        "orphan_seat": 53,
+        "minority_institutional_seat": 96,
+        "aiq_reverted_seat": 319
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "mh_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 36,
+      "rows": 940,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Maharashtra State CET Cell NEET(UG) MBBS/BDS — 2026 Round 4 stray vacancy 1 selection list + 2026 Round 5 stray vacancy 2 selection list + 2026 Round 6 stray vacancy 3 selection list + 2026 Round 7 special stray 1 selection list + 2026 Round 8 special stray 2 selection list + 2026 Round 9 special stray 3 selection list + 2026 Round 10 BDS special stray 4 selection list + 2026 Round 11 BDS special stray 5 selection list",
+        "publisher": "State Common Entrance Test Cell, Maharashtra",
+        "url": "https://drive.google.com/file/d/1I-hHHmlxRzcCcyT6ZFbRnv65VdNdBRuk/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9c47d1abaf01a300bf82c92fc64ac4a5c452adbf59bc0af643b73c21da424e2e",
+        "data_year": 2026,
+        "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; every page carries the CET Cell's own heading. The CET Cell's health-science site was not reachable from here to compare the files. Other lists merged into this round: https://drive.google.com/file/d/1AE_aKZsx2RGunLCLRkPTsPHh4DcRChuO/view, https://drive.google.com/file/d/1kllEK9jUg2isehF0Q8QzurDeYx1WIP67/view, https://drive.google.com/file/d/1E5rVULAkFBt-xVjJJ7wEr9JXbDRuMT6C/view, https://drive.google.com/file/d/1-Tg3brKL-pu4URQM4hcdDUyd1qJ1tnNX/view, https://drive.google.com/file/d/1WlNxjF2ZMd0cVVycHX1tVSjZWveb259w/view, https://drive.google.com/file/d/1v6gaePWnrqQ88SK27CF2BXzo69UP2-HK/view, https://drive.google.com/file/d/1Fryb8qmXi328b_pzz3-mTzslrjPXOPx5/view"
+      },
+      "excluded": {
+        "women_reserved_seat": 5410,
+        "emr_seat_type": 2432,
+        "hilly_area_seat": 200,
+        "defence_seat": 442,
+        "border_area_seat": 20,
+        "converted_seat": 160,
+        "orphan_seat": 106,
+        "minority_institutional_seat": 193,
+        "aiq_reverted_seat": 670
+      },
+      "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

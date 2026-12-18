@@ -6,6 +6,7 @@
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
     python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
     python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
+    python scripts/official_data.py mp|rj|up|wb|mh --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -1537,9 +1538,197 @@ def convert_wb(src: Path, out: Path) -> dict:
     return report
 
 
+# --- Maharashtra State CET Cell (NEET-UG MBBS/BDS CAP), pre-extracted by scripts/mh_extract.py ----------------------
+# CET Cell college code -> MCC's spelling of the same college, so state and all-India cutoffs land on one college.
+# Only colleges whose identity is unambiguous are bound; the rest keep the name the CET Cell prints.
+MH_MCC_NAMES = {
+    "1101": "GRANT MEDICAL COLL & SIR J.J.HOSP", "1102": "LOKMANYA TILAK MUNICIPAL M C",
+    "1103": "SETH G.S. MEDICAL COLLEGE, MUMBAI", "1104": "TOPIWALA NATIONAL MEDICAL COLLEGE",
+    "1109": "RAJIV GANDHI MEDICAL COLLEGE, THANE", "1110": "B.J. Government Medical College, Pune",
+    "1114": "DR. VAISHAMPAYAM MEMORIAL M.C.", "1115": "GOVERNMENT MEDICAL COLLEGE, MIRAJ",
+    "1119": "SHRI BHAUSAHEB HIRE GOVT. M.C., DHULE",
+    "1132": "Rajarshee Chhatrapati Shahu Maharaj Government Medical College Kolhapur",
+    "1140": "Hinduhridayasamrat Balasaheb Thackeray Medical College and Dr. R. N. Cooper Municipal General Hospital, "
+            "Maharashtra",
+    "1149": "Goverment Medical College And Hospital Jalgaon", "1150": "Govt Medical College Baramati",
+    "1151": "GOVERMENT MEDICAL COLLEGE NANDURBAR MAHARARASTRA",
+    "1153": "Government Medical College & Hospital, Alibag-Raigad", "1154": "Government Medical College, Sindhudurg",
+    "1155": "GOVERNMENT MEDICAL COLLEGE AND GENERAL HOSPITAL, SATARA",
+    "1163": "Government Medical College, Mumbai, Maharashtra", "1164": "Government Medical College, Nashik",
+    "1166": "Government Medical college, Ambernath", "1221": "GOVT. MEDICAL COLLEGE, NAGPUR",
+    "1222": "INDIRA GANDHI GOVT.MEDICAL COLL., NAGPUR", "1226": "SH VASANT RAO NAIK GOVT.M.C.",
+    "1234": "GOVERNMENT MEDICAL COLLEGE, AKOLA", "1241": "Govt. Medical College and Hospital, Chandrapur",
+    "1242": "Government Medcial College, Gondia", "1248": "MG Inst. of Medical Sciences",
+    "1267": "Government Medical College, Amravati", "1268": "Government Medical College, Bhandara",
+    "1269": "Government Medical College, BULDHANA", "1270": "Government Medical College, Washim",
+    "1327": "GOVT. MEDICAL COLLEGE, AURANGABAD", "1328": "DR.S.C.GOVT MEDICAL COLLEGE",
+    "1329": "SWAMI RAMANAND TiRTH RURAL M.C", "1333": "GOVERNMENT MEDICAL COLLEGE, LATUR",
+    "1358": "GOVERNMENT MEDICAL COLLEGE, OSMANABAD", "1360": "Government Medical College, Parbhani",
+    "1371": "Government Medical College, Hingoli", "1372": "Government Medical College, Jalna",
+    "1373": "Goverment Medical College, Gadchiroli",
+    "2101": "GOVT. DENTAL COLLEGE & HOSP., MUMBAI", "2102": "NAIR HOSP DENTAL COLLEGE & HOSP",
+    "2136": "Goverment Dental College & Hospital, Jalgaon", "2207": "GOVT. DENTAL COLLEGE & HOSP., NAGPUR",
+    "2313": "GOVT. DENTAL COLLEGE & HOSP., AURANGABAD",
+}
+# Government colleges the CET Cell lists that MCC does not list under an unambiguous name (GMC / GDC names are typed below)
+MH_GOVT_CODES = {"1159"}  # GMC Ratnagiri: MCC's "Government Medical College and District General Hospital" names no town
+MH_CATEGORY = {"OPEN": "GEN", "SC": "SC", "ST": "ST", "OBC": "OBC", "EWS": "EWS", "SEBC": "MH_SEBC", "VJA": "MH_VJA",
+               "NTB": "MH_NTB", "NTC": "MH_NTC", "NTD": "MH_NTD"}
+MH_STATUS = re.compile(r"\s*\((?:Auto Ret|Ret|No)\b[^)]*\)?\s*$")  # "(Ret.)", "(Auto Ret.)", "(No Pref)", cut "(No"
+MH_ROUND = {1: "R1", 2: "R2", 3: "R3"}  # CAP rounds; every later (stray / special stray) list -> STRAY
+
+
+def _mh_seat(quota: str) -> tuple[str, str] | str:
+    """(quota, category) for a printed seat type, or the reason the seat is left out.
+
+    Women-only, defence, hilly-area, orphan, Maharashtra-Karnataka-border and the EM-/PEM- (EMR) seat types are
+    horizontal or special reservations the predictor does not model, so they never set a category's cutoff."""
+    q = re.sub(r"\s+", " ", quota).strip()
+    q = re.sub(r"\s*\(EMD\)$", "", q)  # reserved-category candidate holding an OPEN seat on merit: still an OPEN seat
+    if not q:
+        return "seat_type_not_printed"
+    if q.startswith(("DEF",)):
+        return "defence_seat"
+    if q.startswith("ORPHAN"):
+        return "orphan_seat"
+    if q.startswith("MKB"):
+        return "border_area_seat"
+    if q.endswith(("(EMR)", "(EMR")):
+        return "emr_seat_type"
+    if q.startswith("AIQ"):
+        return "aiq_reverted_seat"  # all-India-quota seats handed back to the state, filled on a separate merit basis
+    if " Against " in q or "Inter-se" in q:
+        return "converted_seat"  # a seat moved from another category / PH pool, or an inter-se NT/VJ transfer
+    if q.split()[0] == "NRI":
+        return "NRI", "GEN"
+    if q == "I.Q.":
+        return "MGMT", "GEN"
+    if q == "OPEN MINO":
+        return "MINORITY", "GEN"
+    if "MINO" in q:
+        return "minority_institutional_seat"
+    if re.search(r"\(W\)|W$", q.replace(" ", "")):
+        return "women_reserved_seat"
+    m = re.fullmatch(r"PWD-([A-Z]+) PH", q)
+    if m and m.group(1) in MH_CATEGORY:
+        return "SQ", MH_CATEGORY[m.group(1)] + "_PWD"
+    if q in ("PWD-OPEN", "PWD PH", "PWD"):  # 2023 lists print the open PwD pool as plain "PWD"
+        return "SQ", "GEN_PWD"
+    if q in MH_CATEGORY:
+        return "SQ", MH_CATEGORY[q]
+    if q.startswith("H") and q[1:] in MH_CATEGORY:
+        return "hilly_area_seat"
+    return "unknown_seat_type"
+
+
+def convert_mh(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round_no, title, url, reliability}]}), the PDFs and one
+    <file>.jsonl per PDF. CAP round 1 lists every allotted seat; later lists reprint only the candidates taking part
+    in that round (new allotments, upgrades and retained seats), so each round's opening/closing AIR and seat count
+    cover the seats that list prints."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    names: dict[str, Counter] = defaultdict(Counter)
+    quotas_seen: dict[str, set] = defaultdict(set)
+    by_round: dict[tuple, list] = defaultdict(list)
+    for f in files:
+        by_round[(f["year"], MH_ROUND.get(f["round_no"], "STRAY"))].append(f)
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        seats: dict[int, tuple] = {}
+        for f in sorted(parts, key=lambda p: p["round_no"]):
+            for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+                r = json.loads(line)
+                code = r["code"].lstrip("0")
+                course = {"1": "MBBS", "2": "BDS"}.get(code[:1])
+                seat = _mh_seat(r["quota"])
+                if course is None:
+                    excluded["course_not_mbbs_bds"] += 1
+                    continue
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                names[code][MH_STATUS.sub("", r["college"])] += 1
+                quotas_seen[code].add(seat[0])
+                # merged stray lists: a candidate (AIR) reprinted in a later list keeps only the latest seat
+                seats[r["air"]] = (code, course, *seat)
+        groups: dict[tuple, dict] = {}
+        for air, key in seats.items():
+            o = groups.setdefault(key, {"open": air, "close": air, "seats": 0})
+            o["open"], o["close"], o["seats"] = min(o["open"], air), max(o["close"], air), o["seats"] + 1
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": None, "course_code": crs, "authority_code": "MH_CET",
+                 "quota_code": q, "category_code": cat, "round": rnd, "opening_rank": o["open"],
+                 "closing_rank": o["close"], "seats_allotted": o["seats"], "_code": code}
+                for (code, crs, q, cat), o in sorted(groups.items())]
+        by_round[(year, rnd)] = {"parts": parts, "rows": rows, "excluded": excluded}
+
+    def display(code: str) -> str:
+        return MH_MCC_NAMES.get(code) or names[code].most_common(1)[0][0]
+
+    for (year, rnd), d in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        rows = d["rows"]
+        for r in rows:
+            r["college"] = college_ref(display(r.pop("_code")), "MH")
+        name_out = f"mh_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows)
+        parts = sorted(d["parts"], key=lambda p: p["round_no"])
+        f = parts[0]
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 36, "rows": len(rows), "years": [year],
+               "source": {"title": f"Maharashtra State CET Cell NEET(UG) MBBS/BDS — {' + '.join(p['title'] for p in parts)}"[:480],
+                          "publisher": "State Common Entrance Test Cell, Maharashtra",
+                          "url": f["url"], "reliability": f["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copies of the CET Cell's provisional selection lists from a Google Drive archive; "
+                                  "every page carries the CET Cell's own heading. The CET Cell's health-science site "
+                                  "was not reachable from here to compare the files."
+                                  + (" Other lists merged into this round: " + ", ".join(p["url"] for p in parts[1:])
+                                     if len(parts) > 1 else "")},
+               "excluded": dict(d["excluded"]),
+               "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / "
+                        "course / seat type. Round 1 lists every allotted seat; later lists print only the candidates "
+                        "in that round (new, upgraded and retained seats), so seats frozen earlier are not counted "
+                        "again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, "
+                        "NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; "
+                        "I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, "
+                        "orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / "
+                        "inter-se) seats are left out. NRI -> NRI."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(d["excluded"])}
+
+    def itype(code: str) -> str:
+        if code in MH_MCC_NAMES or code in MH_GOVT_CODES:
+            return "government"
+        t = institution_type_from_name(display(code))
+        if t != "unverified":
+            return t
+        if re.match(r"G[MD]C\b", display(code)):
+            return "government"
+        return "private" if "MGMT" in quotas_seen[code] else "unverified"
+
+    cols = [{"name": display(c), "state_code": "MH", "institution_type": itype(c), "official_code": f"MH-{c}",
+             "alt_names": "|".join(sorted(n for n in names[c]  # skip names a line break cut short
+                                          if not _name_key(display(c)).startswith(_name_key(n))))}
+            for c in sorted(names)]
+    write_csv(out / "mh_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], f["round_no"]))
+    m.put({"file": "mh_colleges.csv", "dataset": "colleges", "order": 24, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Maharashtra State CET Cell NEET(UG) selection lists 2023-2026 — college codes and names",
+                      "publisher": "State Common Entrance Test Cell, Maharashtra", "url": newest["url"],
+                      "reliability": "secondary", "doc_kind": "allotment", "sha256": sha256_of(src / newest["file"]),
+                      "data_year": newest["year"],
+                      "note": "MCC's spelling is used for the government colleges MCC also lists; other colleges keep "
+                              "the CET Cell's printed short name, with its code as official_code. Type: government "
+                              "for government/corporation colleges, private when the college has institutional-quota "
+                              "seats, else unverified."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1551,7 +1740,8 @@ def main(argv: list[str] | None = None) -> int:
           "mcc": lambda: convert_mcc(a.src, a.out), "mp": lambda: convert_mp(a.src, a.out),
           "rj": lambda: convert_rj(a.src, a.out),
           "up": lambda: convert_up(a.src, a.out),
-          "wb": lambda: convert_wb(a.src, a.out)}[a.kind]
+          "wb": lambda: convert_wb(a.src, a.out),
+          "mh": lambda: convert_mh(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

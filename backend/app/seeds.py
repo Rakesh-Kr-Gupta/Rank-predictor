@@ -61,6 +61,9 @@ STATE_CATEGORIES = [  # (code, name, base_category)
     ("RJ_SA", "Rajasthan Scheduled Area (TSP) Scheduled Tribe seats (SA)", "ST"),
     ("WB_OBCA", "West Bengal OBC-A (Non-Creamy Layer)", "OBC"), ("WB_OBCB", "West Bengal OBC-B (Non-Creamy Layer)", "OBC"),
     ("WB_OBC", "West Bengal OBC (Non-Creamy Layer), single state list used from 2026", "OBC"),
+    ("MH_SEBC", "Maharashtra Socially & Educationally Backward Class (SEBC)", "GEN"),
+    ("MH_VJA", "Maharashtra Vimukta Jati (VJ / DT-A)", "OBC"), ("MH_NTB", "Maharashtra Nomadic Tribe B (NT-1)", "OBC"),
+    ("MH_NTC", "Maharashtra Nomadic Tribe C (NT-2)", "OBC"), ("MH_NTD", "Maharashtra Nomadic Tribe D (NT-3)", "OBC"),
 ]
 
 # State counselling authorities whose documents have been imported. Add others in Admin as their data arrives.
@@ -70,6 +73,7 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
     ("MP_DME", "Directorate of Medical Education, Madhya Pradesh (MP state combined counselling)", "MP", "https://dme.mponline.gov.in"),
     ("RJ_NEETUG", "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan", "RJ", "https://ug.neetrajasthan.com"),
     ("WB_MCC", "West Bengal Medical Counselling Committee", "WB", "https://wbmcc.nic.in"),
+    ("MH_CET", "State Common Entrance Test Cell, Maharashtra (NEET-UG MBBS/BDS CAP)", "MH", "https://cetcell.mahacet.org"),
 ]
 
 QUOTAS = [

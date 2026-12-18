@@ -39,6 +39,8 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `up_2026_marks_rank.csv` | Marks → AIR points (UP state merit list, registered candidates) | 33,043 | 2026 | UP DGME *State Merit List of NEET-UG-2026, Round 2* (Drive copy) | **secondary** |
 | `wb_{2023…2026}_{round}_cutoffs.csv` (14 files) | Opening + closing AIR, seats: West Bengal state counselling (WBMCC), MBBS + BDS, State / Private Management / NRI seats | 3,662 | 2023–2026 | WBMCC seat-allotment results (2024 lists and the 2026 second stray round from wbmcc.nic.in; others Drive copies) | 2024: official; others **secondary** |
 | `wb_colleges.csv` | West Bengal colleges | 48 | 2023–2026 | 〃 | **secondary** |
+| `mh_{2023…2026}_{round}_cutoffs.csv` (16 files) | Opening + closing AIR, seats: Maharashtra state CAP (State CET Cell), MBBS + BDS, state-quota category seats, institutional quota, minority, NRI | 12,741 | 2023–2026 | CET Cell provisional selection lists, CAP rounds 1–3 + stray rounds (Drive copies) | **secondary** |
+| `mh_colleges.csv` | Maharashtra colleges (CET Cell code as `official_code`) | 101 | 2023–2026 | 〃 | **secondary** |
 
 ### Mapping rules
 - **Haryana**
@@ -82,6 +84,15 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Completeness: extracted rows equal the rows in each PDF's text (checked on four lists of different years).
   - Official vs copies: the 2024 lists and the 2026 second stray round were downloaded from wbmcc.nic.in. 2023, 2025 and 2026 come from a Drive archive (filed there under "UttarPradesh"); the Drive copies of the 2024 lists are byte-for-byte the same size as the official files.
   - Missing: 2025 Round 3 (not in the archive or on the site); 2026 Round 3 (the PDF uses unmapped Type-3 fonts, so its text cannot be read without OCR); 2026 online stray round; 2017–2022.
+- **Maharashtra** (`official_data.py mh`, rows pre-extracted with `scripts/mh_extract.py`, which splits each fixed-width row by the header's column positions and never reads roll numbers, form numbers or names)
+  - Source: the State CET Cell's provisional selection lists for NEET(UG) MBBS/BDS, 2023–2026 (CAP rounds 1–3, then every stray / special-stray list), from a Drive archive. Every page carries the CET Cell's heading; the CET Cell's health-science counselling site was not reachable from the build environment, so the copies are marked secondary.
+  - Round 1 lists every allotted seat; later lists reprint the candidates taking part in that round (new allotments, upgrades, retained seats), so a round's opening AIR and seat count cover the seats that list prints. All stray / special-stray lists of a year are merged into `STRAY` (note only, never rated); a candidate reprinted in a later list keeps only the latest seat.
+  - Seat types: OPEN (and OPEN (EMD), a reserved-category candidate on an OPEN seat) → `SQ` GEN; SC / ST / OBC / EWS → central codes; SEBC, VJ-A, NT-B, NT-C, NT-D → `MH_SEBC`, `MH_VJA`, `MH_NTB`, `MH_NTC`, `MH_NTD`; PWD-x PH → the `_PWD` category; I.Q. (institutional quota) → `MGMT`; OPEN MINO → `MINORITY`; NRI → `NRI`.
+  - Left out (counted per file in the manifest): women-only (W), defence (DEF), hilly-area (H…), orphan, Maharashtra–Karnataka border (MKB), EM/PEM "(EMR)" seat types (meaning not stated in the lists), institutional-minority, AIQ seats handed back to the state, and converted ("against" / "inter-se") seats.
+  - Colleges: MCC's spelling for the 45 government colleges MCC also lists; other colleges keep the CET Cell's short name with code `MH-<code>`.
+  - Check: the CET Cell's official 2023 "first & last admitted" table matches the 2023 lists, e.g. GSMC Mumbai OPEN last 3,331, OBC 5,775, SC 3,032–48,493; Grant (JJ) SC last 60,805, OBC 12,460, EWS 10,959; BJMC Pune OPEN 740–7,716. A few closings differ by a few hundred ranks (GSMC EWS 5,683 vs 5,437) because the table counts seats this file leaves out.
+  - Completeness: extracted rows equal the rows with a college in each PDF's text (checked on the 2024, 2025 and 2026 Round 2 lists and every stray list). Rows printing "Choice Not Available" hold no seat and are skipped.
+  - Not loaded: the 2023 Round 5 stray list (different layout, 1 page), the 2023 cutoff table (used only as the check above), 2017–2022.
 - **Uttar Pradesh** (`official_data.py up`, rows pre-extracted with `scripts/up_extract.py`; only NEET marks and AIR are kept, never roll numbers or names)
   - Only the 2026 state merit list (Round 2, 33,043 registered candidates) is used. Its pairs never contradict each other, and 16,806 Rajasthan/MP 2026 pairs with the same marks fall inside its AIR range.
   - **No UP cutoffs yet.** The available UP files (2026 merit lists and seat matrices) name no allotted college. UP's allotment results are only on upneet.gov.in, which sends an incomplete TLS certificate chain (the SSL.com intermediate is missing), so it cannot be fetched safely from the build environment. The Drive folder labelled "UttarPradesh" for 2023–2025 actually holds West Bengal (WBMCC) files.
@@ -134,7 +145,7 @@ python backend/scripts/official_data.py mcc         --src <folder with selection
 | Missing | Why |
 |---|---|
 | MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
-| UP cutoffs, Maharashtra, TN, Karnataka, Gujarat, Kerala, WB and other state quotas | not yet converted; each state's counselling site |
+| UP cutoffs, TN, Karnataka, Gujarat, Kerala and other state quotas | not yet converted; each state's counselling site |
 | Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
 | Rajasthan 2017–2022; official-site hash check for 2023–2026 | ug.neetrajasthan.com is not reachable from the build environment |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |
