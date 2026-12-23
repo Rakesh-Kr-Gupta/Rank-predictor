@@ -1,0 +1,29 @@
+name,state_code,institution_type,official_code,alt_names
+"Abhishek I Mishra Memorial Medical College & Research, Junwani, Bhilai",CG,private,CG-AIMMCR,
+"Rajmata shrimati devendra kumari singhdeo government medical college, ambikapur",CG,government,CG-AMBIKAPUR,"Rajmata Smt. Devendra Kumari Singhdeo Government Medical College, Ambikapur"
+"Shri Balaji Institute of Medical Science, Mowa, Raipur",CG,private,CG-BALAJI,
+"Shri Balaji Institute of Dental Sciences, Raipur",CG,private,CG-BALAJI_DENTAL,
+"Chhattisgarh Dental College and Research Institute, Rajnandgaon",CG,private,CG-CGDENTAL,
+"CHHATTISGARH INSTITUTE OF MEDICAL SCIENCES, BILASP",CG,government,CG-CIMS,"Chhattisgarh Institute of Medical Sciences (CIMS), Bilaspur"
+"Chandulal Chandrakar Memorial Government Medical College, Durg",CG,government,CG-DURG,
+"GOVT. DENTAL COLLEGE, RAIPUR",CG,government,CG-GDC_RAIPUR,"Government Dental College, Raipur"
+Government Medical College Dantewada,CG,government,CG-GEEDAM,"Government Medical College, Geedam, Dantewada"
+"New Horizon Dental College and Research Institute, Bilaspur",CG,private,CG-HORIZON,
+"Lt. B R K Government Medical College, Jagdalpur",CG,government,CG-JAGDALPUR,"Late Shri Baliram Kashyap Memorial Medical College, Jagdalpur"
+"Government Medical College, Janjgir-Champa",CG,government,CG-JANJGIR,
+"Government Medical College, Kunkuri-Jashpur",CG,government,CG-JASHPUR,
+"Pt. J N M MEDICAL COLLEGE, RAIPUR",CG,government,CG-JNM,"Pt. Jawahar Lal Nehru Memorial Medical College, Raipur"
+"Government Medical College, Kabirdham",CG,government,CG-KABIRDHAM,
+"Government Medical College, Kanker, Chhattisgarh",CG,government,CG-KANKER,"Late Smt. Indira Gandhi Memorial Government Medical College, Kanker"
+"Government Medical College, Korba(C.G.)",CG,government,CG-KORBA,"Late Bisahu Das Mahant Memorial Medical College, Korba"
+Government Medical College Mahasamund Chhattisgarh,CG,government,CG-MAHASAMUND,"Government Medical College, Mahasamund"
+"Maitri College of Dentistry and Research Center, Durg",CG,private,CG-MAITRI,
+"Government Medical College, Manendragarh",CG,government,CG-MANENDRAGARH,
+"Maa Padmawati Institute of Medical Sciences, Pacheda, Raipur",CG,private,CG-PADMAWATI,
+"Lt. L A M Govt. Medical College, Raigarh",CG,government,CG-RAIGARH,"Late Shri Lakhi Ram Agrawal Memorial Government Medical College, Raigarh"
+"Government Medical College, Rajnandgaon",CG,government,CG-RAJNANDGAON,"Bharat Ratna Late Shree Atal Bihari Vajpayee Memorial Medical College, Rajnandgaon"
+"Shri Rawatpura Sarkar Institute of Medical Sciences and Research, Nava Raipur",CG,private,CG-RAWATPURA,
+"Raipur Institute of Medical Sciences, Raipur",CG,private,CG-RIMS,
+"Rungta College of Dental Sciences & Research, Bhilai",CG,private,CG-RUNGTA,
+"Shri Shankaracharya Institute of Medical Sciences, Junwani, Bhilai",CG,private,CG-SSIMS,
+"Triveni Institute of Dental Sciences, Hospital & Research Centre, Bilaspur",CG,private,CG-TRIVENI,

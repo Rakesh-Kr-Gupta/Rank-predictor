@@ -333,3 +333,28 @@ def test_od_seat_types():
     assert k[conv._od_key("DRIEMS Institute of Health Sciences and Hospital, Kairapari")] == ("DRIEMS", "MBBS")
     assert k[conv._od_key("JKMCH, Jajpur")] == k[conv._od_key("JKMCH, JAJPUR")]
     assert conv.OD_NAMES["SCB"] == "S.C.B. MEDICAL COLLEGE, CUTTACK"
+
+
+def test_cg_seat_types_and_institutes():
+    s = conv._cg_seat
+    assert s("GQ", "UR-NC") == ("SQ", "GEN")
+    assert s("GQ", "OBC-PH") == ("SQ", "OBC_PWD")
+    assert s("GQ", "EWS-NC") == ("SQ", "EWS")
+    assert s("Mgmt", "OBC-NC") == ("MGMT", "OBC")  # CG management seats carry a category
+    assert s("NRI", "UR-NC") == ("NRI", "GEN")
+    assert s("Minority", "UR-NC") == ("MINORITY", "GEN")
+    assert s("NRI", "OBC-NC") == "unknown_seat_type"
+    assert s("GQ", "ST-F") == "female_horizontal"
+    assert s("GQ", "UR-EX") == "ex_servicemen_horizontal"
+    assert s("GQ", "UR-FF") == "freedom_fighter_horizontal"
+    assert s("GQ", "SST-NC") == "special_st_seat"
+    ci = conv.cg_institute
+    assert ci(["PT.JAWAHAR LAL NEHRU MEMORIAL MEDICAL COLLEGE, RAIPUR"], "MBBS") == "JNM"
+    # 2025 prints only "GOVERNMENT MEDICAL COLLEGE, AMBIKAPUR": the place in the row's own cell wins over the
+    # neighbouring row's full name in a wider window
+    assert ci(["GOVERNMENT MEDICAL COLLEGE, AMBIKAPUR", "x", "y", "AMBIKAPUR PT.JAWAHAR LAL NEHRU"], "MBBS") == "AMBIKAPUR"
+    assert ci(["Shri Balaji Institute of Dental Seciences, Raipur"], "BDS") == "BALAJI_DENTAL"
+    assert ci(["Shri Balaji Institute Of Medical Science, Mowa Raipur"], "MBBS") == "BALAJI"
+    assert ci(["Government MBBS & Dental BDS College,Raipur"], "BDS") == "GDC_RAIPUR"
+    assert ci(["Jawahar ... Shankaracharya"], "MBBS") is None  # two names in one window: not guessed
+    assert conv._cg_display("JNM") == "Pt. J N M MEDICAL COLLEGE, RAIPUR"

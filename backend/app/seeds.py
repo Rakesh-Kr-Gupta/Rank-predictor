@@ -78,6 +78,8 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
     ("MH_CET", "State Common Entrance Test Cell, Maharashtra (NEET-UG MBBS/BDS CAP)", "MH", "https://cetcell.mahacet.org"),
     ("GJ_ACPUGMEC", "Admission Committee for Professional UG Medical Educational Courses, Gandhinagar (Gujarat)", "GJ",
      "https://medadmgujarat.org"),
+    ("CG_DME", "Directorate of Medical Education, Chhattisgarh (CG NEET-UG MBBS/BDS counselling)", "CG",
+     "https://cgdme.in"),
     ("OD_OJEE", "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar (MBBS/BDS state quota)", "OD",
      "https://ojee.nic.in"),
 ]

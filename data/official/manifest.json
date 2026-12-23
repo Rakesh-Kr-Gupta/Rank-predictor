@@ -496,6 +496,27 @@
       }
     },
     {
+      "file": "cg_colleges.csv",
+      "dataset": "colleges",
+      "order": 26,
+      "rows": 28,
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Chhattisgarh NEET-UG allotment and round-1 OR-CR lists 2024-2026 — institutes",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1yvq05_DqUkFP_hfbTgUcnKlJyRmphBwf/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "315544527391d87fd81f50548ccdd2c0edb8af5f369a4843083f87bf020bc952",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for colleges MCC also lists; the counselling list's name is kept as an alternative name. Type: government when the college is named Government or is a state government medical college of the CG list; private for the society/trust colleges with management seats."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -4389,6 +4410,302 @@
         "ex_servicemen_horizontal": 1
       },
       "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "cg_2024_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 28,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2024 provisional allotment list, mop-up round",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1e1izQzYihtK5CUxcwnAfBILM_mlC3R-f/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "229921fc4a93a89f5e5478117c32072ab5f2d85a0d1c4b68e70dc86fabbc8b2d",
+        "data_year": 2024,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 2,
+        "unknown_seat_type": 1
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 126,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2024 provisional allotment list, round 1",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1metd9xsXjbJh79UwzNPaq-9XV5Az_NYG/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6f94f16682e62d994bf5f942877c859af03c6afb2b06749f153578025be394b5",
+        "data_year": 2024,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 520,
+        "ex_servicemen_horizontal": 7,
+        "freedom_fighter_horizontal": 4,
+        "unknown_seat_type": 9
+      },
+      "notes": "Aggregated from the allotment list (every seat allotted in round 1): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 93,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2024 provisional allotment list, round 2",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/10lvcmFDvcAL0OS3cjnbeNlLUAHLTwC53/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "aaeb1ca7973f71a8bedcc29ead4b2597e37a2925fc05e298f49710e4d0880d09",
+        "data_year": 2024,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 97,
+        "ex_servicemen_horizontal": 4,
+        "unknown_seat_type": 3
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 20,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2024 stray round 1 (group 1) + 2024 stray round 2 (group 1) + 2024 stray round 2 (group 2, BDS) + 2024 allotment of 1 MBBS seat reverted from central pool",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1jA16EdDiHExIE_RD9TjSvYpntVCJ2fcd/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b572e1692a1fd30f4ed46b85466e9ff3d8ee17f7e759b305b8147e091d7b38a2",
+        "data_year": 2024,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in. Other lists merged into this round: https://drive.google.com/file/d/1jQkekres1sd5CloJrmhuGTurb5l3EEis/view, https://drive.google.com/file/d/1Ij-PziME33ihsLiLp-y1el0C0JBBgzSk/view, https://drive.google.com/file/d/1uamQGSDetcWHO-2gyZ61EQZOlTg-08e5/view"
+      },
+      "excluded": {
+        "female_horizontal": 1
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2025_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 51,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2025 provisional allotment list, mop-up round",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1bRX23rmoiBln_XFH5p0EolwZ8IUsD--m/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c1a3aae2e04884c291fcb235ecc0c53c3d47e1bd5215f0efa0f1abc66abca626",
+        "data_year": 2025,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 30,
+        "retained_from_earlier_round": 68,
+        "ex_servicemen_horizontal": 1,
+        "unknown_seat_type": 1
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 130,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2025 provisional allotment list, round 1",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1fwE5TnJFVvPt6naWGPqJGfOe-jhJqaar/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8a2646942a0d4e62bb415b7c2a6a8044222ff4e9d584b560f320bd75842a1454",
+        "data_year": 2025,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 506,
+        "ex_servicemen_horizontal": 12,
+        "freedom_fighter_horizontal": 7,
+        "unknown_seat_type": 8
+      },
+      "notes": "Aggregated from the allotment list (every seat allotted in round 1): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 108,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2025 provisional allotment list, round 2",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/150UaBMf2I7vn9p0OJ1t6JZ8t72oJUasd/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ce97cc1cf042dd3e1c23a9c9a3c584682601f2e73ed0eb0390a7e0b72d7e481e",
+        "data_year": 2025,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "retained_from_earlier_round": 509,
+        "female_horizontal": 76,
+        "ex_servicemen_horizontal": 7
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 28,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2025 revised provisional allotment list, stray round + 2025 revised provisional allotment list, extended stray round",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1Wn8mcElRYJ1QIa5Kaj-VtQifI2bEYgWD/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9562ee1f650709885e20d36b83ddf63723f909fd77062a00714143c57db35268",
+        "data_year": 2025,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in. Other lists merged into this round: https://drive.google.com/file/d/1y6h8v30TKxqgszg66JJ57yySqFsnLoX8/view"
+      },
+      "excluded": {},
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2026_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 51,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2026 revised provisional allotment list, round 3 (mop-up)",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1IcHwux8lrzmQM12gkkqgPGJpUhZdBw57/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9bd62b7bf762244bcf8ff326112248f6eea99e0ae034fc6f163f6bf763f80879",
+        "data_year": 2026,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "retained_from_earlier_round": 52,
+        "freedom_fighter_horizontal": 1,
+        "ex_servicemen_horizontal": 2
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 162,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2026 provisional allotment list, round 1",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1A0H723KUgW1B6uDcZYklHk4tpltOn-b9/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9793f54a45f28b7fb198da74f3e15c9929db45c99d04e9f3d71a368c42d08e48",
+        "data_year": 2026,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 681,
+        "ex_servicemen_horizontal": 22,
+        "special_st_seat": 6,
+        "freedom_fighter_horizontal": 7,
+        "unknown_seat_type": 5
+      },
+      "notes": "Aggregated from the allotment list (every seat allotted in round 1): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 119,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2026 provisional allotment list, round 2",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1R7HSvdqZ0NCMJVnRo-y0nIA56wu4yRtU/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b0221dd850a45fa6f8963594594fc68533881016b5d6cced95d6aee1980b7e3a",
+        "data_year": 2026,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in."
+      },
+      "excluded": {
+        "female_horizontal": 116,
+        "retained_from_earlier_round": 776,
+        "ex_servicemen_horizontal": 2,
+        "freedom_fighter_horizontal": 1,
+        "unknown_seat_type": 5
+      },
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "cg_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 38,
+      "rows": 25,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Chhattisgarh DME NEET-UG MBBS/BDS — 2026 round 4 (stray) + 2026 round 5 (special stray) + 2026 round 6 (special stray 2) + 2026 round 7 (BDS special stray 3) + 2026 round 8 (BDS special stray 4)",
+        "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+        "url": "https://drive.google.com/file/d/1yvq05_DqUkFP_hfbTgUcnKlJyRmphBwf/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "315544527391d87fd81f50548ccdd2c0edb8af5f369a4843083f87bf020bc952",
+        "data_year": 2026,
+        "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; every page carries the counselling heading. Not compared with cgdme.in. Other lists merged into this round: https://drive.google.com/file/d/1Qo7kOrr8Q-pBfCN2N0sDb7LVdUFGHR4s/view, https://drive.google.com/file/d/1KOWy6QjwSu8VgAdfU3Kk1WR2H4WlwaTd/view, https://drive.google.com/file/d/18t169t5FMbFNPa6TJlbPZdgpEuos2dot/view, https://drive.google.com/file/d/1FPkQZQAmrGqRORvgKMP4WZAlej-9lZo0/view"
+      },
+      "excluded": {},
+      "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

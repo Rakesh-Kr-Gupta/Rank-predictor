@@ -6,7 +6,7 @@
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
     python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
     python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
-    python scripts/official_data.py mp|rj|up|wb|mh|gj|od --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
+    python scripts/official_data.py mp|rj|up|wb|mh|gj|od|cg --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -2045,10 +2045,195 @@ def convert_od(src: Path, out: Path) -> dict:
     report["colleges"] = len(cols)
     return report
 
+# --- Chhattisgarh (DME CG) ----------------------------------------------------------------------------------------
+# The allotment lists wrap institute names over several lines, so an institute is recognised by a distinctive part
+# of its printed name (case-insensitive) within the row's band. (code, course, pattern, display name, type).
+# Names as printed in the CG NEET-UG 2026 round-1 OR-CR list; type from "Government" in the name or the college
+# being a private society/trust college (management and NRI seats in the same lists).
+CG_INSTITUTES = [  # (code, course, name pattern, place pattern or None, display name, type)
+    ("JNM", "MBBS", r"jawahar|nehru", None, "Pt. Jawahar Lal Nehru Memorial Medical College, Raipur", "government"),
+    ("CIMS", "MBBS", r"\bcims\b|chhattisgarh(?:\s+\S+){0,8}?\s+institute", r"bilaspur",
+     "Chhattisgarh Institute of Medical Sciences (CIMS), Bilaspur", "government"),
+    ("RAJNANDGAON", "MBBS", r"vajpayee|atal(?:\s+\S+){0,8}?\s+bihari|\bmgmc\b", r"rajnandgaon",
+     "Bharat Ratna Late Shree Atal Bihari Vajpayee Memorial Medical College, Rajnandgaon", "government"),
+    ("DURG", "MBBS", r"chandulal|chandrakar", r"kachandur",
+     "Chandulal Chandrakar Memorial Government Medical College, Durg", "government"),
+    ("RAIGARH", "MBBS", r"lakhi ?ram|lakhi(?:\s+\S+){0,8}?\s+ram", r"raigarh",
+     "Late Shri Lakhi Ram Agrawal Memorial Government Medical College, Raigarh", "government"),
+    ("AMBIKAPUR", "MBBS", r"singhdeo", r"ambikapur",
+     "Rajmata Smt. Devendra Kumari Singhdeo Government Medical College, Ambikapur", "government"),
+    ("JAGDALPUR", "MBBS", r"baliram|kashyap", r"jagdalpur",
+     "Late Shri Baliram Kashyap Memorial Medical College, Jagdalpur", "government"),
+    ("KORBA", "MBBS", r"bisahu|mahant", r"korba", "Late Bisahu Das Mahant Memorial Medical College, Korba", "government"),
+    ("KANKER", "MBBS", r"indira(?:\s+\S+){0,8}?\s+gandhi", r"kanker",
+     "Late Smt. Indira Gandhi Memorial Government Medical College, Kanker", "government"),
+    ("MAHASAMUND", "MBBS", r"mahasamund", None, "Government Medical College, Mahasamund", "government"),
+    ("GEEDAM", "MBBS", r"geedam|dantewada", None, "Government Medical College, Geedam, Dantewada", "government"),
+    ("JANJGIR", "MBBS", r"janjgir", None, "Government Medical College, Janjgir-Champa", "government"),
+    ("KABIRDHAM", "MBBS", r"kabirdham|kawardha", None, "Government Medical College, Kabirdham", "government"),
+    ("JASHPUR", "MBBS", r"kunkuri|jashpur", None, "Government Medical College, Kunkuri-Jashpur", "government"),
+    ("MANENDRAGARH", "MBBS", r"manendragarh", None, "Government Medical College, Manendragarh", "government"),
+    ("GDC_RAIPUR", "BDS", r"(?:government|govt\.?)(?:\s+\S+){0,8}?\s+dental", None, "Government Dental College, Raipur", "government"),
+    ("SSIMS", "MBBS", r"shankaracharya", r"science, junwani|\bims\b",
+     "Shri Shankaracharya Institute of Medical Sciences, Junwani, Bhilai", "private"),
+    ("RIMS", "MBBS", r"raipur institute", r"sciences, ?raipur",
+     "Raipur Institute of Medical Sciences, Raipur", "private"),
+    ("BALAJI", "MBBS", r"balaji", r"mowa|science, raipur", "Shri Balaji Institute of Medical Science, Mowa, Raipur",
+     "private"),
+    ("AIMMCR", "MBBS", r"abhishek|mishra", r"college (?:&|and) research",
+     "Abhishek I Mishra Memorial Medical College & Research, Junwani, Bhilai", "private"),
+    ("RAWATPURA", "MBBS", r"rawatpura", r"nava raipur|naya raipur",
+     "Shri Rawatpura Sarkar Institute of Medical Sciences and Research, Nava Raipur", "private"),
+    ("PADMAWATI", "MBBS", r"padmawati", r"pacheda", "Maa Padmawati Institute of Medical Sciences, Pacheda, Raipur",
+     "private"),
+    ("CGDENTAL", "BDS", r"chhattisgarh(?:\s+\S+){0,8}?\s+dental", r"rajnandgaon",
+     "Chhattisgarh Dental College and Research Institute, Rajnandgaon", "private"),
+    ("MAITRI", "BDS", r"maitri", r"durg", "Maitri College of Dentistry and Research Center, Durg", "private"),
+    ("HORIZON", "BDS", r"horizon", None, "New Horizon Dental College and Research Institute, Bilaspur", "private"),
+    ("RUNGTA", "BDS", r"rungta", r"bhilai", "Rungta College of Dental Sciences & Research, Bhilai", "private"),
+    ("TRIVENI", "BDS", r"triveni", None, "Triveni Institute of Dental Sciences, Hospital & Research Centre, Bilaspur",
+     "private"),
+    ("BALAJI_DENTAL", "BDS", r"balaji", None, "Shri Balaji Institute of Dental Sciences, Raipur", "private"),
+]
+_CG_NAME = [(c[0], c[1], re.compile(c[2], re.I)) for c in CG_INSTITUTES]
+_CG_PLACE = [(c[0], c[1], re.compile(c[3], re.I)) for c in CG_INSTITUTES if c[3]]
+CG_BY_CODE = {c[0]: c for c in CG_INSTITUTES}
+
+
+def cg_institute(texts: list[str], course: str) -> str | None:
+    """Code of the CG institute offering ``course`` named in the row's text. ``texts`` go from the row's own ruled
+    cell outwards. On each window an institute name is tried first, then (on the two closest windows only) a place
+    name such as "... COLLEGE, AMBIKAPUR"; the first window naming exactly one institute wins, two or more stop."""
+    for i, text in enumerate(texts):
+        for table in ((_CG_NAME, _CG_PLACE) if i < 2 else (_CG_NAME,)):
+            hits = {code for code, crs, pat in table if crs == course and pat.search(text)}
+            if len(hits) == 1:
+                return hits.pop()
+            if len(hits) > 1:
+                return None
+    return None
+
+# MCC's spelling for the CG colleges MCC also lists (AIQ seats), so both quotas land on one college.
+CG_MCC_NAMES = {
+    "JNM": "Pt. J N M MEDICAL COLLEGE, RAIPUR", "CIMS": "CHHATTISGARH INSTITUTE OF MEDICAL SCIENCES, BILASP",
+    "DURG": "Chandulal Chandrakar Memorial Government Medical College, Durg", "GDC_RAIPUR": "GOVT. DENTAL COLLEGE, RAIPUR",
+    "GEEDAM": "Government Medical College Dantewada", "MAHASAMUND": "Government Medical College Mahasamund Chhattisgarh",
+    "KANKER": "Government Medical College, Kanker, Chhattisgarh", "KORBA": "Government Medical College, Korba(C.G.)",
+    "RAJNANDGAON": "Government Medical College, Rajnandgaon", "JAGDALPUR": "Lt. B R K Government Medical College, Jagdalpur",
+    "RAIGARH": "Lt. L A M Govt. Medical College, Raigarh",
+    "AMBIKAPUR": "Rajmata shrimati devendra kumari singhdeo government medical college, ambikapur",
+}
+CG_CATEGORY = {"UR": "GEN", "OBC": "OBC", "SC": "SC", "ST": "ST", "EWS": "EWS", "EW": "EWS"}
+CG_QUOTA = {"GQ": "SQ", "Mgmt": "MGMT", "NRI": "NRI", "NR": "NRI", "Minority": "MINORITY"}
+
+
+def _cg_seat(quota: str, seat: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) for a CG allotted quota + category (GQ + OBC-NC ...), or why it is left out."""
+    base, _, sub = seat.partition("-")
+    if base == "SST":
+        return "special_st_seat"
+    if sub == "F":
+        return "female_horizontal"
+    if sub == "EX":
+        return "ex_servicemen_horizontal"
+    if sub == "FF":
+        return "freedom_fighter_horizontal"
+    if quota not in CG_QUOTA or base not in CG_CATEGORY or sub not in ("NC", "PH"):
+        return "unknown_seat_type"
+    q = CG_QUOTA[quota]
+    if q in ("NRI", "MINORITY") and seat != "UR-NC":
+        return "unknown_seat_type"
+    return q, CG_CATEGORY[base] + ("_PWD" if sub == "PH" else "")
+
+
+def _cg_display(code: str) -> str:
+    return CG_MCC_NAMES.get(code) or CG_BY_CODE[code][4]
+
+
+def convert_cg(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round, title, url, reliability}]}; round R1 | R2 | MOPUP |
+    STRAY, several files may share one STRAY round), the PDFs and one <file>.jsonl per PDF (scripts/cg_extract.py).
+    Round 1 lists every seat. Round 2 and mop-up lists print full seat details only for fresh allotments and
+    upgrades; seats retained from an earlier round carry no seat (2024: not even the AIR), so those rounds hold
+    the seats allotted in that round. Stray / special stray lists hold only new allotments."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    seen: set = set()
+    by_round: dict[tuple, list] = defaultdict(list)
+    for f in files:
+        by_round[(f["year"], f["round"])].append(f)
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for f in parts:
+            for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+                r = json.loads(line)
+                if r["seat"] is None:
+                    excluded["retained_from_earlier_round"] += 1
+                    continue
+                if r["seat_gender"] == "F":
+                    excluded["female_horizontal"] += 1
+                    continue
+                seat = _cg_seat(r["quota"], r["seat"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                code = r["institute"]
+                seen.add(code)
+                o = groups.setdefault((code, r["course"], *seat), {"open": r["air"], "close": r["air"], "seats": 0})
+                o["open"], o["close"], o["seats"] = min(o["open"], r["air"]), max(o["close"], r["air"]), o["seats"] + 1
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(_cg_display(code), "CG"),
+                 "course_code": crs, "authority_code": "CG_DME", "quota_code": q, "category_code": cat,
+                 "round": rnd, "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["seats"]}
+                for (code, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"cg_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows)
+        f = parts[0]
+        held = "every seat allotted in round 1" if rnd == "R1" else "seats allotted in this round only (fresh " \
+            "allotments and upgrades; seats retained from an earlier round are not counted again)"
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 38, "rows": len(rows), "years": [year],
+               "source": {"title": f"Chhattisgarh DME NEET-UG MBBS/BDS — {' + '.join(p['title'] for p in parts)}"[:480],
+                          "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+                          "url": f["url"], "reliability": f["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copies of the CG NEET-UG provisional allotment lists from a Google Drive archive; "
+                                  "every page carries the counselling heading. Not compared with cgdme.in."
+                                  + (" Other lists merged into this round: " + ", ".join(p["url"] for p in parts[1:])
+                                     if len(parts) > 1 else "")},
+               "excluded": dict(excluded),
+               "notes": f"Aggregated from the allotment list ({held}): lowest/highest NEET AIR and seats per "
+                        "college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/"
+                        "EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats "
+                        "converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left "
+                        "out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and "
+                        "Special ST (SST) seats."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    codes = sorted(seen)
+    cols = [{"name": _cg_display(c), "state_code": "CG", "institution_type": CG_BY_CODE[c][5],
+             "official_code": f"CG-{c}",
+             "alt_names": CG_BY_CODE[c][4] if _cg_display(c) != CG_BY_CODE[c][4] else ""} for c in codes]
+    write_csv(out / "cg_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], ROUND_ORDER[f["round"]]))
+    m.put({"file": "cg_colleges.csv", "dataset": "colleges", "order": 26, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Chhattisgarh NEET-UG allotment and round-1 OR-CR lists 2024-2026 — institutes",
+                      "publisher": "Directorate of Medical Education, Chhattisgarh (CG NEET-UG counselling)",
+                      "url": newest["url"], "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / newest["file"]), "data_year": newest["year"],
+                      "note": "MCC's spelling is used for colleges MCC also lists; the counselling list's name is kept "
+                              "as an alternative name. Type: government when the college is named Government or is a "
+                              "state government medical college of the CG list; private for the society/trust colleges "
+                              "with management seats."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2063,7 +2248,8 @@ def main(argv: list[str] | None = None) -> int:
           "wb": lambda: convert_wb(a.src, a.out),
           "mh": lambda: convert_mh(a.src, a.out),
           "gj": lambda: convert_gj(a.src, a.out),
-          "od": lambda: convert_od(a.src, a.out)}[a.kind]
+          "od": lambda: convert_od(a.src, a.out),
+          "cg": lambda: convert_cg(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
