@@ -2440,6 +2440,8 @@ def _ap_seat(seat: str) -> tuple[str, str] | str:
         return {"B1": ("MGMT", "GEN"), "B2": ("MGMT_LOCAL", "GEN"), "C": ("NRI", "GEN")}[t[0]]
     if t[0] in ("B1", "B2", "C", "CA"):
         return "unexplained_management_code"  # C-L, CA-SF, CA-NRI(-L): not explained in the lists
+    if t[0] == "OU":
+        return "ou_area_seat"  # 2023: Osmania University (Telangana) local-area seats, ended in 2024
     if t[0] == "APL":
         return "unexplained_area_code"  # 2024 phase III only; the list does not say which pool APL is
     if t[0] not in AP_AREA or len(t) < 3:
@@ -2478,8 +2480,16 @@ def convert_ap(src: Path, out: Path) -> dict:
     names: dict[str, Counter] = defaultdict(Counter)
     seen: set = set()
     rounds: dict[tuple, list] = defaultdict(list)  # (year, round) -> [(file, rows)]
-    for f in files:
+    last: dict[tuple, list] = {}  # (year, list) -> rows of its latest phase
+    for f in sorted(files, key=lambda f: (f["year"], f["list"], f["phase"])):
         rows = [json.loads(x) for x in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8")]
+        if f.get("carry"):
+            # 2023 mop-up: the list prints only the phase's allotments, so the holdings are the previous phase's
+            # (a candidate is keyed by NEET rank, unique per candidate) with this phase's allotments replacing
+            # the earlier seat of the same candidate
+            new = {r["rank"] for r in rows}
+            rows = [r for r in last[(f["year"], f["list"])] if r["rank"] not in new] + rows
+        last[(f["year"], f["list"])] = rows
         for code, heads in json.loads((src / (f["file"][:-4] + ".colleges.json")).read_text()).items():
             for h, n in heads.items():
                 if h and "NEET" not in h and "RANK" not in h:

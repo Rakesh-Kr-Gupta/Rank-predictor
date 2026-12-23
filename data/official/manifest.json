@@ -544,6 +544,7 @@
       "order": 28,
       "rows": 39,
       "years": [
+        2023,
         2024,
         2025,
         2026
@@ -565,6 +566,7 @@
       "order": 29,
       "rows": 11,
       "years": [
+        2023,
         2024,
         2025,
         2026
@@ -5267,6 +5269,114 @@
       "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
     },
     {
+      "file": "ap_2023_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 506,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2023, MOPUP (NTRUHS 2023 MBBS competent authority quota mop-up phase allotment list, NTRUHS 2023 MBBS management quota mop-up phase allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1_GnbMYY_-vUaly_T0AJh8OCdZscLNFIm/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "95e1cd7444a2baf422aa44fa827c869ff128ac284d4b401189cadff348924e58",
+        "data_year": 2023,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1j8OO1OVs17FmmVXoNWekV7A4-smBXHXM/view"
+      },
+      "excluded": {
+        "female_horizontal": 1318,
+        "unknown_seat_type": 3,
+        "ou_area_seat": 70,
+        "minority_unreserved_seat": 26,
+        "unexplained_management_code": 281
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 528,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2023, R1 (NTRUHS 2023 MBBS competent authority quota phase 1 allotment list, NTRUHS 2023 MBBS management quota (incl. NRI) phase 1 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1krYnb8POcM8_x-Qcc9Fl09u-r5VMNbP_/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "053be153532b37b47c13cd00ac9dccc1b559088d760fda0d73687268cad098c7",
+        "data_year": 2023,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1a82A13zJuJF697yuE17Ux8CZKgM6yCuS/view"
+      },
+      "excluded": {
+        "female_horizontal": 1297,
+        "ou_area_seat": 47,
+        "unknown_seat_type": 1,
+        "minority_unreserved_seat": 1,
+        "unexplained_management_code": 269
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 506,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2023, R2 (NTRUHS 2023 MBBS competent authority quota phase 2 allotment list, NTRUHS 2023 MBBS management quota phase 2 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1SXGqX9BSjTUK6ntuzBmNF5b2gXuxbtb4/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d6d9cc69c1ab5e14e4ab2969760db889dfdf2f4076dc44472f8ea936a42a18a9",
+        "data_year": 2023,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1usxnGN07p6lMSSB3vMsio3erYcTk1Cfc/view"
+      },
+      "excluded": {
+        "female_horizontal": 1303,
+        "unknown_seat_type": 2,
+        "ou_area_seat": 46,
+        "minority_unreserved_seat": 18,
+        "unexplained_management_code": 267
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 506,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2023, STRAY (NTRUHS 2023 MBBS competent authority quota mop-up phase allotment list, NTRUHS 2023 MBBS competent authority quota mop-up 1 phase allotment list, NTRUHS 2023 MBBS management quota mop-up phase allotment list, NTRUHS 2023 MBBS management quota stray phase allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1_GnbMYY_-vUaly_T0AJh8OCdZscLNFIm/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "95e1cd7444a2baf422aa44fa827c869ff128ac284d4b401189cadff348924e58",
+        "data_year": 2023,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1qV728NiugygTqxDJTwma-Orp_BGEQpll/view, https://drive.google.com/file/d/1j8OO1OVs17FmmVXoNWekV7A4-smBXHXM/view, https://drive.google.com/file/d/1JHirkDIFGHdasMrm5xEjC12zvrk1-IeL/view"
+      },
+      "excluded": {
+        "female_horizontal": 1319,
+        "unknown_seat_type": 4,
+        "ou_area_seat": 78,
+        "minority_unreserved_seat": 26,
+        "unexplained_management_code": 328
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
       "file": "ap_2024_mopup_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 40,
@@ -5366,14 +5476,14 @@
         2024
       ],
       "source": {
-        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, STRAY (NTRUHS 2024 MBBS competent authority quota phase 3 allotment list, NTRUHS 2024 MBBS management quota phase 3 allotment list, NTRUHS 2024 MBBS competent authority quota stray phase allotment list, NTRUHS 2024 MBBS competent authority quota stray phase (second stray list) allotment list, NTRUHS 2024 MBBS management quota stray phase allotment list, NTRUHS 2024 MBBS management quota stray phase (second stray list) allotment list)",
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, STRAY (NTRUHS 2024 MBBS competent authority quota phase 3 allotment list, NTRUHS 2024 MBBS competent authority quota stray phase allotment list, NTRUHS 2024 MBBS competent authority quota stray phase (second stray list) allotment list, NTRUHS 2024 MBBS management quota phase 3 allotment list, NTRUHS 2024 MBBS management quota stray phase allotment list, NTRUHS 2024 MBBS management quota stray phase (second stray list) allotment list)",
         "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
         "url": "https://drive.google.com/file/d/1aHqjQZXB-GO8teGm_3M-QiL397CZKuEi/view",
         "reliability": "secondary",
         "doc_kind": "allotment",
         "sha256": "862adaef1210af3711221eb1384d749c3517b2f3c541b7fe19dce40aea69abfa",
         "data_year": 2024,
-        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1Cob0FQy_9xtlqyDIAr0OKuziu6RikV7S/view, https://drive.google.com/file/d/1hiMmNCNZz-5jVEblmphe36Tq4IeieqX4/view, https://drive.google.com/file/d/19ZXVc0iph2tByM4Iek9GvtRf64pUBh8f/view, https://drive.google.com/file/d/1CzjoQqNqqBDQt81bCT2Wc4XvnXL4fFYw/view, https://drive.google.com/file/d/1rWDkNHoirChvFVCJVzFffC8lPMovUbdh/view"
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1hiMmNCNZz-5jVEblmphe36Tq4IeieqX4/view, https://drive.google.com/file/d/19ZXVc0iph2tByM4Iek9GvtRf64pUBh8f/view, https://drive.google.com/file/d/1Cob0FQy_9xtlqyDIAr0OKuziu6RikV7S/view, https://drive.google.com/file/d/1CzjoQqNqqBDQt81bCT2Wc4XvnXL4fFYw/view, https://drive.google.com/file/d/1rWDkNHoirChvFVCJVzFffC8lPMovUbdh/view"
       },
       "excluded": {
         "female_horizontal": 1300,
@@ -5491,14 +5601,14 @@
         2025
       ],
       "source": {
-        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, STRAY (NTRUHS 2025 MBBS competent authority quota phase 3 allotment list, NTRUHS 2025 MBBS management quota phase 3 allotment list, NTRUHS 2025 MBBS competent authority quota stray phase allotment list, NTRUHS 2025 MBBS management quota stray phase allotment list)",
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, STRAY (NTRUHS 2025 MBBS competent authority quota phase 3 allotment list, NTRUHS 2025 MBBS competent authority quota stray phase allotment list, NTRUHS 2025 MBBS management quota phase 3 allotment list, NTRUHS 2025 MBBS management quota stray phase allotment list)",
         "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
         "url": "https://drive.google.com/file/d/1t5qUZltBZIqmC5mUDZUzdoOOYm9GRjmI/view",
         "reliability": "secondary",
         "doc_kind": "allotment",
         "sha256": "b5011bf4a5d54301eabca09d0fe59f180a035ac9f198207a4aba3131864088c1",
         "data_year": 2025,
-        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1AqOh7Ug9SRfp3P3jCTdP81kJEnPF7rvO/view, https://drive.google.com/file/d/1HdOSD7FslUKXmDUlIz-bhCypSS6lqVOw/view, https://drive.google.com/file/d/1EzCQqAcKzwOL4B8qgiMaoDn1lDeXQ7Sk/view"
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1HdOSD7FslUKXmDUlIz-bhCypSS6lqVOw/view, https://drive.google.com/file/d/1AqOh7Ug9SRfp3P3jCTdP81kJEnPF7rvO/view, https://drive.google.com/file/d/1EzCQqAcKzwOL4B8qgiMaoDn1lDeXQ7Sk/view"
       },
       "excluded": {
         "female_horizontal": 1370,
@@ -5613,14 +5723,14 @@
         2026
       ],
       "source": {
-        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, STRAY (NTRUHS 2026 MBBS competent authority quota phase 3 allotment list, NTRUHS 2026 MBBS management quota phase 3 allotment list, NTRUHS 2026 MBBS competent authority quota stray phase allotment list, NTRUHS 2026 MBBS management quota stray phase allotment list)",
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, STRAY (NTRUHS 2026 MBBS competent authority quota phase 3 allotment list, NTRUHS 2026 MBBS competent authority quota stray phase allotment list, NTRUHS 2026 MBBS management quota phase 3 allotment list, NTRUHS 2026 MBBS management quota stray phase allotment list)",
         "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
         "url": "https://drive.google.com/file/d/17byHiS0a8G2jTK30odmCb9__wZTSPkQZ/view",
         "reliability": "secondary",
         "doc_kind": "allotment",
         "sha256": "7e70694354b005abb71acb0bbc6effa672e5024f3bced1494ec82cd4456137d3",
         "data_year": 2026,
-        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1YeUIHvkEpq0PgtOWdFVoJl6OM6EUTTO9/view, https://drive.google.com/file/d/1lh3LidY-bBt2W7y2IMwWgHk7RYgg3IrJ/view, https://drive.google.com/file/d/12IQurfu6OGlQfl-hgUgv5OpSbIEv1DwF/view"
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1lh3LidY-bBt2W7y2IMwWgHk7RYgg3IrJ/view, https://drive.google.com/file/d/1YeUIHvkEpq0PgtOWdFVoJl6OM6EUTTO9/view, https://drive.google.com/file/d/12IQurfu6OGlQfl-hgUgv5OpSbIEv1DwF/view"
       },
       "excluded": {
         "female_horizontal": 1491,
@@ -5735,6 +5845,98 @@
         "note": "Copy received via Google Drive; not compared with the original on the counselling website."
       },
       "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2026 Haryana allotment lists (Haryana_2026_R1_Allotment.pdf, Haryana_2026_R2_Allotment.pdf, Haryana_2026_R3_Allotment.pdf, Haryana_2026_R4_Allotment.pdf, Haryana_2026_R5_Allotment.pdf)."
+    },
+    {
+      "file": "hp_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 67,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2023 up to R1, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1uoOc1wCpcxMbw09_wJwpE11PzcV1kxtA/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "56be75021781e4eef5717f3104d1dac0c5ded64a151f09ee2a849a35015b2ae2",
+        "data_year": 2023,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2023 MBBS/BDS round 1 final allotment https://drive.google.com/file/d/1uoOc1wCpcxMbw09_wJwpE11PzcV1kxtA/view; AMRU 2023 MBBS/BDS round 1 merit list, HP quota https://drive.google.com/file/d/1B-qWRNtee0BZp5OFwVkOZNkO-e0yQm_K/view; AMRU 2023 MBBS/BDS round 1 merit list, management quota https://drive.google.com/file/d/1XX5x8TiCZFCD04uwmiv6WFAIvNgJVikn/view; AMRU 2023 MBBS/BDS round 1 merit list, NRI quota https://drive.google.com/file/d/1ZzEef9YTv2_cEKD5n9C7habNG48m72XX/view; AMRU 2023 MBBS/BDS round 2 overall merit list https://drive.google.com/file/d/1BpSZd01b9fBK_LNyWkgxCYLr3f__66ZA/view; AMRU 2023 MBBS/BDS stray round merit list https://drive.google.com/file/d/1L_mbekJCWb1Jahwcj4hpU6ZIUpSlABa0/view"
+      },
+      "excluded": {
+        "special_category_seat": 62
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2023 up to R2, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1hzqZBy8DRezx_Q0IBvqIi8oJekRIpCnZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "418b6df90b9de424a8d0d52cac83a24490366aeb03c368feed078625fd8aa34f",
+        "data_year": 2023,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2023 MBBS/BDS round 1 final allotment https://drive.google.com/file/d/1uoOc1wCpcxMbw09_wJwpE11PzcV1kxtA/view; AMRU 2023 MBBS/BDS round 2 final allotment https://drive.google.com/file/d/1hzqZBy8DRezx_Q0IBvqIi8oJekRIpCnZ/view; AMRU 2023 MBBS/BDS round 1 merit list, HP quota https://drive.google.com/file/d/1B-qWRNtee0BZp5OFwVkOZNkO-e0yQm_K/view; AMRU 2023 MBBS/BDS round 1 merit list, management quota https://drive.google.com/file/d/1XX5x8TiCZFCD04uwmiv6WFAIvNgJVikn/view; AMRU 2023 MBBS/BDS round 1 merit list, NRI quota https://drive.google.com/file/d/1ZzEef9YTv2_cEKD5n9C7habNG48m72XX/view; AMRU 2023 MBBS/BDS round 2 overall merit list https://drive.google.com/file/d/1BpSZd01b9fBK_LNyWkgxCYLr3f__66ZA/view; AMRU 2023 MBBS/BDS stray round merit list https://drive.google.com/file/d/1L_mbekJCWb1Jahwcj4hpU6ZIUpSlABa0/view"
+      },
+      "excluded": {
+        "special_category_seat": 66
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2023 up to R3, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1atUIBmMsRRIiXEwkZEaKh6L1cp2DfGcy/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8b0af232438ff4a69589d185febc619c2b7b360c030908690e367cc6507c55df",
+        "data_year": 2023,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2023 MBBS/BDS round 1 final allotment https://drive.google.com/file/d/1uoOc1wCpcxMbw09_wJwpE11PzcV1kxtA/view; AMRU 2023 MBBS/BDS round 2 final allotment https://drive.google.com/file/d/1hzqZBy8DRezx_Q0IBvqIi8oJekRIpCnZ/view; AMRU 2023 MBBS/BDS round 3 final allotment https://drive.google.com/file/d/1atUIBmMsRRIiXEwkZEaKh6L1cp2DfGcy/view; AMRU 2023 MBBS/BDS round 1 merit list, HP quota https://drive.google.com/file/d/1B-qWRNtee0BZp5OFwVkOZNkO-e0yQm_K/view; AMRU 2023 MBBS/BDS round 1 merit list, management quota https://drive.google.com/file/d/1XX5x8TiCZFCD04uwmiv6WFAIvNgJVikn/view; AMRU 2023 MBBS/BDS round 1 merit list, NRI quota https://drive.google.com/file/d/1ZzEef9YTv2_cEKD5n9C7habNG48m72XX/view; AMRU 2023 MBBS/BDS round 2 overall merit list https://drive.google.com/file/d/1BpSZd01b9fBK_LNyWkgxCYLr3f__66ZA/view; AMRU 2023 MBBS/BDS stray round merit list https://drive.google.com/file/d/1L_mbekJCWb1Jahwcj4hpU6ZIUpSlABa0/view"
+      },
+      "excluded": {
+        "special_category_seat": 66
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2023 up to STRAY, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1kFPPNbv0NfCbBc1bXp0hXbzKkY5SIpS-/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a843b943f3aff021b28d8ac56f414a54c6c2fbe673d006d38a64b3cc3cd500b7",
+        "data_year": 2023,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2023 MBBS/BDS round 1 final allotment https://drive.google.com/file/d/1uoOc1wCpcxMbw09_wJwpE11PzcV1kxtA/view; AMRU 2023 MBBS/BDS round 2 final allotment https://drive.google.com/file/d/1hzqZBy8DRezx_Q0IBvqIi8oJekRIpCnZ/view; AMRU 2023 MBBS/BDS round 3 final allotment https://drive.google.com/file/d/1atUIBmMsRRIiXEwkZEaKh6L1cp2DfGcy/view; AMRU 2023 MBBS/BDS stray round revised final allotment https://drive.google.com/file/d/1kFPPNbv0NfCbBc1bXp0hXbzKkY5SIpS-/view; AMRU 2023 MBBS/BDS extended stray round allotment https://drive.google.com/file/d/1z6MCzs7u15IBfx3vi7k8qvEvI6ncjLEs/view; AMRU 2023 MBBS/BDS round 1 merit list, HP quota https://drive.google.com/file/d/1B-qWRNtee0BZp5OFwVkOZNkO-e0yQm_K/view; AMRU 2023 MBBS/BDS round 1 merit list, management quota https://drive.google.com/file/d/1XX5x8TiCZFCD04uwmiv6WFAIvNgJVikn/view; AMRU 2023 MBBS/BDS round 1 merit list, NRI quota https://drive.google.com/file/d/1ZzEef9YTv2_cEKD5n9C7habNG48m72XX/view; AMRU 2023 MBBS/BDS round 2 overall merit list https://drive.google.com/file/d/1BpSZd01b9fBK_LNyWkgxCYLr3f__66ZA/view; AMRU 2023 MBBS/BDS stray round merit list https://drive.google.com/file/d/1L_mbekJCWb1Jahwcj4hpU6ZIUpSlABa0/view"
+      },
+      "excluded": {
+        "special_category_seat": 68
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
     },
     {
       "file": "hp_2024_r1_cutoffs.csv",

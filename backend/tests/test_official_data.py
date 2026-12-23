@@ -429,3 +429,20 @@ def test_uk_seat_types_and_institutes():
     assert i("Government Medical College, Haldwani")[0] == "UTTARANCHAL F HOSP TRUST MC"
     assert i("Seema Dental College, Rishikesh")[1:] == ("BDS", "private")
     assert i("Rishikesh") is None
+
+
+def test_ap_2023_seat_layouts():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import ap_extract
+
+    m = ap_extract.ALLOT_2023.search("AMCV - L - BC_B_G - PH - MRC")
+    assert m.group(1, 4, 5, 6) == ("AMCV", "L", "BC_B_G", " - PH - MRC")
+    m = ap_extract.ALLOT_2023.search("AU SMCV - AU - L - OC_F")  # a local-area value left of the code is no code
+    assert m.group(1, 3, 4) == ("SMCV", "AU", "L")
+    assert ap_extract.ALLOT_MQ_2023.search("GMCV - CA_SF").group(3) == "CA_SF"
+    s = conv._ap_seat
+    assert s("AU-BC-B-G-PH-MRC") == ("SQ_AU", "AP_BCB_PWD")
+    assert s("OU-OC-G") == "ou_area_seat"
+    assert s("APUR-OC-G") == ("OPEN_STATE", "GEN")
+    assert s("B2") == ("MGMT_LOCAL", "GEN")

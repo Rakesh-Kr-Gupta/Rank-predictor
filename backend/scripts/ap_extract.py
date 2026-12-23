@@ -19,8 +19,14 @@ import pdfplumber
 ALLOT = re.compile(r"\b([A-Z0-9&]+) - (MBBS|BDS) - ([A-Z0-9]+(?: - [A-Z0-9]+)*?) ?-{2,3}\s*(\d+)?")
 # 2024 phase I/II layout: CODE - MBBS - <seat no> - AREA_CAT_G
 ALLOT_2024 = re.compile(r"\b([A-Z0-9&]+) - (MBBS|BDS) - (\d+) - ([A-Z0-9]+(?:_[A-Z0-9]+)+)\b")
+# 2023 layout: CODE - [MBBS - ][AREA - ]L|UR - CAT_G[ - PH][ - MRC]; L is a local-area seat of the candidate's own local area
+# (the Local Area column), UR / APUR an unreserved seat
+ALLOT_2023 = re.compile(r"\b(?!(?:AU|SVU|OU|NL|UR|APUR|L)\b)([A-Z][A-Z0-9&]{1,7}) - (?:(MBBS|BDS) - )?(?:(AU|SVU|OU) - )?"
+                        r"(L|UR|APUR) - ([A-Z]+(?:_[A-Z0-9]+)*)((?: - (?:PH|MRC))*)\b")
+# 2023 management quota: CODE - Cat_B1 | Cat_B2 | Cat_C | CA_SF
+ALLOT_MQ_2023 = re.compile(r"\b([A-Z][A-Z0-9&]{1,7}) - (?:(?:Cat|CAT)_(B1|B2|C)|(CA_[A-Z]+))\b")
 SNO = ("S.No.", "S.No")
-PHASE = re.compile(r"^(?:Phase-?(\d+)|(Stray))$", re.I)
+PHASE = re.compile(r"^(?:Phase-?(\d+)|(Stray)|(MopUp))$", re.I)
 
 
 def _cols(words):
@@ -28,7 +34,7 @@ def _cols(words):
     for w in words:
         same = [v for v in words if abs(v["top"] - w["top"]) < 8]
         if w["text"] == "Allotment" and any(v["text"] == "Details" for v in same) \
-                and any(v["text"] in SNO for v in same):
+                and (any(v["text"] in SNO for v in same) or {"NEET", "RANK"} <= {v["text"] for v in same}):
             nxt = [v for v in same if v["x0"] > w["x1"] + 40]
             right = min((v["x0"] for v in nxt), default=w["x1"] + 150)
             # the codes start left of the "Allotment" heading: the column begins after the Local Area column
@@ -52,7 +58,8 @@ def parse(pdf) -> tuple[list[dict], Counter, dict]:
             continue
         lo_x, hi_x = cols
         sno = [w["x0"] for w in words if w["text"] in SNO]
-        sno_x = min(sno) + 25 if sno else sno_x
+        neet = [w["x0"] for w in words if w["text"] == "RANK"]  # 2023 MQ phase I/II headers print no S.No
+        sno_x = min(sno) + 25 if sno else min(neet) - 20 if neet else sno_x
         lines: dict[float, list] = {}
         cur = None
         for w in sorted(words, key=lambda w: w["top"]):  # words within 2pt of each other share a line
@@ -109,6 +116,20 @@ def parse(pdf) -> tuple[list[dict], Counter, dict]:
                 m = ALLOT_2024.search(allot)
                 if m:
                     m = m.group(1), m.group(2), m.group(4).replace("_", "-")
+                    break
+                m = ALLOT_MQ_2023.search(allot)
+                if m:
+                    m = m.group(1), "MBBS", m.group(2) or m.group(3).replace("_", "-")
+                    break
+                m = ALLOT_2023.search(re.sub(r"\b(BC|SC) - (?=[A-E1-3]_)", r"\1_", allot))  # BC-B_G
+                if m:
+                    if m.group(4) != "L":
+                        area = m.group(4)
+                    else:  # the seat's local area if printed in the allotment, else the candidate's own
+                        area = m.group(3) or next((w["text"] for w in band if x - 60 <= w["x0"] < x
+                                                   and re.fullmatch(r"AU|SVU|OU|NL", w["text"])), "NOAREA")
+                    m = m.group(1), m.group(2) or "MBBS", "-".join(
+                        [area, m.group(5).replace("_", "-")] + re.findall(r"PH|MRC", m.group(6)))
                     break
             ph = next((PHASE.match(w["text"]) for w in band if w["x0"] >= hi_x and PHASE.match(w["text"])), None)
             phase = (ph.group(1) or "99") if ph else None  # 99: a stray-round tag
