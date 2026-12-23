@@ -297,3 +297,21 @@ def test_mh_seat_types():
                    ("PWD-SC Against PH-SC", "converted_seat"),
                    ("SEBC Against SEBC", "converted_seat"), ("NTC Inter-se NT2-NT", "converted_seat"), ("XYZ", "unknown_seat_type")):
         assert s(q) == why, q
+
+
+def test_gj_seat_types():
+    s = conv._gj_seat
+    assert s("GQ", "OP") == ("SQ", "GEN")
+    assert s("GQ", "SE") == ("SQ", "GJ_SEBC")
+    assert s("GQ", "EW") == ("SQ", "EWS")
+    assert s("GQ", "SEPH") == ("SQ", "GJ_SEBC_PWD")
+    assert s("GQ", "OPPH") == ("SQ", "GEN_PWD")
+    assert s("LQ", "SC") == ("INTERNAL", "SC")  # municipal college local seats
+    assert s("MQ", "MQ") == ("MGMT", "GEN")
+    assert s("NQ", "NRI") == ("NRI", "GEN")
+    assert s("AQ", "OP") == "aiq_ayush_seat"
+    assert s("GQ", "XX") == "unknown_seat_type"
+    assert s("MQ", "OP") == "unknown_seat_type"
+    # MCC's spelling for colleges MCC also lists; Daman / Silvassa colleges keep their own UT
+    assert conv._gj_display("AMED") == "B.J. MEDICAL COLLEGE, AHMEDABAD"
+    assert conv._gj_state("DAMD") == "DH"

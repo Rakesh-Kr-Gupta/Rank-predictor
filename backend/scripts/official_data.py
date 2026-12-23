@@ -6,7 +6,7 @@
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
     python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
     python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
-    python scripts/official_data.py mp|rj|up|wb|mh --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
+    python scripts/official_data.py mp|rj|up|wb|mh|gj --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -1725,10 +1725,182 @@ def convert_mh(src: Path, out: Path) -> dict:
     report["colleges"] = len(cols)
     return report
 
+# --- Gujarat (ACPUGMEC) -------------------------------------------------------------------------------------------
+# College codes and names as printed in the ACPUGMEC final institute-wise admitted lists 2023-2026.
+GJ_COLLEGES = {
+    "AMED": "B. J Medical College Ahmedabad", "BMED": "Government Medical College Vadodara",
+    "JMED": "Shri M.P.Shah Government Medical College Jamnagar", "SMED": "Government Medical College Surat",
+    "RMED": "Pandit Deendayal Upadhyay Medical College Rajkot", "BHMED": "Government Medical College Bhavnagar",
+    "SOLMED": "GMERS Medical College Sola Ahmedabad", "GOTMED": "GMERS Medical College Gotri Vadodara",
+    "GMED": "GMERS Medical College Gandhinagar", "PATMED": "GMERS Medical College Dharpur Patan",
+    "VALMED": "GMERS Medical College Valsad", "JUMED": "GMERS Medical College Junagadh",
+    "HIMMED": "GMERS Medical College Himmatnagar", "VADMED": "GMERS Medical College Vadnagar",
+    "PORMED": "GMERS Medical College Porbandar", "GODHMED": "GMERS Medical College Godhra",
+    "RAJMED": "GMERS Medical College Rajpipla", "MORMED": "GMERS Medical College Morbi",
+    "NAVMED": "GMERS Medical College Navsari", "NHL": "Smt. NHL Municipal Medical College Ahmedabad",
+    "NAMOMED": "Narendra Modi Medical College Ahmedabad",
+    "SMC": "Surat Municipal Institute of Medical Education & Research (SMIMER) Surat",
+    "KMED": "Pramukhswami Medical College Karamsad", "CUMED": "C. U. Shah Medical College Surendranagar",
+    "BHUMED": "Gujarat Adani Institute of Medical Sciences Bhuj", "GCSMED": "GCS Medical College Ahmedabad",
+    "PRMED": "Parul Institute Of Medical Sciences & Research Post. Limda Dist. Vadodara",
+    "PLMED": "Banas Medical College & Research Institute Palanpur", "ZYMED": "Zydus Medical College and Hospital Dahod",
+    "NDMED": "Dr. N. D. Desai Faculty of Medical Science and Research Nadiad",
+    "VISMED": "Nootan Medical College & Research Centre Visnagar",
+    "MKMED": "Dr. M. K. Shah Medical College And Research Centre Ahmedabad", "AMRMED": "Shantabaa Medical College Amreli",
+    "BHARMED": "Dr. Kiran C. Patel Medical College & Research Institute Bharuch",
+    "SALMED": "SAL Institute of Medical Sciences", "ANAMED": "Ananya College of Medicine and Research",
+    "SWAMED": "Swaminarayan Institute of Medical Sciences and Research", "KIRMED": "Kiran Medical College Surat",
+    "BHAGMED": "Bhagyoday Medical College Station Road Kadi District Mehsana",
+    "ESICMED": "ESIC Medical College Naroda Bapunagar Ahmedabad",
+    "MPKBMED": "Matushri Prabhaben Khodabhai Boghara Medical College & Research Centre Atkot Rajkot",
+    "SILMED": "National Modern Medical Medical Education and research Institute (Government Medical college)",
+    "AD": "Government Dental College And Hospital Ahmedabad", "JD": "Government Dental College and Hospital Jamnagar",
+    "MPD": "Manubhai Patel Dental College & Hospital Vadodara", "AHD": "Ahmedabad Dental College And Hospital Bhadaj Ahmedabad",
+    "UKD": "Karnavati School of Dentistry Uvarsad Gandhinagar", "ND": "Dharamsinh Desai Institute of Dental Sciences Nadiad",
+    "VD": "Narsinhbhai Patel Dental College & Hospital Visnagar",
+    "BOPD": "College of Dental Sciences & Research Centre Bopal Manipur Ahmedabad",
+    "AMCD": "A.M.C Dental College And Hospital Ahmedabad", "DAMD": "Vaidik Dental College & Research Centre Daman",
+    "AMRD": "College of Dental Science and Hospital Amargadh Dist. Bhavnagar",
+    "GD": "Goenka Research Institute of Dental Science Piplaj Dist. Gandhinagar",
+    "SD": "Siddhpur Dental College and Hospital Siddhpur",
+}
+GJ_BDS = {"AD", "JD", "MPD", "AHD", "UKD", "ND", "VD", "BOPD", "AMCD", "DAMD", "AMRD", "GD", "SD"}
+GJ_STATE = {"DAMD": "DH", "SILMED": "DH"}  # Daman and Silvassa colleges take part in Gujarat counselling
+# Colleges MCC also lists (AIQ): MCC's spelling, so both quotas land on one college.
+GJ_MCC_NAMES = {
+    "AMED": "B.J. MEDICAL COLLEGE, AHMEDABAD", "BMED": "MEDICAL COLLEGE, BARODA",
+    "JMED": "M.P. SHAH MEDICAL COLLEGE, JAMNAGAR", "SMED": "GOVERNMENT MEDICAL COLLEGE, SURAT",
+    "RMED": "Pt. D.D.U MEDICAL COLLEGE, RAJKOT", "BHMED": "MEDICAL COLLEGE, BHAVNAGAR",
+    "MORMED": "GMERS Medical College, Morbi", "NAVMED": "GMERS Medical College, Navsari",
+    "GODHMED": "GMERS Medical College, Panchmahal Godhra", "PORMED": "GMERS Medical College, Porbandar",
+    "RAJMED": "GMERS Medical College, Rajpipla", "AD": "GOVT. DENTAL COLLEGE & HOSP, AHMEDABAD",
+    "JD": "GOVT. DENTAL COLL.& HOSP., JAMNAGAR",
+}
+# Starred "* Indicate Government Colleges" in the ACPUGMEC last-merit tables.
+GJ_GOVT = {"AD", "AMED", "BHMED", "BMED", "JD", "JMED", "RMED", "SMED"}
+GJ_CATEGORY = {"OP": "GEN", "SC": "SC", "ST": "ST", "SE": "GJ_SEBC", "EW": "EWS"}
+GJ_ROUND = {1: "R1", 2: "R2", 3: "R3"}
+
+
+def _gj_seat(quota: str, cat: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) for an allotted seat, or the reason it is left out."""
+    if quota == "MQ" and cat == "MQ":
+        return "MGMT", "GEN"
+    if quota == "NQ" and cat == "NRI":
+        return "NRI", "GEN"
+    if quota == "AQ":
+        return "aiq_ayush_seat"
+    base, pwd = (cat[:-2], True) if cat.endswith("PH") else (cat, False)
+    if quota not in ("GQ", "LQ") or base not in GJ_CATEGORY:
+        return "unknown_seat_type"
+    if quota == "LQ" and pwd:
+        return "unknown_seat_type"
+    return ("SQ" if quota == "GQ" else "INTERNAL"), GJ_CATEGORY[base] + ("_PWD" if pwd else "")
+
+
+def convert_gj(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round_no, title, url, reliability}]}), the PDFs and one
+    <file>.jsonl per PDF (scripts/gj_extract.py). The round 1-3 merit-wise lists reprint every seat held after that
+    round (retained seats keep their first round), so each of those rounds covers all seats held then. Rounds 4-6
+    (stray / special stray) list only the new allotments and are merged into one STRAY round."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    by_round: dict[tuple, list] = defaultdict(list)
+    seen: set = set()
+    for f in files:
+        by_round[(f["year"], GJ_ROUND.get(f["round_no"], "STRAY"))].append(f)
+    for (year, rnd), parts in sorted(by_round.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        seats: dict[int, tuple] = {}
+        for f in sorted(parts, key=lambda p: p["round_no"]):
+            for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+                r = json.loads(line)
+                if r["code"] not in GJ_COLLEGES:
+                    excluded["course_not_mbbs_bds"] += 1
+                    continue
+                seat = _gj_seat(r["quota"], r["cat"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                seen.add((r["code"], seat[0]))
+                seats[r["air"]] = (r["code"], "BDS" if r["code"] in GJ_BDS else "MBBS", *seat)
+        groups: dict[tuple, dict] = {}
+        for air, key in seats.items():
+            o = groups.setdefault(key, {"open": air, "close": air, "seats": 0})
+            o["open"], o["close"], o["seats"] = min(o["open"], air), max(o["close"], air), o["seats"] + 1
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(_gj_display(code), _gj_state(code)),
+                 "course_code": crs, "authority_code": "GJ_ACPUGMEC", "quota_code": q, "category_code": cat,
+                 "round": rnd, "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["seats"]}
+                for (code, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"gj_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows)
+        parts = sorted(parts, key=lambda p: p["round_no"])
+        f = parts[0]
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 36, "rows": len(rows), "years": [year],
+               "source": {"title": f"Gujarat ACPUGMEC NEET-UG MBBS/BDS — {' + '.join(p['title'] for p in parts)}"[:480],
+                          "publisher": "Admission Committee for Professional Under Graduate Medical Educational "
+                                       "Courses (ACPUGMEC), Gandhinagar",
+                          "url": f["url"], "reliability": f["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copies of ACPUGMEC's merit-wise allotment lists from a Google Drive archive; every "
+                                  "page carries ACPUGMEC's own heading. The files were not compared with "
+                                  "medadmgujarat.org."
+                                  + (" Other lists merged into this round: " + ", ".join(p["url"] for p in parts[1:])
+                                     if len(parts) > 1 else "")},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the merit-wise allotment list: lowest/highest AIR and seats per college / "
+                        "course / seat type. Rounds 1-3 reprint every seat held after the round; the stray rounds "
+                        "(4-6) list only new allotments. Seat types: GQ (government seat, state quota) OP/SC/ST/EW -> "
+                        "SQ GEN/SC/ST/EWS, SE (SEBC) -> GJ_SEBC, xxPH -> the _PWD category; LQ (municipal college "
+                        "local seats, NHL Ahmedabad / SMIMER Surat) -> INTERNAL; MQ -> MGMT; NQ -> NRI. AYUSH "
+                        "colleges and 15% AIQ AYUSH seats (AQ) are left out."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    def itype(code: str) -> str:
+        if code in GJ_GOVT:
+            return "government"
+        t = institution_type_from_name(GJ_COLLEGES[code])
+        if t != "unverified":
+            return t
+        if code.endswith(("MED", "D")) and not GJ_COLLEGES[code].startswith("GMERS") and code != "NAMOMED" \
+                and (code, "MGMT") in seen:
+            return "private"
+        return "unverified"
+
+    codes = sorted({c for c, _ in seen})
+    cols = [{"name": _gj_display(c), "state_code": _gj_state(c), "institution_type": itype(c),
+             "official_code": f"GJ-{c}",
+             "alt_names": GJ_COLLEGES[c] if _gj_display(c) != GJ_COLLEGES[c] else ""} for c in codes]
+    write_csv(out / "gj_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], f["round_no"]))
+    m.put({"file": "gj_colleges.csv", "dataset": "colleges", "order": 24, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Gujarat ACPUGMEC NEET-UG allotment lists 2023-2026 — college codes and names",
+                      "publisher": "Admission Committee for Professional Under Graduate Medical Educational Courses "
+                                   "(ACPUGMEC), Gandhinagar", "url": newest["url"],
+                      "reliability": "secondary", "doc_kind": "allotment", "sha256": sha256_of(src / newest["file"]),
+                      "data_year": newest["year"],
+                      "note": "Names from ACPUGMEC's final institute-wise admitted lists; MCC's spelling is used for "
+                              "the colleges MCC also lists. Type: government for the colleges ACPUGMEC stars as "
+                              "government, esic/government when the name says so, private for other colleges with "
+                              "management seats; GMERS society and municipal colleges stay unverified."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
+def _gj_display(code: str) -> str:
+    return GJ_MCC_NAMES.get(code) or GJ_COLLEGES[code]
+
+
+def _gj_state(code: str) -> str:
+    return GJ_STATE.get(code, "GJ")
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1741,7 +1913,8 @@ def main(argv: list[str] | None = None) -> int:
           "rj": lambda: convert_rj(a.src, a.out),
           "up": lambda: convert_up(a.src, a.out),
           "wb": lambda: convert_wb(a.src, a.out),
-          "mh": lambda: convert_mh(a.src, a.out)}[a.kind]
+          "mh": lambda: convert_mh(a.src, a.out),
+          "gj": lambda: convert_gj(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

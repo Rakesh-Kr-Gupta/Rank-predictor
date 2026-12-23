@@ -66,6 +66,7 @@
 | Cutoffs: Rajasthan state counselling (MBBS + BDS, State / Management / NRI seats) | **2023–2026**, R1–R3 + stray (13 files, 5,807 rows) | Admission Board allotment lists (Drive copies, secondary) | 2017–2022; 2023 R2/R3 (no allotted category printed); women-reserved and PwD/ex-servicemen seats |
 | Cutoffs: West Bengal (WBMCC; MBBS + BDS, State / Management / NRI seats) | **2023–2026** (14 files, 3,662 rows; 2024 official) | WBMCC seat-allotment results (wbmcc.nic.in + Drive copies) | 2017–2022; 2025 R3; 2026 R3 (unreadable font) and online stray |
 | Cutoffs: Maharashtra (State CET Cell CAP; MBBS + BDS, state-quota category seats, institutional, minority, NRI) | **2023–2026** (16 files, 12,741 rows; secondary) | CET Cell provisional selection lists (Drive copies) | 2017–2022; women / defence / hilly / EMR seat types not modelled |
+| Cutoffs: Gujarat (ACPUGMEC; MBBS + BDS, government seats incl. PwD, municipal local seats, management, NRI) | **2023–2026** (16 files, 4,420 rows; secondary) | ACPUGMEC merit-wise allotment lists (Drive copies; medadmgujarat.ncode.in not reachable from the build network) | 2017–2022 |
 | Cutoffs: Uttar Pradesh | none | upneet.gov.in (incomplete TLS chain; not fetchable here) | all — only the 2026 merit list (marks → AIR) is loaded |
 | Cutoffs: other states | none | state portals | all |
 | Seat matrix, fees, college details | none | MCC, NMC, state fee notices | all |
@@ -77,7 +78,7 @@
 
 **What users see meanwhile:**
 - **Rank predictor:** an AIR range, labelled with the years used (2018–2026 marks–rank points).
-- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Rajasthan, West Bengal, Maharashtra, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
+- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Rajasthan, West Bengal, Maharashtra, Gujarat, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
 - **Gaps:** shown as "no verified data", never as numbers.
 
 ### First-load plan (recommended order)

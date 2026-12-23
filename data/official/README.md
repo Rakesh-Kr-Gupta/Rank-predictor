@@ -41,6 +41,8 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `wb_colleges.csv` | West Bengal colleges | 48 | 2023–2026 | 〃 | **secondary** |
 | `mh_{2023…2026}_{round}_cutoffs.csv` (16 files) | Opening + closing AIR, seats: Maharashtra state CAP (State CET Cell), MBBS + BDS, state-quota category seats, institutional quota, minority, NRI | 12,741 | 2023–2026 | CET Cell provisional selection lists, CAP rounds 1–3 + stray rounds (Drive copies) | **secondary** |
 | `mh_colleges.csv` | Maharashtra colleges (CET Cell code as `official_code`) | 101 | 2023–2026 | 〃 | **secondary** |
+| `gj_{2023…2026}_{round}_cutoffs.csv` (16 files) | Opening + closing AIR, seats: Gujarat state counselling (ACPUGMEC), MBBS + BDS, government seats (state quota, categories + PwD), municipal-college local seats, management, NRI | 4,420 | 2023–2026 | ACPUGMEC merit-wise allotment lists, rounds 1–3 + stray rounds 4–6 (Drive copies) | **secondary** |
+| `gj_colleges.csv` | Gujarat-counselling colleges (ACPUGMEC code as `official_code`) | 55 | 2023–2026 | 〃 | **secondary** |
 
 ### Mapping rules
 - **Haryana**
@@ -93,6 +95,14 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Check: the CET Cell's official 2023 "first & last admitted" table matches the 2023 lists, e.g. GSMC Mumbai OPEN last 3,331, OBC 5,775, SC 3,032–48,493; Grant (JJ) SC last 60,805, OBC 12,460, EWS 10,959; BJMC Pune OPEN 740–7,716. A few closings differ by a few hundred ranks (GSMC EWS 5,683 vs 5,437) because the table counts seats this file leaves out.
   - Completeness: extracted rows equal the rows with a college in each PDF's text (checked on the 2024, 2025 and 2026 Round 2 lists and every stray list). Rows printing "Choice Not Available" hold no seat and are skipped.
   - Not loaded: the 2023 Round 5 stray list (different layout, 1 page), the 2023 cutoff table (used only as the check above), 2017–2022.
+- **Gujarat** (`official_data.py gj`, rows pre-extracted with `scripts/gj_extract.py`, which matches each line from the right and keeps only AIR, seat category, college code, seat quota and round; names, merit numbers and user ids are never written)
+  - Source: ACPUGMEC (Gandhinagar) merit-wise allotment lists for NEET-UG MBBS/BDS, 2023–2026: rounds 1–3 and the stray / special-stray rounds 4–6, from a Drive archive. Every page carries ACPUGMEC's heading. The official files are served from medadmgujarat.ncode.in, which the build environment's network does not allow, so the copies are marked secondary and their hashes were not compared.
+  - Rounds 1–3 reprint every seat held after the round (retained seats keep their first round), so each of those rounds covers all seats held then. Rounds 4–6 list only new allotments and are merged into `STRAY` (note only, never rated).
+  - Seat types: GQ (government seat = state quota) OP / SC / ST / EW → `SQ` GEN / SC / ST / EWS; SE (SEBC) → `GJ_SEBC`; xxPH → the `_PWD` category; LQ (local seats of the municipal colleges NHL Ahmedabad and SMIMER Surat) → `INTERNAL`; MQ → `MGMT`; NQ → `NRI`. AYUSH colleges in the combined 2023 Round 3 list and 15% AIQ AYUSH seats (AQ) are left out.
+  - Colleges: MCC's spelling for the 13 colleges MCC also lists; others keep ACPUGMEC's name from the final institute-wise lists, with code `GJ-<code>`. Type: government for the colleges ACPUGMEC stars as government; ESIC Naroda esic; NAMO Silvassa government (its printed name); other colleges with management seats private; GMERS society and municipal colleges stay unverified. Vaidik Dental (Daman) and NAMO Silvassa are filed under DH (Dadra and Nagar Haveli and Daman and Diu).
+  - Check: in 2026, the closing AIR of Round 3 plus the stray rounds equals the highest AIR in ACPUGMEC's final institute-wise admitted list for 223 college / seat-type groups. The remaining 9 come from the check script reading some college headings wrongly, not from the data. Seat counts can be higher than the final list because candidates who did not report are still counted at allotment.
+  - Completeness: every numbered line carrying a seat in all 24 lists is extracted (0 unmatched), and serial numbers run without gaps.
+  - Not loaded: the final institute-wise lists and the last-rank closure tables (state merit numbers, not AIR; used only as the check above), 2017–2022.
 - **Uttar Pradesh** (`official_data.py up`, rows pre-extracted with `scripts/up_extract.py`; only NEET marks and AIR are kept, never roll numbers or names)
   - Only the 2026 state merit list (Round 2, 33,043 registered candidates) is used. Its pairs never contradict each other, and 16,806 Rajasthan/MP 2026 pairs with the same marks fall inside its AIR range.
   - **No UP cutoffs yet.** The available UP files (2026 merit lists and seat matrices) name no allotted college. UP's allotment results are only on upneet.gov.in, which sends an incomplete TLS certificate chain (the SSL.com intermediate is missing), so it cannot be fetched safely from the build environment. The Drive folder labelled "UttarPradesh" for 2023–2025 actually holds West Bengal (WBMCC) files.
@@ -145,7 +155,7 @@ python backend/scripts/official_data.py mcc         --src <folder with selection
 | Missing | Why |
 |---|---|
 | MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
-| UP cutoffs, TN, Karnataka, Gujarat, Kerala and other state quotas | not yet converted; each state's counselling site |
+| UP cutoffs, TN, Karnataka, Kerala and other state quotas; Gujarat 2017–2022 | not yet converted; each state's counselling site |
 | Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
 | Rajasthan 2017–2022; official-site hash check for 2023–2026 | ug.neetrajasthan.com is not reachable from the build environment |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |

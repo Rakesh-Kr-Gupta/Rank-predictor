@@ -64,6 +64,7 @@ STATE_CATEGORIES = [  # (code, name, base_category)
     ("MH_SEBC", "Maharashtra Socially & Educationally Backward Class (SEBC)", "GEN"),
     ("MH_VJA", "Maharashtra Vimukta Jati (VJ / DT-A)", "OBC"), ("MH_NTB", "Maharashtra Nomadic Tribe B (NT-1)", "OBC"),
     ("MH_NTC", "Maharashtra Nomadic Tribe C (NT-2)", "OBC"), ("MH_NTD", "Maharashtra Nomadic Tribe D (NT-3)", "OBC"),
+    ("GJ_SEBC", "Gujarat Socially & Educationally Backward Class (SEBC)", "OBC"),
 ]
 
 # State counselling authorities whose documents have been imported. Add others in Admin as their data arrives.
@@ -74,6 +75,8 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
     ("RJ_NEETUG", "NEET UG Medical & Dental Admission/Counselling Board, Rajasthan", "RJ", "https://ug.neetrajasthan.com"),
     ("WB_MCC", "West Bengal Medical Counselling Committee", "WB", "https://wbmcc.nic.in"),
     ("MH_CET", "State Common Entrance Test Cell, Maharashtra (NEET-UG MBBS/BDS CAP)", "MH", "https://cetcell.mahacet.org"),
+    ("GJ_ACPUGMEC", "Admission Committee for Professional UG Medical Educational Courses, Gandhinagar (Gujarat)", "GJ",
+     "https://medadmgujarat.org"),
 ]
 
 QUOTAS = [
