@@ -539,6 +539,27 @@
       }
     },
     {
+      "file": "ap_colleges.csv",
+      "dataset": "colleges",
+      "order": 28,
+      "rows": 39,
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS allotment lists — colleges (code and printed name)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1lh3LidY-bBt2W7y2IMwWgHk7RYgg3IrJ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7adda43158cf364d8a47c556bc0b7af0c33493bbbd2b233304412101094adf13",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for colleges MCC also lists, with the NTRUHS name as an alternative. Government: the state government medical colleges (marked Govt in the management-quota headings or named Government / listed by MCC); the rest: private."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -5201,6 +5222,376 @@
         "unknown_seat_type": 1
       },
       "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "ap_2024_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 514,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, MOPUP (NTRUHS 2024 MBBS competent authority quota phase 3 allotment list, NTRUHS 2024 MBBS management quota phase 3 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1aHqjQZXB-GO8teGm_3M-QiL397CZKuEi/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "862adaef1210af3711221eb1384d749c3517b2f3c541b7fe19dce40aea69abfa",
+        "data_year": 2024,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1Cob0FQy_9xtlqyDIAr0OKuziu6RikV7S/view"
+      },
+      "excluded": {
+        "female_horizontal": 1298,
+        "converted_seat": 111,
+        "ncc_horizontal": 25,
+        "bsg_horizontal": 13,
+        "cap_horizontal": 25,
+        "sg_horizontal": 15,
+        "minority_unreserved_seat": 18,
+        "pmc_horizontal": 1,
+        "unexplained_area_code": 47,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 341
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 520,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, R1 (NTRUHS 2024 MBBS competent authority quota phase 1 allotment list, NTRUHS 2024 MBBS management quota phase 1 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1ot8CS6yyW6xvgF5GAYIwPAkF6xc6c2cr/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4ca5b08a8000d08aac062166303f2ea662b41c2ff47756737a004ad9c138d80c",
+        "data_year": 2024,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1U3Erkgyw4o6B8seaKB5uBo_UEB0uIcWG/view"
+      },
+      "excluded": {
+        "female_horizontal": 1237,
+        "bsg_horizontal": 11,
+        "pmc_horizontal": 5,
+        "minority_unreserved_seat": 2,
+        "unexplained_area_code": 44,
+        "unknown_seat_type": 1,
+        "unexplained_management_code": 364
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 492,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, R2 (NTRUHS 2024 MBBS competent authority quota phase 2 allotment list, NTRUHS 2024 MBBS management quota phase 2 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/118M6MCvfEwL3lgkNWhSUCyUea-yx9jSu/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "64e8140488ebbb0b754c86bf5d1a1c49437a56a8f89fe5e5e8408ebe76c6c5a4",
+        "data_year": 2024,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1j9KpoJc2OSPYxBbPjJNCt0RPrTcHn-wk/view"
+      },
+      "excluded": {
+        "female_horizontal": 1250,
+        "bsg_horizontal": 14,
+        "pmc_horizontal": 5,
+        "minority_unreserved_seat": 18,
+        "unexplained_area_code": 44,
+        "unknown_seat_type": 1,
+        "unexplained_management_code": 364
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 514,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2024, STRAY (NTRUHS 2024 MBBS competent authority quota phase 3 allotment list, NTRUHS 2024 MBBS management quota phase 3 allotment list, NTRUHS 2024 MBBS competent authority quota stray phase allotment list, NTRUHS 2024 MBBS competent authority quota stray phase (second stray list) allotment list, NTRUHS 2024 MBBS management quota stray phase allotment list, NTRUHS 2024 MBBS management quota stray phase (second stray list) allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1aHqjQZXB-GO8teGm_3M-QiL397CZKuEi/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "862adaef1210af3711221eb1384d749c3517b2f3c541b7fe19dce40aea69abfa",
+        "data_year": 2024,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1Cob0FQy_9xtlqyDIAr0OKuziu6RikV7S/view, https://drive.google.com/file/d/1hiMmNCNZz-5jVEblmphe36Tq4IeieqX4/view, https://drive.google.com/file/d/19ZXVc0iph2tByM4Iek9GvtRf64pUBh8f/view, https://drive.google.com/file/d/1CzjoQqNqqBDQt81bCT2Wc4XvnXL4fFYw/view, https://drive.google.com/file/d/1rWDkNHoirChvFVCJVzFffC8lPMovUbdh/view"
+      },
+      "excluded": {
+        "female_horizontal": 1300,
+        "converted_seat": 111,
+        "ncc_horizontal": 25,
+        "bsg_horizontal": 13,
+        "cap_horizontal": 25,
+        "sg_horizontal": 15,
+        "minority_unreserved_seat": 18,
+        "pmc_horizontal": 1,
+        "unexplained_area_code": 47,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 349
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2025_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 580,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, MOPUP (NTRUHS 2025 MBBS competent authority quota phase 3 allotment list, NTRUHS 2025 MBBS management quota phase 3 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1t5qUZltBZIqmC5mUDZUzdoOOYm9GRjmI/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b5011bf4a5d54301eabca09d0fe59f180a035ac9f198207a4aba3131864088c1",
+        "data_year": 2025,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1AqOh7Ug9SRfp3P3jCTdP81kJEnPF7rvO/view"
+      },
+      "excluded": {
+        "female_horizontal": 1369,
+        "converted_seat": 230,
+        "bsg_horizontal": 17,
+        "cap_horizontal": 27,
+        "sg_horizontal": 17,
+        "ncc_horizontal": 27,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 21,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 364
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 588,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, R1 (NTRUHS 2025 MBBS competent authority quota phase 1 allotment list, NTRUHS 2025 MBBS management quota phase 1 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1dfzaDXmuU6_xnLNDONMF5-2lDaavvs3c/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "dac7ae4229e7149b5bd3b028e7b621b1d9005ed69d44aa4a977dcd72f866cd8f",
+        "data_year": 2025,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1fsMxWJg8WeDKnrySNR9hiqRE0OawNv2n/view"
+      },
+      "excluded": {
+        "female_horizontal": 1275,
+        "converted_seat": 164,
+        "cap_horizontal": 20,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 2,
+        "bsg_horizontal": 11,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 364
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 595,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, R2 (NTRUHS 2025 MBBS competent authority quota phase 2 allotment list, NTRUHS 2025 MBBS management quota phase 2 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1wCyefWazA65LB6VFOSbry2nXYitAky16/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b4eef6044467d691380851302981fcadad765efdda28a5072e9db8e83885398d",
+        "data_year": 2025,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/115FadZBew8BvHIDbtHhS_wamtm8-bbqf/view"
+      },
+      "excluded": {
+        "female_horizontal": 1342,
+        "converted_seat": 172,
+        "bsg_horizontal": 17,
+        "cap_horizontal": 27,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 18,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 364
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 580,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2025, STRAY (NTRUHS 2025 MBBS competent authority quota phase 3 allotment list, NTRUHS 2025 MBBS management quota phase 3 allotment list, NTRUHS 2025 MBBS competent authority quota stray phase allotment list, NTRUHS 2025 MBBS management quota stray phase allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1t5qUZltBZIqmC5mUDZUzdoOOYm9GRjmI/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b5011bf4a5d54301eabca09d0fe59f180a035ac9f198207a4aba3131864088c1",
+        "data_year": 2025,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1AqOh7Ug9SRfp3P3jCTdP81kJEnPF7rvO/view, https://drive.google.com/file/d/1HdOSD7FslUKXmDUlIz-bhCypSS6lqVOw/view, https://drive.google.com/file/d/1EzCQqAcKzwOL4B8qgiMaoDn1lDeXQ7Sk/view"
+      },
+      "excluded": {
+        "female_horizontal": 1370,
+        "converted_seat": 230,
+        "bsg_horizontal": 18,
+        "cap_horizontal": 27,
+        "sg_horizontal": 17,
+        "ncc_horizontal": 27,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 21,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 365
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2026_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 639,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, MOPUP (NTRUHS 2026 MBBS competent authority quota phase 3 allotment list, NTRUHS 2026 MBBS management quota phase 3 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/17byHiS0a8G2jTK30odmCb9__wZTSPkQZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7e70694354b005abb71acb0bbc6effa672e5024f3bced1494ec82cd4456137d3",
+        "data_year": 2026,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1YeUIHvkEpq0PgtOWdFVoJl6OM6EUTTO9/view"
+      },
+      "excluded": {
+        "female_horizontal": 1490,
+        "converted_seat": 204,
+        "ncc_horizontal": 27,
+        "cap_horizontal": 26,
+        "sg_horizontal": 19,
+        "bsg_horizontal": 15,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 22,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 701
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 673,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, R1 (NTRUHS 2026 MBBS competent authority quota phase 1 allotment list, NTRUHS 2026 MBBS management quota NRI (C category) phase 1 allotment list, NTRUHS 2026 MBBS management quota phase 1 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1Pw1eoHIpjB0iWtPO_DK_pl5NdkurRcZt/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1aa18548379a73d5f0b78d5ee106ab461303b3e4907d4910a07c39e3a294ef89",
+        "data_year": 2026,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1tUekzBm_VYGFJlo36WwwzRGW00ia0KJc/view, https://drive.google.com/file/d/1O10Av1OoqvjTGp3BNXhW9O2PjjAZNlC0/view"
+      },
+      "excluded": {
+        "female_horizontal": 1479,
+        "cap_horizontal": 26,
+        "bsg_horizontal": 15,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 22,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 357
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 648,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, R2 (NTRUHS 2026 MBBS competent authority quota phase 2 allotment list, NTRUHS 2026 MBBS management quota phase 2 allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/1aRPSSlOqtkdunt4OjBe_TnO4hWHGcoNw/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "cb06ac582b2b060ab2c15ed45711eed1e71275f06954490fef8a6fabe6a776e7",
+        "data_year": 2026,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1qpkN5pJG2I96HBOYP-q9I0V2b7Zt9c4H/view"
+      },
+      "excluded": {
+        "female_horizontal": 1477,
+        "cap_horizontal": 26,
+        "bsg_horizontal": 15,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 22,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 360
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
+    },
+    {
+      "file": "ap_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 40,
+      "rows": 640,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists 2026, STRAY (NTRUHS 2026 MBBS competent authority quota phase 3 allotment list, NTRUHS 2026 MBBS management quota phase 3 allotment list, NTRUHS 2026 MBBS competent authority quota stray phase allotment list, NTRUHS 2026 MBBS management quota stray phase allotment list)",
+        "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+        "url": "https://drive.google.com/file/d/17byHiS0a8G2jTK30odmCb9__wZTSPkQZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7e70694354b005abb71acb0bbc6effa672e5024f3bced1494ec82cd4456137d3",
+        "data_year": 2026,
+        "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with drntr.uhsap.in. Other lists in this round: https://drive.google.com/file/d/1YeUIHvkEpq0PgtOWdFVoJl6OM6EUTTO9/view, https://drive.google.com/file/d/1lh3LidY-bBt2W7y2IMwWgHk7RYgg3IrJ/view, https://drive.google.com/file/d/12IQurfu6OGlQfl-hgUgv5OpSbIEv1DwF/view"
+      },
+      "excluded": {
+        "female_horizontal": 1491,
+        "converted_seat": 204,
+        "ncc_horizontal": 27,
+        "cap_horizontal": 26,
+        "sg_horizontal": 19,
+        "bsg_horizontal": 15,
+        "pmc_horizontal": 1,
+        "minority_unreserved_seat": 22,
+        "anglo_horizontal": 1,
+        "unexplained_management_code": 815
+      },
+      "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per college / quota / category. Competent authority quota: Andhra University (AU) and Sri Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as converted (CON), unreserved-minority seats and the management codes the lists do not explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

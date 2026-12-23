@@ -379,3 +379,21 @@ def test_tg_seat_types():
     assert s("REG-UNR-OPEN-GEN") == ("OPEN_STATE", "GEN")  # 2023 15% unreserved seat
     assert s("REG-AU-OPEN-GEN") == "regional_local_area_seat"
     assert s("MIN-GEN") == "unknown_seat_type"  # a minority seat must carry the MSM flag
+
+
+def test_ap_seat_types():
+    s = conv._ap_seat
+    assert s("AU-OC-G") == ("SQ_AU", "GEN")
+    assert s("SVU-BCD-G-MRC") == ("SQ_SVU", "AP_BCD")  # meritorious reserved candidate still holds a BC-D seat
+    assert s("UR-OC-G") == ("OPEN_STATE", "GEN") == s("APUR-OC-G")
+    assert s("AU-SC2-PH-G") == ("SQ_AU", "AP_SC2_PWD")
+    assert s("SVU-MINORITY-G") == ("MINORITY", "GEN")
+    assert s("UR-MINORITY-G") == "minority_unreserved_seat"
+    assert s("AU-OC-F") == "female_horizontal"
+    assert s("AU-OC-PH-G-CON") == "converted_seat"
+    assert s("UR-OC-CAP-G") == "cap_horizontal"
+    assert s("UR-ANGLO-G") == "anglo_horizontal"
+    assert s("B2") == ("MGMT_LOCAL", "GEN")
+    assert s("B1") == ("MGMT", "GEN")
+    assert s("C") == ("NRI", "GEN")
+    assert s("CA-SF") == s("C-L") == "unexplained_management_code"

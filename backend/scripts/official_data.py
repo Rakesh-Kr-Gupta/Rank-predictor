@@ -2407,10 +2407,162 @@ def convert_tg(src: Path, out: Path) -> dict:
 def _tg_display(code: str, names: dict) -> str:
     return TG_MCC_NAMES.get(code) or names[code].most_common(1)[0][0]
 
+# ---- Andhra Pradesh (Dr. NTR UHS) ------------------------------------------------------------------------------
+# NTRUHS college code -> MCC's spelling, for the colleges MCC also lists (AIQ seats), so both quotas share a row.
+AP_MCC_NAMES = {
+    "ACSR": "ACSR Govt Medical College, Nellore", "AMCV": "Andhra Medical College, Visakhapatnam",
+    "GMCR": "GMC, Rajamahendravaram", "GMCM": "GOVERNMENT MEDICAL COLLEGE MACHILIPATNAM",
+    "GMCN": "GOVERNMENT MEDICAL COLLEGE NANDYAL", "GMCV": "GOVT MEDICAL COLLEGE VIZIANAGARAM",
+    "GMCA": "Government Medical College, Ananthapuram", "GMCG": "GUNTUR MEDICAL COLLEGE, GUNTUR",
+    "GMCE": "Government Medical College, Eluru", "GMCP": "Government medical College, Thalarasingi village, Paderu",
+    "KMCK": "KURNOOL MEDICAL COLLEGE, KURNOOL", "GMCK": "RAJIV GANDHI INSTITUTE OF MEDICAL SCIENCES, KADAPA",
+    "GMCS": "RIMS Srikakulam", "GMCO": "RIMS, Ongole", "RMCK": "Rangaraya Medical College, Kakinada",
+    "PADT": "SVIMS - Sri Padmavathi Medical College for Women, Tirupati",
+    "SMCV": "Siddartha Medical College, Vijayawada", "SVMC": "Sri Venkateswara Medical College, Tirupati",
+}
+AP_GOVT = set(AP_MCC_NAMES) | {"GMPD"}
+AP_CATEGORY = {"OC": "GEN", "BCA": "AP_BCA", "BCB": "AP_BCB", "BCC": "AP_BCC", "BCD": "AP_BCD", "BCE": "AP_BCE",
+               "SC": "SC", "SC1": "AP_SC1", "SC2": "AP_SC2", "SC3": "AP_SC3", "ST": "ST", "EWS": "EWS"}
+AP_ROUND = {1: "R1", 2: "R2", 3: "MOPUP", 4: "STRAY"}
+AP_AREA = {"AU": "SQ_AU", "SVU": "SQ_SVU", "UR": "OPEN_STATE", "APUR": "OPEN_STATE"}
+
+
+def _ap_seat(seat: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) for an NTRUHS allotment seat, or why it is left out. Competent-authority seats:
+    AREA-CAT[-special]-G|F[-MRC][-CON] (AU-BCD-G-MRC, SVU-OC-PH-G); management seats: B1, B2, C and the CA-*
+    codes. MRC marks a meritorious reserved-category candidate on a seat of that category (still the category's)."""
+    t = re.sub(r"\b(BC|SC)-([A-E]|[1-3])\b", r"\1\2", seat).split("-")  # 2024 phase I/II print BC_B, SC_1
+    if len(t) == 2 and t[1] == "MINORITY":  # 2024 phase I/II minority seats print no gender
+        t.append("G")
+    if t[0] in ("B1", "B2", "C") and len(t) == 1:
+        # B2 seats went only to candidates of Andhra Pradesh local areas, B1 and C seats to local and other-state
+        # candidates alike (checked over every 2026 management row) -> B2 local management, B1 management, C NRI
+        return {"B1": ("MGMT", "GEN"), "B2": ("MGMT_LOCAL", "GEN"), "C": ("NRI", "GEN")}[t[0]]
+    if t[0] in ("B1", "B2", "C", "CA"):
+        return "unexplained_management_code"  # C-L, CA-SF, CA-NRI(-L): not explained in the lists
+    if t[0] == "APL":
+        return "unexplained_area_code"  # 2024 phase III only; the list does not say which pool APL is
+    if t[0] not in AP_AREA or len(t) < 3:
+        return "unknown_seat_type"
+    if t[1] == "ANGLO":
+        return "anglo_horizontal"  # Anglo-Indian seats print no caste category
+    flags = set(t[2:]) - {"MRC"}
+    if "CON" in flags:
+        return "converted_seat"  # a special-category seat printed as converted; its rule is not given in the list
+    if "F" in flags:
+        return "female_horizontal"
+    if "G" not in flags:
+        return "unknown_seat_type"
+    flags -= {"G"}
+    pwd = "PH" in flags
+    flags.discard("PH")
+    if flags:  # CAP (armed forces), NCC, BSG (scouts & guides), SG (sports), PMC, ANGLO (Anglo-Indian)
+        return f"{sorted(flags)[0].lower()}_horizontal"
+    suffix = "_PWD" if pwd else ""
+    if t[1] == "MINORITY":
+        return ("MINORITY", "GEN" + suffix) if t[0] != "UR" and t[0] != "APUR" else "minority_unreserved_seat"
+    if t[1] not in AP_CATEGORY:
+        return "unknown_seat_type"
+    return AP_AREA[t[0]], AP_CATEGORY[t[1]] + suffix
+
+
+def convert_ap(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, list: CQ | MQ, phase, title, url, reliability}]}), the
+    PDFs and one <file>.jsonl + <file>.colleges.json per PDF (scripts/ap_extract.py). NTRUHS lists of phases 1-3
+    are cumulative (every candidate holding a seat after the phase): phase 1 -> R1, 2 -> R2, 3 -> MOPUP; STRAY is
+    the phase-3 list plus the stray-phase lists, which print only their new allotments. A list's MBBS rows only:
+    the files carry no BDS seats."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    names: dict[str, Counter] = defaultdict(Counter)
+    seen: set = set()
+    rounds: dict[tuple, list] = defaultdict(list)  # (year, round) -> [(file, rows)]
+    for f in files:
+        rows = [json.loads(x) for x in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8")]
+        for code, heads in json.loads((src / (f["file"][:-4] + ".colleges.json")).read_text()).items():
+            for h, n in heads.items():
+                if h and "NEET" not in h and "RANK" not in h:
+                    names[code][re.sub(rf"^{code} - | - \d - (?:Private|Govt|Minority)$", "", h).strip()] += n
+        rounds[(f["year"], AP_ROUND[f["phase"]])].append((f, rows))
+        if f["phase"] == 3:
+            rounds[(f["year"], "STRAY")].append((f, rows))
+    for (year, rnd), parts in sorted(rounds.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        if rnd == "STRAY" and all(p[0]["phase"] == 3 for p in parts):
+            continue  # no stray list that year
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        done: set = set()
+        for _f, rows in parts:
+            for r in rows:
+                key = (r["college"], r["rank"], r["seat"])
+                if key in done:  # a candidate printed in two lists of the round (the 2026 NRI list and the MQ list)
+                    continue
+                done.add(key)
+                seat = _ap_seat(r["seat"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                seen.add(r["college"])
+                o = groups.setdefault((r["college"], r["course"], *seat), {"open": r["rank"], "close": r["rank"], "n": 0})
+                o["open"], o["close"], o["n"] = min(o["open"], r["rank"]), max(o["close"], r["rank"]), o["n"] + 1
+        rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(_ap_display(c, names), "AP"),
+                     "course_code": crs, "authority_code": "AP_NTRUHS", "quota_code": q, "category_code": cat,
+                     "round": rnd, "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"]}
+                    for (c, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"ap_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows_out)
+        first = parts[0][0]
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 40, "rows": len(rows_out), "years": [year],
+               "source": {"title": f"Dr. NTR UHS Andhra Pradesh MBBS college-wise allotment lists {year}, {rnd} ("
+                                   + ", ".join(p[0]["title"] for p in parts) + ")",
+                          "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+                          "url": first["url"], "reliability": first["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / first["file"]), "data_year": year,
+                          "note": "Copies of the NTRUHS college-wise allotment lists from a Google Drive archive (the "
+                                  "university's heading on every page). Not compared with drntr.uhsap.in. Other "
+                                  "lists in this round: " + ", ".join(p[0]["url"] for p in parts[1:])},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the allotment lists: lowest/highest NEET all-India rank and seats per "
+                        "college / quota / category. Competent authority quota: Andhra University (AU) and Sri "
+                        "Venkateswara University (SVU) local-area seats -> SQ_AU / SQ_SVU, unreserved seats (UR, "
+                        "APUR) -> OPEN_STATE, with OC/BC-A..E/SC (SC-I..III)/ST/EWS, PH -> the _PWD category, "
+                        "local-area minority seats -> MINORITY GEN. Management: B2 (given only to Andhra Pradesh "
+                        "local candidates) -> MGMT_LOCAL, B1 -> MGMT, C (NRI) -> NRI. Left out: women's (F) seats, "
+                        "CAP / NCC / sports / scouts & guides / PMC / Anglo-Indian seats, seats printed as "
+                        "converted (CON), unreserved-minority seats and the management codes the lists do not "
+                        "explain (C-L, CA-SF, CA-NRI) or the APL area code (2024 phase III)."})
+        report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+
+    cols = []
+    for c in sorted(seen):
+        disp = _ap_display(c, names)
+        printed = names[c].most_common(1)[0][0] if names[c] else disp
+        cols.append({"name": disp, "state_code": "AP", "institution_type": "government" if c in AP_GOVT else "private",
+                     "official_code": f"AP-{c}", "alt_names": printed if printed != disp else ""})
+    write_csv(out / "ap_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], f["phase"]))
+    m.put({"file": "ap_colleges.csv", "dataset": "colleges", "order": 28, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Dr. NTR UHS Andhra Pradesh MBBS allotment lists — colleges (code and printed name)",
+                      "publisher": "Dr. N.T.R. University of Health Sciences, Vijayawada",
+                      "url": newest["url"], "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / newest["file"]), "data_year": newest["year"],
+                      "note": "MCC's spelling is used for colleges MCC also lists, with the NTRUHS name as an "
+                              "alternative. Government: the state government medical colleges (marked Govt in the "
+                              "management-quota headings or named Government / listed by MCC); the rest: private."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
+def _ap_display(code: str, names: dict) -> str:
+    return AP_MCC_NAMES.get(code) or (names[code].most_common(1)[0][0] if names[code] else code)
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2427,7 +2579,7 @@ def main(argv: list[str] | None = None) -> int:
           "gj": lambda: convert_gj(a.src, a.out),
           "od": lambda: convert_od(a.src, a.out),
           "cg": lambda: convert_cg(a.src, a.out),
-          "tg": lambda: convert_tg(a.src, a.out)}[a.kind]
+          "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
