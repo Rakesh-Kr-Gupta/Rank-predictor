@@ -474,6 +474,28 @@
       }
     },
     {
+      "file": "od_colleges.csv",
+      "dataset": "colleges",
+      "order": 25,
+      "rows": 19,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG allotment lists 2023-2026 and 2025 round-1 seat matrix — institutes",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1RxhoRBFZk-Pyw9HM1GcqWp6ZOIejKrhJ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "91215908f4d770fa7f9cf0764ffaf8db7ff3c5b56d1aee4007e895228c86f110",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for colleges MCC also lists; the OJEE printed names are kept as alternative names. Type from the GOVT./PVT. grouping of OJEE seat matrix No. OJEE/0390 (2025); Talcher (not in that matrix) stays unverified."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -4042,6 +4064,331 @@
         "aiq_reverted_seat": 670
       },
       "notes": "Aggregated from the provisional selection list: lowest/highest AIR and seats per college / course / seat type. Round 1 lists every allotted seat; later lists print only the candidates in that round (new, upgraded and retained seats), so seats frozen earlier are not counted again. Seat types: OPEN (incl. EMD) -> SQ GEN; SC/ST/OBC/EWS -> SQ central codes; SEBC, VJ-A, NT-B, NT-C, NT-D -> MH_SEBC, MH_VJA, MH_NTB, MH_NTC, MH_NTD; PWD-x PH -> the _PWD category; I.Q. (institutional quota) -> MGMT; OPEN MINO -> MINORITY. Women-only, defence, hilly-area, orphan, border-area, EM/PEM (EMR), institutional-minority, AIQ-reverted and converted ('against' / inter-se) seats are left out. NRI -> NRI."
+    },
+    {
+      "file": "od_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 67,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 1st round provisional allotment, No. OJEE/0363 (29-07-2023)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1trEKU2jcSQyxM3XnMju4YiNHTxQQornZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c0f8caf4e5ccc9a33af2ff2f27298b72daccaaed063c9bb533f696531dd47db6",
+        "data_year": 2023,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2023 provisional revised state merit list for MBBS/BDS (after 3rd round)' (https://drive.google.com/file/d/1NJMRYrpZh9nxNnSQ1riM596bJWZWoq6c/view, sha256 f13be46d27e3e73c910ffbc9987d56331854e1cf6a59dcb87367fecec4b70748), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 257,
+        "green_card_horizontal": 76,
+        "ex_servicemen_horizontal": 44
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 67,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 2nd round provisional allotment, No. OJEE/0433 (28-08-2023)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1eAYkfwocw0JOPP7222TAwqwhEposFkNz/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "57f4598dd3cb14cc6591f42ba2e6184bb6df002095b495c46cf34f1d530a91f9",
+        "data_year": 2023,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2023 provisional revised state merit list for MBBS/BDS (after 3rd round)' (https://drive.google.com/file/d/1NJMRYrpZh9nxNnSQ1riM596bJWZWoq6c/view, sha256 f13be46d27e3e73c910ffbc9987d56331854e1cf6a59dcb87367fecec4b70748), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 258,
+        "green_card_horizontal": 76,
+        "ex_servicemen_horizontal": 44
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 67,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 3rd round provisional allotment, No. OJEE/0473 (15-09-2023)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/14DVi2rq_8ibWjOOWP1JYKYhSo-BDxVdL/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "70dc0bceec138a4b89aaafc4d91843c0b094168d206c95eb827dd524e51f8598",
+        "data_year": 2023,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2023 provisional revised state merit list for MBBS/BDS (after 3rd round)' (https://drive.google.com/file/d/1NJMRYrpZh9nxNnSQ1riM596bJWZWoq6c/view, sha256 f13be46d27e3e73c910ffbc9987d56331854e1cf6a59dcb87367fecec4b70748), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 254,
+        "green_card_horizontal": 76,
+        "ex_servicemen_horizontal": 43
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 82,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 1st round provisional allotment, No. OJEE/0433 (25-08-2024)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1Q2zyQT29GNMs-dxYz8AGRoDfk-3K5U4O/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "739fc3aeb7176b79226d4f31230c22b269b23274b8023dbd5a48aba13c0efa9b",
+        "data_year": 2024,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2024 provisional state merit list for MBBS/BDS (after 2nd round), No. OJEE/0481' (https://drive.google.com/file/d/13y6v9P533PaceQ4etLh29JdfpTTdyCzT/view, sha256 db97d582d3ef1812d921feb4d96b7fb0ba61488cce1f650bd5bbf9859008cd26), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "green_card_horizontal": 88,
+        "ex_servicemen_horizontal": 45,
+        "sgs_govt_school_quota": 264
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 80,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 2nd round provisional allotment, No. OJEE/0511 (24-09-2024)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/12XM6KBcBu3Niyw0xuBx-2-JcZYhcmS0z/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ffd7e5c2e65a64e8e4d6ef1e52f56c2fd427663286cfcce0f99d48fd11784730",
+        "data_year": 2024,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2024 provisional state merit list for MBBS/BDS (after 2nd round), No. OJEE/0481' (https://drive.google.com/file/d/13y6v9P533PaceQ4etLh29JdfpTTdyCzT/view, sha256 db97d582d3ef1812d921feb4d96b7fb0ba61488cce1f650bd5bbf9859008cd26), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "green_card_horizontal": 88,
+        "ex_servicemen_horizontal": 48,
+        "sgs_govt_school_quota": 263
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 79,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — final allotted/reported candidates after 3rd round, No. OJEE/0587 (23-10-2024)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1avtNm1pAWRQKjfh-v-cVdryGZde515-U/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8aae3d60dab8a321a744a195bb06f76d58d6c322532b856a70929b5525b089ce",
+        "data_year": 2024,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2024 provisional state merit list for MBBS/BDS (after 3rd round), No. OJEE/0554' (https://drive.google.com/file/d/1r36Bco7DWCFqQ20GdTakc2lPwtOVqO8y/view, sha256 037e6341360597bc6ffb01200e1d621cc63e36a27fc0b9972c23d1667ce782da), matched on state rank. Rows whose state rank is not in that merit list are left out (2)."
+      },
+      "excluded": {
+        "green_card_horizontal": 88,
+        "ex_servicemen_horizontal": 48,
+        "sgs_govt_school_quota": 259
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 72,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 1st round provisional allotment, No. OJEE/0446(1) (16-08-2025)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1-uLVzMy_F5kS33hkMFJg3fJVcZU2Bub_/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8024a731832b5dbf234f6d277bcd6314730d3646d4e5589aaf1d8ff0d65e7dff",
+        "data_year": 2025,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2025 provisional state merit list for MBBS/BDS (after 2nd phase registration)' (https://drive.google.com/file/d/1ywqUZAx-2Jnn7Fn097-JB-iUyBxo0ItU/view, sha256 a5ef5c4e99ff334c50f441a748ad0f933cebabd2d37397e7603ba09001ccf9b3), matched on state rank. Rows whose state rank is not in that merit list are left out (0)."
+      },
+      "excluded": {
+        "ex_servicemen_horizontal": 48,
+        "sgs_govt_school_quota": 260,
+        "green_card_horizontal": 87
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 78,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 2nd round allotment, No. OJEE/0542(1) (21-09-2025)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1z7Q03XzN15GVmjqCVluNv7wAaPpGyUcD/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9de698110ba0132aee5042022451d9fa65392db090fb892f758d8ea9e8ce2cf7",
+        "data_year": 2025,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2025 provisional state merit list for MBBS/BDS (after 2nd phase registration)' (https://drive.google.com/file/d/1ywqUZAx-2Jnn7Fn097-JB-iUyBxo0ItU/view, sha256 a5ef5c4e99ff334c50f441a748ad0f933cebabd2d37397e7603ba09001ccf9b3), matched on state rank. Rows whose state rank is not in that merit list are left out (1)."
+      },
+      "excluded": {
+        "ex_servicemen_horizontal": 54,
+        "green_card_horizontal": 99,
+        "sgs_govt_school_quota": 290
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 78,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 3rd round provisional allotment, No. OJEE/0635 (28-10-2025)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1-21TZUkm1LEyHhkplDEOiAR-fFVR-S1v/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "937fcf445170db1494f47b9733b01ad82f4751bc270b062a6f0bb521c227409c",
+        "data_year": 2025,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in. This list prints the OJEE state rank only; NEET AIR is taken from the OJEE state merit list 'OJEE 2025 revised state merit list for MBBS/BDS (after stray vacancy round registration)' (https://drive.google.com/file/d/1h9nLllzlwplltnU3Ew3y0JmRKA-jLoHB/view, sha256 e8740b957fe6685e577f9c4c8057783e9da605b7757eb5a2f006029b5f2f4b6b), matched on state rank. Rows whose state rank is not in that merit list are left out (3)."
+      },
+      "excluded": {
+        "ex_servicemen_horizontal": 53,
+        "green_card_horizontal": 99,
+        "sgs_govt_school_quota": 285
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 112,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 1st round provisional allotment, No. OJEE/0441 (24-08-2026)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/10buqfB6U5rGYqAYQPixP0u_bRTlvQNSB/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "acab33405811ecf0f716d477d9a9aaf23f82e8e56c509f53374328008c46f56a",
+        "data_year": 2026,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 290,
+        "green_card_horizontal": 97,
+        "ex_servicemen_horizontal": 56
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 113,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 2nd round provisional allotment, No. OJEE/0487 (12-09-2026)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1KrpJNX76564Ikh4NW9CbtpoN1fcOAQLn/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b5b81492c4955b11a8403aa94e2b3e4b88d33a80ebb515e204e6ecae8b24b691",
+        "data_year": 2026,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 291,
+        "green_card_horizontal": 97,
+        "ex_servicemen_horizontal": 56
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 113,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — 3rd round final allotment, No. OJEE/0583 (10-10-2026)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/11dC0DTZZNLWuqXWZDLTgJM-ltp0bvibk/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a130ac5c9d2790f78a85f6fd9c3a4699bf64769e59fc9ec6247a87e7868bb29a",
+        "data_year": 2026,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in."
+      },
+      "excluded": {
+        "sgs_govt_school_quota": 289,
+        "green_card_horizontal": 96,
+        "ex_servicemen_horizontal": 56
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
+    },
+    {
+      "file": "od_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 37,
+      "rows": 18,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Odisha OJEE NEET-UG MBBS/BDS — stray vacancy upgradation round allotment, No. OJEE/0618 (22-10-2026)",
+        "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+        "url": "https://drive.google.com/file/d/1RxhoRBFZk-Pyw9HM1GcqWp6ZOIejKrhJ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "91215908f4d770fa7f9cf0764ffaf8db7ff3c5b56d1aee4007e895228c86f110",
+        "data_year": 2026,
+        "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries OJEE's heading and notice number. Not compared with ojee.nic.in."
+      },
+      "excluded": {
+        "green_card_horizontal": 4,
+        "sgs_govt_school_quota": 6,
+        "ex_servicemen_horizontal": 1
+      },
+      "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

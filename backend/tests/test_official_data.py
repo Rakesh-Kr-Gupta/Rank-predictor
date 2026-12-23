@@ -315,3 +315,21 @@ def test_gj_seat_types():
     # MCC's spelling for colleges MCC also lists; Daman / Silvassa colleges keep their own UT
     assert conv._gj_display("AMED") == "B.J. MEDICAL COLLEGE, AHMEDABAD"
     assert conv._gj_state("DAMD") == "DH"
+
+
+def test_od_seat_types():
+    s = conv._od_seat
+    assert s("HS", "OPNO") == ("SQ", "GEN")
+    assert s("HS", "EBNO") == ("SQ", "OD_SEBC")
+    assert s("HS", "EWNO") == ("SQ", "EWS")
+    assert s("HS", "SCPH") == ("SQ", "SC_PWD")
+    assert s("NRI", "OPNO") == ("NRI", "GEN")
+    assert s("SGS", "OPNO") == "sgs_govt_school_quota"  # 7% government-school quota is left out
+    assert s("HS", "OPGC") == "green_card_horizontal"
+    assert s("HS", "STEX") == "ex_servicemen_horizontal"
+    assert s("HS", "XXNO") == "unknown_seat_type"
+    # OJEE spelling variants fold onto one college; MCC's spelling is the display name
+    k = conv._OD_KEYS
+    assert k[conv._od_key("DRIEMS Institute of Health Sciences and Hospital, Kairapari")] == ("DRIEMS", "MBBS")
+    assert k[conv._od_key("JKMCH, Jajpur")] == k[conv._od_key("JKMCH, JAJPUR")]
+    assert conv.OD_NAMES["SCB"] == "S.C.B. MEDICAL COLLEGE, CUTTACK"

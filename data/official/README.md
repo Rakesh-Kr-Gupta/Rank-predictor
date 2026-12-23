@@ -43,6 +43,8 @@ Every file here was converted from a published document by `backend/scripts/offi
 | `mh_colleges.csv` | Maharashtra colleges (CET Cell code as `official_code`) | 101 | 2023–2026 | 〃 | **secondary** |
 | `gj_{2023…2026}_{round}_cutoffs.csv` (16 files) | Opening + closing AIR, seats: Gujarat state counselling (ACPUGMEC), MBBS + BDS, government seats (state quota, categories + PwD), municipal-college local seats, management, NRI | 4,420 | 2023–2026 | ACPUGMEC merit-wise allotment lists, rounds 1–3 + stray rounds 4–6 (Drive copies) | **secondary** |
 | `gj_colleges.csv` | Gujarat-counselling colleges (ACPUGMEC code as `official_code`) | 55 | 2023–2026 | 〃 | **secondary** |
+| `od_{2023…2026}_{round}_cutoffs.csv` (13 files) | Opening + closing NEET AIR, seats: Odisha state quota (OJEE), MBBS + BDS, government + private colleges, categories incl. SEBC (2026) + PwD, NRI | 1,026 | 2023–2026 | OJEE allotment lists rounds 1–3 (+ 2026 stray); 2023–2025 AIR joined from the OJEE state merit lists (Drive copies) | **secondary** |
+| `od_colleges.csv` | Odisha-counselling colleges (MCC spelling where MCC lists the college; OJEE printed names as `alt_names`) | 19 | 2023–2026 | 〃 + OJEE 2025 seat matrix (govt / private) | **secondary** |
 
 ### Mapping rules
 - **Haryana**
@@ -95,6 +97,7 @@ Every file here was converted from a published document by `backend/scripts/offi
   - Check: the CET Cell's official 2023 "first & last admitted" table matches the 2023 lists, e.g. GSMC Mumbai OPEN last 3,331, OBC 5,775, SC 3,032–48,493; Grant (JJ) SC last 60,805, OBC 12,460, EWS 10,959; BJMC Pune OPEN 740–7,716. A few closings differ by a few hundred ranks (GSMC EWS 5,683 vs 5,437) because the table counts seats this file leaves out.
   - Completeness: extracted rows equal the rows with a college in each PDF's text (checked on the 2024, 2025 and 2026 Round 2 lists and every stray list). Rows printing "Choice Not Available" hold no seat and are skipped.
   - Not loaded: the 2023 Round 5 stray list (different layout, 1 page), the 2023 cutoff table (used only as the check above), 2017–2022.
+- **Odisha** (`official_data.py od`, rows pre-extracted with `scripts/od_extract.py`; it keeps only NEET AIR, OJEE state rank, candidate category, institute, course, quota and allotted category, never names or application numbers). The 2023–2025 allotment lists print only the OJEE state rank, so NEET AIR comes from the state merit list of the same round, matched on state rank. Each round was checked against the merit list's category column: at most 2 mismatches per list. Unmatched rows are left out and counted in the manifest note (0–3 per list); state ranks printed twice in a merit list are not used. Left out on purpose: SGS (7% government-school quota), green-card (GC) and ex-servicemen (EX) horizontal seats.
 - **Gujarat** (`official_data.py gj`, rows pre-extracted with `scripts/gj_extract.py`, which matches each line from the right and keeps only AIR, seat category, college code, seat quota and round; names, merit numbers and user ids are never written)
   - Source: ACPUGMEC (Gandhinagar) merit-wise allotment lists for NEET-UG MBBS/BDS, 2023–2026: rounds 1–3 and the stray / special-stray rounds 4–6, from a Drive archive. Every page carries ACPUGMEC's heading. The official files are served from medadmgujarat.ncode.in, which the build environment's network does not allow, so the copies are marked secondary and their hashes were not compared.
   - Rounds 1–3 reprint every seat held after the round (retained seats keep their first round), so each of those rounds covers all seats held then. Rounds 4–6 list only new allotments and are merged into `STRAY` (note only, never rated).
@@ -155,7 +158,7 @@ python backend/scripts/official_data.py mcc         --src <folder with selection
 | Missing | Why |
 |---|---|
 | MCC 2017–2018 results, MCC 2019 Round 2 | not published on the MCC archive |
-| UP cutoffs, TN, Karnataka, Kerala and other state quotas; Gujarat 2017–2022 | not yet converted; each state's counselling site |
+| UP cutoffs, TN, Karnataka, Kerala and other state quotas; Gujarat 2017–2022; Odisha 2017–2022 | not yet converted; each state's counselling site |
 | Bihar 2024 on the official site | only Google-Drive copies were available (marked secondary) |
 | Rajasthan 2017–2022; official-site hash check for 2023–2026 | ug.neetrajasthan.com is not reachable from the build environment |
 | NEET 2017–2018 statistics | conducted by CBSE, not NTA |

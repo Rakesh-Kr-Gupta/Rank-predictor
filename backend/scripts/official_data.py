@@ -6,7 +6,7 @@
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
     python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
     python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
-    python scripts/official_data.py mp|rj|up|wb|mh|gj --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
+    python scripts/official_data.py mp|rj|up|wb|mh|gj|od --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -1897,10 +1897,158 @@ def _gj_display(code: str) -> str:
 def _gj_state(code: str) -> str:
     return GJ_STATE.get(code, "GJ")
 
+# --- Odisha (OJEE) ------------------------------------------------------------------------------------------------
+# OJEE prints institutes by abbreviation ("SCB MCH, CUTTACK"). Key: the printed name with spacing/case/'&'-vs-'and'
+# folded (see _od_key). Value: (canonical code, course). Spelling variants seen in 2023-2026 lists map to one code.
+OD_PRINTED = {
+    "SCB MCH, CUTTACK": ("SCB", "MBBS"), "MKCG MCH, BERHAMPUR": ("MKCG", "MBBS"), "VIMSAR, BURLA": ("VIMSAR", "MBBS"),
+    "SLN MCH, KORAPUT": ("SLN", "MBBS"), "PRM MCH, BARIPADA": ("PRM", "MBBS"), "BB MCH, BALANGIR": ("BB", "MBBS"),
+    "FM MCH, BALASORE": ("FM", "MBBS"), "SJMCH, PURI": ("SJ", "MBBS"), "GMCH, KEONJHAR": ("KEONJHAR", "MBBS"),
+    "GMCH, SUNDERGARH": ("SUNDERGARH", "MBBS"), "JKMCH, JAJPUR": ("JAJPUR", "MBBS"),
+    "Government Medical College, Bhawanipatna": ("BHAWANIPATNA", "MBBS"),
+    "Government Medical College Bhawanipatna": ("BHAWANIPATNA", "MBBS"),
+    "PABITRA MOHAN PRADHAN MEDICAL COLLEGE, TALCHER": ("TALCHER", "MBBS"),
+    "GOVERNMENT MEDICAL COLLEGE , PHULBANI, KANDHAMAL": ("PHULBANI", "MBBS"),
+    "HITECH MCH, BHUBANESWAR": ("HITECH_BBSR", "MBBS"), "HITECH MCH, ROURKELA": ("HITECH_RKL", "MBBS"),
+    "DRIEMS Institute of Health Sciences & Hospital, Hairapari": ("DRIEMS", "MBBS"),
+    "DRIEMS Institute of Health Sciences and Hospital, Hairapari": ("DRIEMS", "MBBS"),
+    "DRIEMS Institute of Health Sciences and Hospital, Kairapari": ("DRIEMS", "MBBS"),
+    "SCB DENTAL COLLEGE, CUTTACK": ("SCB_DENTAL", "BDS"), "HITECH DENTAL COLLEGE, BHUBANESWAR": ("HITECH_DENTAL", "BDS"),
+}
+# Display name: MCC's spelling where MCC also lists the college (so AIQ and state quota land on one college),
+# otherwise OJEE's printed name with "MCH" written out.
+OD_NAMES = {
+    "SCB": "S.C.B. MEDICAL COLLEGE, CUTTACK", "MKCG": "MAHARAJA K.C. GAJAPATI M.C.",
+    "VIMSAR": "V.S.S. MEDICAL COLLEGE, BURLA", "SLN": "Saheed Laxman Nayak Med. College and Hos., Koraput",
+    "PRM": "Pt. Raghunath Murmu Med. College, Baripada", "BB": "Bhima Bhoi Medical College and Hospital",
+    "FM": "Government of Medical College and Hospital, Balasore", "SJ": "Sri Jagannath Medical College & Hospital, Puri",
+    "KEONJHAR": "Government Medical College and Hospital, Keonjhar", "SUNDERGARH": "Government Medical College, Sundargarh",
+    "JAJPUR": "Government Medical College and Hospital, Jajpur, Odisha (Renamed as Jajati Keshari Medical College and "
+              "Hospital, Jajpur)",
+    "BHAWANIPATNA": "Saheed Rendo Majhi Medical College & Hospital, Bhawanipatna, Kalahandi",
+    "TALCHER": "PABITRA MOHAN PRADHAN MEDICAL COLLEGE & HOSPITAL", "SCB_DENTAL": "S.C.B. MEDICAL COLL(DENTAL)",
+    "PHULBANI": "Government Medical College, Phulbani, Kandhamal",
+    "HITECH_BBSR": "Hi-Tech Medical College & Hospital, Bhubaneswar",
+    "HITECH_RKL": "Hi-Tech Medical College & Hospital, Rourkela",
+    "HITECH_DENTAL": "Hi-Tech Dental College, Bhubaneswar",
+    "DRIEMS": "DRIEMS Institute of Health Sciences & Hospital",
+}
+# OJEE 2025 round-1 seat matrix (No. OJEE/0390) groups colleges under "GOVT." and "PVT." totals. Talcher and
+# Phulbani are not in that matrix; Phulbani's printed name says Government, Talcher stays unverified.
+OD_GOVT = {"SCB", "MKCG", "FM", "SJ", "BB", "KEONJHAR", "SUNDERGARH", "BHAWANIPATNA", "JAJPUR", "VIMSAR", "PRM", "SLN",
+           "SCB_DENTAL", "PHULBANI"}
+OD_PRIVATE = {"HITECH_BBSR", "HITECH_RKL", "DRIEMS", "HITECH_DENTAL"}
+OD_CATEGORY = {"OP": "GEN", "SC": "SC", "ST": "ST", "EW": "EWS", "EB": "OD_SEBC"}
+OD_ROUND = {"R1": "R1", "R2": "R2", "R3": "R3", "STRAY": "STRAY"}
+
+
+def _od_key(name: str) -> str:
+    return re.sub(r"[^a-z]", "", name.lower().replace("&", "and"))
+
+
+_OD_KEYS = {_od_key(k): v for k, v in OD_PRINTED.items()}
+
+
+def _od_seat(quota: str, seat: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) for an OJEE allotted category (OPNO, SCPH, ...), or the reason it is left out."""
+    base, sub = seat[:2], seat[2:]
+    if quota == "SGS":
+        return "sgs_govt_school_quota"
+    if base not in OD_CATEGORY or sub not in ("NO", "PH", "GC", "EX"):
+        return "unknown_seat_type"
+    if sub == "GC":
+        return "green_card_horizontal"
+    if sub == "EX":
+        return "ex_servicemen_horizontal"
+    if quota == "NRI":
+        return ("NRI", "GEN") if seat == "OPNO" else "unknown_seat_type"
+    return "SQ", OD_CATEGORY[base] + ("_PWD" if sub == "PH" else "")
+
+
+def convert_od(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, round, title, url, reliability, merit_list?}]}), the PDFs and
+    one <file>.jsonl per allotment PDF (scripts/od_extract.py, AIR already joined from the state merit list for
+    2023-2025). Every round-1/2/3 list reprints all seats held after that round; the 2026 stray list holds only the
+    seats filled in that round."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    seen: set = set()
+    for f in sorted(files, key=lambda f: (f["year"], ROUND_ORDER[OD_ROUND[f["round"]]])):
+        year, rnd = f["year"], OD_ROUND[f["round"]]
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for line in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8"):
+            r = json.loads(line)
+            inst = _OD_KEYS.get(_od_key(r["institute"]))
+            if inst is None or inst[1] != r["course"]:
+                excluded["unknown_institute"] += 1
+                continue
+            seat = _od_seat(r["quota"], r["seat"])
+            if isinstance(seat, str):
+                excluded[seat] += 1
+                continue
+            seen.add(inst[0])
+            o = groups.setdefault((*inst, *seat), {"open": r["air"], "close": r["air"], "seats": 0})
+            o["open"], o["close"], o["seats"] = min(o["open"], r["air"]), max(o["close"], r["air"]), o["seats"] + 1
+        rows = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(OD_NAMES[code], "OD"),
+                 "course_code": crs, "authority_code": "OD_OJEE", "quota_code": q, "category_code": cat,
+                 "round": rnd, "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["seats"]}
+                for (code, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"od_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows)
+        merit = f.get("merit_list")
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 37, "rows": len(rows), "years": [year],
+               "source": {"title": f"Odisha OJEE NEET-UG MBBS/BDS — {f['title']}"[:480],
+                          "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+                          "url": f["url"], "reliability": f["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / f["file"]), "data_year": year,
+                          "note": "Copy of OJEE's allotment list from a Google Drive archive; every page carries "
+                                  "OJEE's heading and notice number. Not compared with ojee.nic.in."
+                                  + (f" This list prints the OJEE state rank only; NEET AIR is taken from the OJEE "
+                                     f"state merit list '{merit['title']}' ({merit['url']}, sha256 "
+                                     f"{sha256_of(src / merit['file'])}), matched on state rank. Rows whose state "
+                                     f"rank is not in that merit list are left out ({f.get('unmatched', 0)})."
+                                     if merit else "")},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the allotment list: lowest/highest NEET AIR and seats per college / course / "
+                        "seat type. HS (home state, 85% state quota) OPNO/SCNO/STNO/EWNO/EBNO -> SQ GEN/SC/ST/EWS/"
+                        "OD_SEBC, xxPH -> the _PWD category, NRI OPNO -> NRI GEN. Left out: SGS (7% government-school "
+                        "students' quota), GC (green card) and EX (ex-servicemen) horizontal seats."})
+        report[name_out] = {"rows": len(rows), "excluded": dict(excluded)}
+
+    def itype(code: str) -> str:
+        if code in OD_GOVT:
+            return "government"
+        if code in OD_PRIVATE:
+            return "private"
+        return institution_type_from_name(OD_NAMES[code])
+
+    codes = sorted(seen)
+    printed = defaultdict(list)
+    for k, v in OD_PRINTED.items():
+        printed[v[0]].append(k)
+    cols = [{"name": OD_NAMES[c], "state_code": "OD", "institution_type": itype(c), "official_code": f"OD-{c}",
+             "alt_names": "|".join(printed[c])} for c in codes]
+    write_csv(out / "od_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], ROUND_ORDER[OD_ROUND[f["round"]]]))
+    m.put({"file": "od_colleges.csv", "dataset": "colleges", "order": 25, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "Odisha OJEE NEET-UG allotment lists 2023-2026 and 2025 round-1 seat matrix — institutes",
+                      "publisher": "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar",
+                      "url": newest["url"], "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / newest["file"]), "data_year": newest["year"],
+                      "note": "MCC's spelling is used for colleges MCC also lists; the OJEE printed names are kept as "
+                              "alternative names. Type from the GOVT./PVT. grouping of OJEE seat matrix "
+                              "No. OJEE/0390 (2025); Talcher (not in that matrix) stays unverified."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -1914,7 +2062,8 @@ def main(argv: list[str] | None = None) -> int:
           "up": lambda: convert_up(a.src, a.out),
           "wb": lambda: convert_wb(a.src, a.out),
           "mh": lambda: convert_mh(a.src, a.out),
-          "gj": lambda: convert_gj(a.src, a.out)}[a.kind]
+          "gj": lambda: convert_gj(a.src, a.out),
+          "od": lambda: convert_od(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
