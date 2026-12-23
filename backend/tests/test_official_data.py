@@ -358,3 +358,24 @@ def test_cg_seat_types_and_institutes():
     assert ci(["Government MBBS & Dental BDS College,Raipur"], "BDS") == "GDC_RAIPUR"
     assert ci(["Jawahar ... Shankaracharya"], "MBBS") is None  # two names in one window: not guessed
     assert conv._cg_display("JNM") == "Pt. J N M MEDICAL COLLEGE, RAIPUR"
+
+
+def test_tg_seat_types():
+    s = conv._tg_seat
+    assert s("OPEN-GEN") == ("SQ", "GEN")
+    assert s("BCB-GEN-MRC") == ("SQ", "TS_BCB")  # meritorious reserved candidate still holds a BC-B seat
+    assert s("SC2-GEN") == ("SQ", "TS_SC2")
+    assert s("SC-GEN") == ("SQ", "SC")  # before the 2025 SC sub-classification
+    assert s("ST-GEN-PHO") == ("SQ", "ST_PWD")
+    assert s("MIN-GEN-MSM") == ("MINORITY", "GEN")
+    assert s("OPEN-FEM") == "female_horizontal"
+    assert s("OPEN-GEN-CAP") == "cap_horizontal"
+    assert s("CTB-LOC-OPEN-GEN") == ("MGMT_LOCAL", "GEN")
+    assert s("CTB-UNR-OPEN-GEN") == ("MGMT", "GEN")
+    assert s("NRI-UNR-OPEN-GEN") == ("NRI", "GEN")
+    assert s("CTB-LOC-MIN-GEN-MSM") == ("MINORITY", "GEN")
+    assert s("NRI-UNR-MIN-GEN-MSM") == "nri_minority_seat"
+    assert s("REG-LOC-BCD-GEN") == ("SQ", "TS_BCD")  # 2023 local seat
+    assert s("REG-UNR-OPEN-GEN") == ("OPEN_STATE", "GEN")  # 2023 15% unreserved seat
+    assert s("REG-AU-OPEN-GEN") == "regional_local_area_seat"
+    assert s("MIN-GEN") == "unknown_seat_type"  # a minority seat must carry the MSM flag

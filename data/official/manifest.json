@@ -517,6 +517,28 @@
       }
     },
     {
+      "file": "tg_colleges.csv",
+      "dataset": "colleges",
+      "order": 27,
+      "rows": 75,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS allotment lists — colleges (code and printed name)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1k7fMiojMyjSx8nVHiz1iCrvrGL9x00gi/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "fb69508754cc6d228280a71181e7405c6e825c86cde7a87a13e8300fc6606473",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for colleges MCC also lists, with the KNRUHS name as an alternative. Government: the state government medical/dental colleges (GMC, Osmania, Gandhi, Kakatiya, RIMS Adilabad, Singareni IMS = GMC Ramagundam); ESIC Sanathnagar: esic; the rest (societies, trusts, minority colleges): private."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -4706,6 +4728,479 @@
       },
       "excluded": {},
       "notes": "Aggregated from the allotment list (seats allotted in this round only (fresh allotments and upgrades; seats retained from an earlier round are not counted again)): lowest/highest NEET AIR and seats per college / course / seat type. GQ (government quota) UR/OBC/SC/ST/EWS-NC -> SQ GEN/OBC/SC/ST/EWS, xx-PH -> the _PWD category; Mgmt -> MGMT with its printed category (management seats converted from another quota included); NRI and Jain-minority UR-NC -> NRI / MINORITY. Left out: female (xx-F), ex-servicemen (EX) and freedom-fighter (FF) horizontal seats and Special ST (SST) seats."
+    },
+    {
+      "file": "tg_2023_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 711,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2023, MOPUP (4 lists: KNRUHS 2023 BDS CQ phase 3 allotment list, KNRUHS 2023 BDS MQ phase 3 allotment list, KNRUHS 2023 MBBS CQ phase 3 allotment list, KNRUHS 2023 MBBS MQ phase 3 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1t8d5ff7VNTY5XuDsncNZh2b1nuL-Ct00/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8ef7c6d73141c5f3f359ed516b1d3b1d24a5e375a7f60f4ea5c9d1b6c1eac3d2",
+        "data_year": 2023,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1FViXqliaDP_1GaIQS2P4otlO9ff8ft5A/view, https://drive.google.com/file/d/1L3ia07YSqhPchJVt1V_feNuBYqvaPk3B/view, https://drive.google.com/file/d/1Vr9zAqjyUa0Xu0fGx-QwrVhmLItBA8-g/view"
+      },
+      "excluded": {
+        "female_horizontal": 2360,
+        "regional_local_area_seat": 73,
+        "cap_horizontal": 31,
+        "army_wards_seat": 43,
+        "ncc_pmc_candidate": 15,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 33,
+        "nri_minority_seat": 54
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 710,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2023, R1 (3 lists: KNRUHS 2023 BDS CQ phase 1 allotment list, KNRUHS 2023 MBBS CQ phase 1 allotment list, KNRUHS 2023 MQ phase 1 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/14wM8Di14_6YTq1XU84r64OmDFQyQ8kyx/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4f4b21eae5b8e5b6c2020aa3283c23a4d48a8fb67e2b31cac8227742ca4297e4",
+        "data_year": 2023,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1uj-1fQPJUgdOlL1rA-4F8pXqd_rJM4PY/view, https://drive.google.com/file/d/1RHUjmrMY87fU1_cji5m-Yy9XhixrnPnw/view"
+      },
+      "excluded": {
+        "female_horizontal": 1917,
+        "regional_local_area_seat": 72,
+        "ncc_pmc_candidate": 12,
+        "cap_horizontal": 26,
+        "army_wards_seat": 43,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 33,
+        "nri_minority_seat": 45
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 713,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2023, R2 (4 lists: KNRUHS 2023 BDS CQ phase 2 allotment list, KNRUHS 2023 BDS MQ phase 2 allotment list, KNRUHS 2023 MBBS CQ phase 2 allotment list, KNRUHS 2023 MBBS MQ phase 2 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1hfYpV6Nz4m5zoWEu3lW_NdkVjP87HlCV/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "152742294ab566dc014935f029cf90cf84593d35fb5b1a790c9a318230729213",
+        "data_year": 2023,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1Q0ui3yL5Dw8wEdWJFZsNEcq1cg_Uzni6/view, https://drive.google.com/file/d/1sYfOu7bqEhTgsgOyb6WJy0BU-O1lTEzw/view, https://drive.google.com/file/d/1QseZW8vHKIIW584bc1luG76lw0Yh8cwg/view"
+      },
+      "excluded": {
+        "female_horizontal": 2349,
+        "regional_local_area_seat": 73,
+        "cap_horizontal": 31,
+        "army_wards_seat": 43,
+        "ncc_pmc_candidate": 15,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 32,
+        "nri_minority_seat": 52
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 709,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2023, STRAY (6 lists: KNRUHS 2023 BDS CQ phase 7 allotment list, KNRUHS 2023 BDS MQ phase 3 allotment list, KNRUHS 2023 BDS MQ phase 4 allotment list, KNRUHS 2023 MBBS CQ phase 4 allotment list, KNRUHS 2023 MBBS MQ phase 3 allotment list, KNRUHS 2023 MBBS MQ phase 5 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1tqzpZ8FPtK2A6n0n6cV2KrpUPVtr0qI_/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1435ea0a501d5dc8efd283239c2a99cb55f74abe0c861c94ee3cc31f18908d3f",
+        "data_year": 2023,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1QWYzqfWtcSzkOKosRO3haYc9dy2OFleg/view, https://drive.google.com/file/d/1L3ia07YSqhPchJVt1V_feNuBYqvaPk3B/view, https://drive.google.com/file/d/1Vr9zAqjyUa0Xu0fGx-QwrVhmLItBA8-g/view, https://drive.google.com/file/d/15s2ibaUiPxGYJB1lWfygd_RcPMuJLqSa/view, https://drive.google.com/file/d/1oYxcchlZEt-_ZrfsbGOCDttwGAkzEv3X/view"
+      },
+      "excluded": {
+        "female_horizontal": 2545,
+        "regional_local_area_seat": 73,
+        "cap_horizontal": 31,
+        "army_wards_seat": 81,
+        "ncc_pmc_candidate": 17,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 51,
+        "nri_minority_seat": 113
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2024_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 654,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2024, MOPUP (4 lists: KNRUHS 2024 BDS CQ phase 3 allotment list, KNRUHS 2024 BDS MQ phase 3 allotment list, KNRUHS 2024 MBBS CQ phase 3 allotment list, KNRUHS 2024 MBBS MQ phase 3 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1hPNK9EaSqRhpVtuJyxBCvhzSK8TG-5f4/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "aedc917b0475922a902d9378f3841f998303eb390f0d32eabce7cca53d8e1cdc",
+        "data_year": 2024,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1S0DGY3dVbuDoY0LVCwRxm6PEDAaygl6V/view, https://drive.google.com/file/d/1O_qXJV36yLPFPFAGDrZ-NGeazIqEN4JR/view, https://drive.google.com/file/d/1DmPMXu0ZIQ4mwLqBTa4NkEf31UpLhKqf/view"
+      },
+      "excluded": {
+        "female_horizontal": 2182,
+        "cap_horizontal": 38,
+        "army_wards_seat": 45,
+        "ncc_pmc_candidate": 18,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 626,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2024, R1 (3 lists: KNRUHS 2024 BDS CQ phase 1 allotment list, KNRUHS 2024 MBBS CQ phase 1 allotment list, KNRUHS 2024 MQ phase 1 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1E9klWeQw9U1RGEAOYSAmPLLxs0z6otWb/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9bbd52b4239e07568884fa0ce350533ab8fcf2bc708d388ebd7f1f4ec45cc08f",
+        "data_year": 2024,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1GKSHV97KvisnQw5r5dhoW7eZ8LDm31vc/view, https://drive.google.com/file/d/1Em-Qx8p-qdKGjkFqz9P1VcfY2plwmX0U/view"
+      },
+      "excluded": {
+        "female_horizontal": 1676,
+        "cap_horizontal": 29,
+        "army_wards_seat": 46,
+        "ncc_pmc_candidate": 13,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 59
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 643,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2024, R2 (4 lists: KNRUHS 2024 BDS CQ phase 2 allotment list, KNRUHS 2024 BDS MQ phase 2 allotment list, KNRUHS 2024 MBBS CQ phase 2 allotment list, KNRUHS 2024 MBBS MQ phase 2 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1OU5DcPinJJa3cO8kGqZqRA2EWloKR9sh/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "dc152247d5c96520052855e3a0eec0161ac9b4a4d4e7127cc1f7142ab79df7f6",
+        "data_year": 2024,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1pqbrXbLoD4y1FahxmqzcTr3n8dT4LQPi/view, https://drive.google.com/file/d/1CvsOVTP5XMyDrcHZ2VgE-rivgzZ602MR/view, https://drive.google.com/file/d/1Rp6nEwofvp_Gdqc6JUk9hA-t-VbUJYix/view"
+      },
+      "excluded": {
+        "female_horizontal": 2155,
+        "cap_horizontal": 37,
+        "army_wards_seat": 47,
+        "ncc_pmc_candidate": 18,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 654,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2024, STRAY (7 lists: KNRUHS 2024 BDS CQ phase 4 allotment list, KNRUHS 2024 BDS MQ phase 4 allotment list, KNRUHS 2024 MBBS CQ phase 3 allotment list, KNRUHS 2024 MBBS CQ phase 4 allotment list, KNRUHS 2024 MBBS MQ phase 4 allotment list, KNRUHS 2024 MBBS MQ phase 5 allotment list, KNRUHS 2024 MBBS MQ phase 6 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/14oWiQifm5M4dNClng4t8cLU2i-88Mtmd/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9697823df77e3efb61a647984182877ba335a780333d27fb1ffdd086b4fb36cf",
+        "data_year": 2024,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1S0DGY3dVbuDoY0LVCwRxm6PEDAaygl6V/view, https://drive.google.com/file/d/12--n99vZbtef0c7etHSf5-VQthpQ4ldR/view, https://drive.google.com/file/d/1F2LUiN6qcna0J7dYjXF_hPJ3FZ0uVv33/view, https://drive.google.com/file/d/15R0UOWywqLcK7XFMBd67Crs4DtFmWfRa/view, https://drive.google.com/file/d/1SZa0oFe1jesUZszzA0Oq18eYIhWCnTLl/view, https://drive.google.com/file/d/1CrlI0YNTo0fLOXapyuMiLZ_xEEYQmweS/view"
+      },
+      "excluded": {
+        "female_horizontal": 2183,
+        "cap_horizontal": 38,
+        "army_wards_seat": 46,
+        "ncc_pmc_candidate": 18,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2025_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 771,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2025, MOPUP (3 lists: KNRUHS 2025 BDS CQ phase 3 allotment list, KNRUHS 2025 MBBS CQ phase 3 allotment list, KNRUHS 2025 MQ phase 3 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1fmmPE_lPYILpMNWtTxq1JmAUbIIPtNrW/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "98b3158f657b42760eb86f0f88d04150e0d5148f58b545447f9092bf28d4e5ec",
+        "data_year": 2025,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1mH76sLBnjdU4q1IHsAzLacCyRmx6NG-P/view, https://drive.google.com/file/d/173qbIb6nAqQVfabGoyHBbGHn7jKd5hgb/view"
+      },
+      "excluded": {
+        "female_horizontal": 2254,
+        "cap_horizontal": 36,
+        "army_wards_seat": 55,
+        "ncc_pmc_candidate": 23,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 729,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2025, R1 (3 lists: KNRUHS 2025 BDS CQ phase 1 allotment list, KNRUHS 2025 MBBS CQ phase 1 allotment list, KNRUHS 2025 MQ phase 1 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1JOi6XsKdZull8vL3UHW6Ho0d-CYtc7u6/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b01b379919ba77b6b5f53da0690b4eb410e60554b030b6b4823d95521929552d",
+        "data_year": 2025,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1VBnNETn7vAQaV3h3mvQUirZEBhatWka6/view, https://drive.google.com/file/d/1oE9Qp7glWOmeE4eE6ljhH3iFhyYwVUvH/view"
+      },
+      "excluded": {
+        "female_horizontal": 1652,
+        "cap_horizontal": 28,
+        "army_wards_seat": 59,
+        "ncc_pmc_candidate": 18,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 760,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2025, R2 (3 lists: KNRUHS 2025 BDS CQ phase 2 allotment list, KNRUHS 2025 MBBS CQ phase 2 allotment list, KNRUHS 2025 MQ phase 2 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1K5wz9PS-1ARkiB02Fz_UEIrPJYROuUFz/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4c7812cf44bfba03c5811623ecbb68b6170c540688cd0c691d02707e6f6ca764",
+        "data_year": 2025,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1XP4WMpCKo7Mf4TTwVWB3OieMkjarbTdl/view, https://drive.google.com/file/d/1oQTA_Qv_pv9CFtczzkPNGF0YYglFJTlI/view"
+      },
+      "excluded": {
+        "female_horizontal": 2191,
+        "cap_horizontal": 34,
+        "army_wards_seat": 54,
+        "ncc_pmc_candidate": 23,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 771,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2025, STRAY (7 lists: KNRUHS 2025 BDS CQ phase 3 allotment list, KNRUHS 2025 BDS CQ phase 4 allotment list, KNRUHS 2025 BDS CQ phase 5 allotment list, KNRUHS 2025 MBBS CQ phase 3 allotment list, KNRUHS 2025 MBBS CQ phase 4 allotment list, KNRUHS 2025 MQ phase 4 allotment list, KNRUHS 2025 MQ phase 5 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1fmmPE_lPYILpMNWtTxq1JmAUbIIPtNrW/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "98b3158f657b42760eb86f0f88d04150e0d5148f58b545447f9092bf28d4e5ec",
+        "data_year": 2025,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1EG3OTadEetMQNEq32x19rHR6X24wTOpR/view, https://drive.google.com/file/d/1dmi04L3q0GKfQ6JZO1-Vrch8lbEXPyBx/view, https://drive.google.com/file/d/1mH76sLBnjdU4q1IHsAzLacCyRmx6NG-P/view, https://drive.google.com/file/d/1f-dG4NwQvm1O1HQ-JlwFPED56YSURrzS/view, https://drive.google.com/file/d/1DfMVwyLlkAbuE-AXO-6jWxM0MS5pkNEU/view, https://drive.google.com/file/d/1fMXA8OfSVAXgt2UqFjCJVyO3xEsWYxKf/view"
+      },
+      "excluded": {
+        "female_horizontal": 2267,
+        "cap_horizontal": 36,
+        "army_wards_seat": 57,
+        "ncc_pmc_candidate": 23,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 18,
+        "nri_minority_seat": 69
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2026_mopup_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 783,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2026, MOPUP (3 lists: KNRUHS 2026 BDS CQ phase 3 allotment list, KNRUHS 2026 MBBS CQ phase 3 allotment list, KNRUHS 2026 MQ phase 3 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1naH1CVkruWcSdIM-jwX-hSTXrqLZDv4W/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "ba061cf5694500d5b24470f8dab7c2efd249a5a8d205ef32d84b3bfdfc3c5928",
+        "data_year": 2026,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1x_JHBBAG3I7Hbz9aUuB0x2l65pDk0LBv/view, https://drive.google.com/file/d/1J-PrzD1YYINIb0Q2W1Um4FJybs7vV8Lv/view"
+      },
+      "excluded": {
+        "female_horizontal": 2550,
+        "cap_horizontal": 40,
+        "ang_horizontal": 1,
+        "army_wards_seat": 60,
+        "ncc_pmc_candidate": 25,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 21,
+        "nri_minority_seat": 70
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 776,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2026, R1 (3 lists: KNRUHS 2026 BDS CQ phase 1 allotment list, KNRUHS 2026 MBBS CQ phase 1 allotment list, KNRUHS 2026 MQ phase 1 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1bGPrRZk8UQj5ovMM2Q_F92gWVSWG0BFT/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d217312d1d2b01fe02390a8b7eaff6aaf23149c2ed9b57cba548f7893ba6918a",
+        "data_year": 2026,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1FSY7D1gCl0JDhCWBelKigwnzRI-hx5YO/view, https://drive.google.com/file/d/1FOhm5n9zvI_Zjz_QQ-ojjmR0PWMAm7hS/view"
+      },
+      "excluded": {
+        "female_horizontal": 1921,
+        "cap_horizontal": 34,
+        "ang_horizontal": 1,
+        "army_wards_seat": 58,
+        "ncc_pmc_candidate": 18,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 21,
+        "nri_minority_seat": 72
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 778,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2026, R2 (3 lists: KNRUHS 2026 BDS CQ phase 2 allotment list, KNRUHS 2026 MBBS CQ phase 2 allotment list, KNRUHS 2026 MQ phase 2 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/109_XBHHLvGPnedOHA75kXP6fDMPrk3gZ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "808771e9c14c05b409d2d6100de10d869b9fda358ecf5642081e07ae547c3ce3",
+        "data_year": 2026,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1MvvdQ5U5Ulxjnk9Q7OpGIlajaOmtioO0/view, https://drive.google.com/file/d/1BEWfq2L17JWBEjwncCLd1gxTYkS2Baf9/view"
+      },
+      "excluded": {
+        "female_horizontal": 2437,
+        "cap_horizontal": 40,
+        "ang_horizontal": 1,
+        "army_wards_seat": 59,
+        "ncc_pmc_candidate": 25,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 21,
+        "nri_minority_seat": 72
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
+    },
+    {
+      "file": "tg_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 39,
+      "rows": 784,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "KNRUHS Telangana MBBS/BDS college-wise allotment lists 2026, STRAY (3 lists: KNRUHS 2026 BDS CQ phase 6 allotment list, KNRUHS 2026 MBBS CQ phase 4 allotment list, KNRUHS 2026 MQ phase 5 allotment list)",
+        "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+        "url": "https://drive.google.com/file/d/1k7fMiojMyjSx8nVHiz1iCrvrGL9x00gi/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "fb69508754cc6d228280a71181e7405c6e825c86cde7a87a13e8300fc6606473",
+        "data_year": 2026,
+        "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the university's heading on every page). Not compared with knruhs.telangana.gov.in. Other lists in this round: https://drive.google.com/file/d/1FQHZp7fXLh2396RAoKvFw-Df4fWdWH6M/view, https://drive.google.com/file/d/1EFy0Xbg7gEvfPUzEGYjLlo-q4BsSfdVG/view"
+      },
+      "excluded": {
+        "female_horizontal": 2557,
+        "cap_horizontal": 40,
+        "ang_horizontal": 1,
+        "army_wards_seat": 57,
+        "ncc_pmc_candidate": 25,
+        "scl_horizontal": 6,
+        "minority_unreserved_seat": 21,
+        "nri_minority_seat": 83,
+        "unknown_seat_type": 1
+      },
+      "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from 2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's (FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and the Army College of Dental Sciences (wards of army personnel)."
     },
     {
       "file": "hr_2023_pdf_marks_rank.csv",

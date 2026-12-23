@@ -6,7 +6,7 @@
     python scripts/official_data.py bihar    --src <Bihar UGMAC admitted list .docx>    --out ../data/official
     python scripts/official_data.py bihar-oc --src <dir: UGMAC opening/closing PDFs + sources.json> --out ../data/official
     python scripts/official_data.py mcc      --src <dir: MCC result PDFs, their .jsonl extracts + selection.json> --out ../data/official
-    python scripts/official_data.py mp|rj|up|wb|mh|gj|od|cg --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
+    python scripts/official_data.py mp|rj|up|wb|mh|gj|od|cg|tg --src <dir: state PDFs, their .jsonl extracts + sources.json> --out ../data/official
 
 Rules (same as the platform's data policy):
   * Nothing is estimated or filled in. A value that is not printed in the source is left empty.
@@ -2230,10 +2230,187 @@ def convert_cg(src: Path, out: Path) -> dict:
     report["colleges"] = len(cols)
     return report
 
+# ---- Telangana (KNRUHS) ---------------------------------------------------------------------------------------
+# KNRUHS college code -> MCC's spelling, for the colleges MCC also lists (AIQ seats), so both quotas share a row.
+TG_MCC_NAMES = {
+    "OMCH": "Osmania Medical College Koti", "GAND": "Gandhi Medical College Musheerabad Secunderabad",
+    "KKTI": "Kakatiya Medical College Warangal", "RADL": "Rajiv Gandhi Institute Medical Sce of Adilabad",
+    "GVNZ": "Government Medical College Khaleelwadi", "GMCM": "Government Medical College, Mahabubangar",
+    "ESIM": "ESIC Medical College, Hyderbad", "SGMC": "Government Medical College Siddipet",
+    "GMSR": "Government Medical College Suryapet", "GMNL": "Govt Medical College Nalgonda",
+    "GMBK": "Government Medical College, Bhadradri, Kothagudem", "GMHB": "Government Medical College, Mahabubabad",
+    "SIMS": "Government Medical College, Ramagundam", "GWNP": "GOVT MEDICAL COLLEGE, WANAPARTHY",
+    "GNGK": "Government Medical College, Nagarkurnool", "GSGR": "GOVERNMENT MEDICAL COLLEGE, SANGAREDDY",
+    "GJTL": "Government Medical College, Jagtial", "GMCL": "Government Medical College, Mancherial",
+    "GJGN": "GMC Jangaon", "GJBP": "Govt. Medical College Jayashankar Bhupalpally", "GKMR": "GMC Kamareddy",
+    "GKRM": "GOVERNMENT MEDICAL COLLEGE Karimnagar Telangana", "GKHM": "Government Medical College, Khammam",
+    "GASF": "Govt. Medical College, Kumuram Bheem Asifabad", "GNRM": "Government Medical College Nirmal",
+    "GSRC": "Govt. Medical College Rajanna Sircilla", "GVKB": "Govt Medical College Vikarabad",
+    "GNRS": "Government Medical College Narsampet, Telangana", "GMUL": "Govt Medical College, Mulugu, Telangana",
+    "GNRN": "Government Medical College, Narayanpet, Telangana", "GGWL": "Govt Medical College, Jogulamba, Gadwal",
+    "GMHR": "Government Medical College, Maheshwaram", "GMDK": "GOVERNMENT MEDICAL COLLEGE, MEDAK",
+    "GQTB": "Government Medical College, Quthbullapur", "GYDT": "Government Medical College, Yadadri",
+    "GKDL": "GOVERNMENT MEDICAL COLLEGE, KODANGAL", "GDHD": "Government Dental College Hyderabad",
+}
+TG_GOVT = set(TG_MCC_NAMES) - {"ESIM"}
+TG_CATEGORY = {"OPEN": "GEN", "BCA": "TS_BCA", "BCB": "TS_BCB", "BCC": "TS_BCC", "BCD": "TS_BCD", "BCE": "TS_BCE",
+               "SC": "SC", "SC1": "TS_SC1", "SC2": "TS_SC2", "SC3": "TS_SC3", "ST": "ST", "EWS": "EWS"}
+TG_ROUND = {1: "R1", 2: "R2", 3: "MOPUP"}
+
+
+def _tg_seat(seat: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) for a KNRUHS "Adm Details" seat without its phase tag, or why it is left out.
+    CQ seats: CAT-GENDER[-flags] (OPEN-GEN, BCB-GEN-MRC, MIN-GEN-MSM, ST-GEN-PHO). Management seats:
+    CTB|NRI-LOC|UNR-CAT-GENDER[-flags] (CTB-LOC-OPEN-GEN). MRC marks a meritorious reserved-category candidate on
+    a seat of that category, so the seat is still the category's."""
+    t = seat.split("-")
+    kind, area = ("CQ", None) if t[0] not in ("CTB", "NRI", "REG") else (t[0], t[1])
+    rest = t if kind == "CQ" else t[2:]
+    if kind == "REG":  # 2023 competent-authority seats: REG-LOC (Telangana local) or REG-UNR (15% unreserved)
+        if area not in ("LOC", "UNR"):
+            return "regional_local_area_seat"  # AU / OU / SVU area seats under the old local-area rules
+        kind = "CQ"
+    if len(rest) < 2:
+        return "unknown_seat_type"
+    cat, gender, flags = rest[0], rest[1], set(rest[2:]) - {"MRC"}
+    if gender == "FEM":
+        return "female_horizontal"
+    if gender != "GEN":
+        return "unknown_seat_type"
+    minority = "MSM" in flags
+    flags.discard("MSM")
+    if minority != (cat == "MIN"):
+        return "unknown_seat_type"
+    pwd = "PHO" in flags
+    flags.discard("PHO")
+    if flags:  # CAP (armed forces), SCL (sports), ANG (Anglo-Indian), NCC, PMC
+        return f"{sorted(flags)[0].lower()}_horizontal"
+    suffix = "_PWD" if pwd else ""
+    if kind == "CQ":
+        if minority:
+            return ("MINORITY", "GEN" + suffix) if area != "UNR" else "minority_unreserved_seat"
+        if cat not in TG_CATEGORY:
+            return "unknown_seat_type"
+        # REG-UNR: the 15% unreserved seats, open to candidates from outside Telangana as well (OPEN); their
+        # reserved-category share goes to Telangana's own reserved categories
+        return ("OPEN_STATE" if area == "UNR" else "SQ"), TG_CATEGORY[cat] + suffix
+    if kind == "NRI":
+        return ("NRI", "GEN" + suffix) if cat == "OPEN" else "nri_minority_seat"
+    if minority:
+        return ("MINORITY", "GEN" + suffix) if area == "LOC" else "minority_unreserved_seat"
+    if cat != "OPEN":
+        return "unknown_seat_type"
+    return ("MGMT_LOCAL" if area == "LOC" else "MGMT"), "GEN" + suffix
+
+
+def convert_tg(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({files: [{file, year, list, phase, title, url, reliability}]}; list MBBS_CQ |
+    BDS_CQ | MQ, phase the KNRUHS phase number), the PDFs and one <file>.jsonl per PDF (scripts/tg_extract.py).
+    KNRUHS lists are cumulative: each phase prints every candidate holding a seat after it. Phase 1 -> R1, 2 -> R2,
+    3 (mop-up) -> MOPUP; the stray phases (4+) give STRAY: the last cumulative list, plus the later stray lists
+    that print only their new allotments."""
+    files = json.loads((src / "sources.json").read_text())["files"]
+    m = Manifest(out)
+    report: dict = {}
+    names: dict[str, Counter] = defaultdict(Counter)
+    seen: set = set()
+    lists: dict[tuple, dict[int, list]] = defaultdict(lambda: defaultdict(list))
+    for f in files:
+        rows = [json.loads(x) for x in (src / (f["file"][:-4] + ".jsonl")).open(encoding="utf-8")]
+        lists[(f["year"], f["list"])][f["phase"]].append((f, rows))
+        for code, name in json.loads((src / (f["file"][:-4] + ".colleges.json")).read_text()).items():
+            names[code][name] += len(rows)
+    rounds: dict[tuple, list] = defaultdict(list)  # (year, round) -> [(file, rows)]
+    for (year, _lst), phases in lists.items():
+        size = {p: sum(len(r) for _, r in parts) for p, parts in phases.items()}
+        for p, parts in phases.items():
+            if p in TG_ROUND:
+                rounds[(year, TG_ROUND[p])] += parts
+        stray = sorted(p for p in phases if p >= 4)
+        if stray:
+            full = [p for p in phases if p >= 3 and size[p] >= 0.9 * size.get(3, 0)]
+            base = max(full) if full else None
+            for p in ([base] if base else []) + [p for p in stray if base is None or p > base]:
+                rounds[(year, "STRAY")] += phases[p]
+    for (year, rnd), parts in sorted(rounds.items(), key=lambda kv: (kv[0][0], ROUND_ORDER[kv[0][1]])):
+        excluded: Counter = Counter()
+        groups: dict[tuple, dict] = {}
+        for _f, rows in parts:
+            for r in rows:
+                flags = set(r.get("flags", ()))
+                if r["college"] == "ACDS" or "YES" in flags:
+                    excluded["army_wards_seat"] += 1  # Army College of Dental Sciences: wards of army personnel
+                    continue
+                if flags & {"NCC", "PMC"}:
+                    excluded["ncc_pmc_candidate"] += 1  # NCC / PMC seats print as plain category seats
+                    continue
+                seat = _tg_seat(r["seat"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                seen.add(r["college"])
+                o = groups.setdefault((r["college"], r["course"], *seat), {"open": r["rank"], "close": r["rank"], "n": 0})
+                o["open"], o["close"], o["n"] = min(o["open"], r["rank"]), max(o["close"], r["rank"]), o["n"] + 1
+        rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(_tg_display(c, names), "TS"),
+                     "course_code": crs, "authority_code": "TS_KNRUHS", "quota_code": q, "category_code": cat,
+                     "round": rnd, "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"]}
+                    for (c, crs, q, cat), o in sorted(groups.items())]
+        name_out = f"tg_{year}_{rnd.lower()}_cutoffs.csv"
+        write_csv(out / name_out, CUTOFF_FIELDS, rows_out)
+        first = parts[0][0]
+        m.put({"file": name_out, "dataset": "cutoffs", "order": 39, "rows": len(rows_out), "years": [year],
+               "source": {"title": f"KNRUHS Telangana MBBS/BDS college-wise allotment lists {year}, {rnd} "
+                                   f"({len(parts)} lists: " + ", ".join(sorted({p[0]['title'] for p in parts})) + ")",
+                          "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+                          "url": first["url"], "reliability": first["reliability"], "doc_kind": "allotment",
+                          "sha256": sha256_of(src / first["file"]), "data_year": year,
+                          "note": "Copies of the KNRUHS college-wise allotment lists from a Google Drive archive (the "
+                                  "university's heading on every page). Not compared with knruhs.telangana.gov.in. "
+                                  "Other lists in this round: " + ", ".join(p[0]["url"] for p in parts[1:])},
+               "excluded": dict(excluded),
+               "notes": "Aggregated from the cumulative allotment lists (every candidate holding a seat after the "
+                        "phase): lowest/highest NEET all-India rank and seats per college / course / seat. Competent "
+                        "authority quota (Telangana local candidates; in 2023 REG-LOC, with the 15% REG-UNR unreserved "
+                        "seats -> OPEN_STATE with the printed category) -> SQ with OPEN/BC-A..E/SC (SC-I..III from "
+                        "2025)/ST/EWS, PHO -> the _PWD category, Muslim-minority seats (MIN-MSM) -> MINORITY GEN. "
+                        "Management: B category local (CTB-LOC) -> MGMT_LOCAL, B category unreserved (CTB-UNR) -> "
+                        "MGMT, C category (NRI) -> NRI, B category local minority -> MINORITY. Left out: women's "
+                        "(FEM), armed-forces (CAP), sports (SCL) and Anglo-Indian seats, unreserved-minority and "
+                        "NRI-minority seats, rows of NCC / PMC candidates (their special seats print as plain category seats) and "
+                        "the Army College of Dental Sciences (wards of army personnel)."})
+        report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+
+    cols = []
+    for c in sorted(seen):
+        printed = names[c].most_common(1)[0][0]
+        disp = _tg_display(c, names)
+        cols.append({"name": disp, "state_code": "TS",
+                     "institution_type": "esic" if c == "ESIM" else "government" if c in TG_GOVT else "private",
+                     "official_code": f"TS-{c}", "alt_names": printed if printed != disp else ""})
+    write_csv(out / "tg_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(files, key=lambda f: (f["year"], f["phase"]))
+    m.put({"file": "tg_colleges.csv", "dataset": "colleges", "order": 27, "rows": len(cols),
+           "years": sorted({f["year"] for f in files}),
+           "source": {"title": "KNRUHS Telangana MBBS/BDS allotment lists — colleges (code and printed name)",
+                      "publisher": "Kaloji Narayana Rao University of Health Sciences (KNRUHS), Warangal",
+                      "url": newest["url"], "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / newest["file"]), "data_year": newest["year"],
+                      "note": "MCC's spelling is used for colleges MCC also lists, with the KNRUHS name as an "
+                              "alternative. Government: the state government medical/dental colleges (GMC, "
+                              "Osmania, Gandhi, Kakatiya, RIMS Adilabad, Singareni IMS = GMC Ramagundam); ESIC "
+                              "Sanathnagar: esic; the rest (societies, trusts, minority colleges): private."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
+def _tg_display(code: str, names: dict) -> str:
+    return TG_MCC_NAMES.get(code) or names[code].most_common(1)[0][0]
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2249,7 +2426,8 @@ def main(argv: list[str] | None = None) -> int:
           "mh": lambda: convert_mh(a.src, a.out),
           "gj": lambda: convert_gj(a.src, a.out),
           "od": lambda: convert_od(a.src, a.out),
-          "cg": lambda: convert_cg(a.src, a.out)}[a.kind]
+          "cg": lambda: convert_cg(a.src, a.out),
+          "tg": lambda: convert_tg(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
