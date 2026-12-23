@@ -560,6 +560,27 @@
       }
     },
     {
+      "file": "hp_colleges.csv",
+      "dataset": "colleges",
+      "order": 29,
+      "rows": 11,
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists — colleges",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9a72e53135e59239d4428a73ead9f87f6f48c455709de26e47826737fbd254d8",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the government colleges MCC also lists, with the AMRU name as an alternative; the four private colleges keep the AMRU name."
+      }
+    },
+    {
       "file": "br_2024_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 30,
@@ -5692,6 +5713,282 @@
         "note": "Copy received via Google Drive; not compared with the original on the counselling website."
       },
       "notes": "Anonymous (NEET score, NEET AIR) pairs printed in the 2026 Haryana allotment lists (Haryana_2026_R1_Allotment.pdf, Haryana_2026_R2_Allotment.pdf, Haryana_2026_R3_Allotment.pdf, Haryana_2026_R4_Allotment.pdf, Haryana_2026_R5_Allotment.pdf)."
+    },
+    {
+      "file": "hp_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 64,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2024 up to R1, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1mxVfTjNQuIFztjJdiHr1w_D1nUEHxWw5/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "c0a399666fa2f92abee52c396605cd4d8b9bf3be1d050e37f058a6af78a4298f",
+        "data_year": 2024,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2024 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1mxVfTjNQuIFztjJdiHr1w_D1nUEHxWw5/view; AMRU 2024 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1EZWA8MX2SzFlU9HoPOdakMTjYzoftl6z/view; AMRU 2024 MBBS/BDS merit list round 2 https://drive.google.com/file/d/1b-IlhiC_3X_7nH9G5798a0jyZj94of12/view; AMRU 2024 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1NnEXfNKKaMPgUtVaSsCY7tqPBz7tGLBA/view; AMRU 2024 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1A2OXBcBKpMfWacbAsdqWfZj7aIOaClza/view"
+      },
+      "excluded": {
+        "special_category_seat": 61
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 64,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2024 up to R2, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1WWxPADNb0WCXCQ3ZvzRJ14AK9kX_O3Uh/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "56de2cfc25249d24678d110f76619d27dcf8f044a22f494939d34e52b33ac4b9",
+        "data_year": 2024,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2024 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1mxVfTjNQuIFztjJdiHr1w_D1nUEHxWw5/view; AMRU 2024 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1WWxPADNb0WCXCQ3ZvzRJ14AK9kX_O3Uh/view; AMRU 2024 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1EZWA8MX2SzFlU9HoPOdakMTjYzoftl6z/view; AMRU 2024 MBBS/BDS merit list round 2 https://drive.google.com/file/d/1b-IlhiC_3X_7nH9G5798a0jyZj94of12/view; AMRU 2024 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1NnEXfNKKaMPgUtVaSsCY7tqPBz7tGLBA/view; AMRU 2024 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1A2OXBcBKpMfWacbAsdqWfZj7aIOaClza/view"
+      },
+      "excluded": {
+        "special_category_seat": 68
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 65,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2024 up to R3, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1gN5LmgQcEyLbx_ZgQ9V-kHx6DnS-g9l5/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5a15248f96077282ff00faa10cf909a0a366b04ff7f81d8b74d3b891d73aaf54",
+        "data_year": 2024,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2024 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1mxVfTjNQuIFztjJdiHr1w_D1nUEHxWw5/view; AMRU 2024 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1WWxPADNb0WCXCQ3ZvzRJ14AK9kX_O3Uh/view; AMRU 2024 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1gN5LmgQcEyLbx_ZgQ9V-kHx6DnS-g9l5/view; AMRU 2024 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1EZWA8MX2SzFlU9HoPOdakMTjYzoftl6z/view; AMRU 2024 MBBS/BDS merit list round 2 https://drive.google.com/file/d/1b-IlhiC_3X_7nH9G5798a0jyZj94of12/view; AMRU 2024 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1NnEXfNKKaMPgUtVaSsCY7tqPBz7tGLBA/view; AMRU 2024 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1A2OXBcBKpMfWacbAsdqWfZj7aIOaClza/view"
+      },
+      "excluded": {
+        "special_category_seat": 71
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2024_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 65,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2024 up to STRAY, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1L2VD2HtlcjIlQHK3yFvzhndH65A1kR1A/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7776a80a1868a7adfa8f104e0cd1bec3f3bcc654131ed098dd59cc865a745333",
+        "data_year": 2024,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2024 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1mxVfTjNQuIFztjJdiHr1w_D1nUEHxWw5/view; AMRU 2024 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1WWxPADNb0WCXCQ3ZvzRJ14AK9kX_O3Uh/view; AMRU 2024 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1gN5LmgQcEyLbx_ZgQ9V-kHx6DnS-g9l5/view; AMRU 2024 MBBS/BDS seat allocation list stray round 1 https://drive.google.com/file/d/1L2VD2HtlcjIlQHK3yFvzhndH65A1kR1A/view; AMRU 2024 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1EZWA8MX2SzFlU9HoPOdakMTjYzoftl6z/view; AMRU 2024 MBBS/BDS merit list round 2 https://drive.google.com/file/d/1b-IlhiC_3X_7nH9G5798a0jyZj94of12/view; AMRU 2024 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1NnEXfNKKaMPgUtVaSsCY7tqPBz7tGLBA/view; AMRU 2024 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1A2OXBcBKpMfWacbAsdqWfZj7aIOaClza/view"
+      },
+      "excluded": {
+        "special_category_seat": 71
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 67,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2025 up to R1, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/16awesuV724GHyWqy9hschIhWpbe1szE8/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a53947e35771afada111f8bd943989930cf73661a66d55dd6ec7e19b0193ed85",
+        "data_year": 2025,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2025 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/16awesuV724GHyWqy9hschIhWpbe1szE8/view; AMRU 2025 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1_UiLmtiF4GwUGgEwjfQhas9bSHiJpTHV/view"
+      },
+      "excluded": {
+        "special_category_seat": 59
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2025 up to R2, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1EPAvfDBrtFhW88HgcY-SMOd01pX5eesW/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "52d82d6211f41ed23119cd0e11e9730f0b39207529aaae52f6723f7617d3703c",
+        "data_year": 2025,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2025 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/16awesuV724GHyWqy9hschIhWpbe1szE8/view; AMRU 2025 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1EPAvfDBrtFhW88HgcY-SMOd01pX5eesW/view; AMRU 2025 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1_UiLmtiF4GwUGgEwjfQhas9bSHiJpTHV/view"
+      },
+      "excluded": {
+        "special_category_seat": 67
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2025 up to R3, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1ZXvgDh9tPVT6C3hEjyQtCarwm2lb5KQ0/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "e10906cc04eaafb708243f0634ed1f6e1936ab88aa523cb71681f0269084f58d",
+        "data_year": 2025,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2025 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/16awesuV724GHyWqy9hschIhWpbe1szE8/view; AMRU 2025 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1EPAvfDBrtFhW88HgcY-SMOd01pX5eesW/view; AMRU 2025 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1ZXvgDh9tPVT6C3hEjyQtCarwm2lb5KQ0/view; AMRU 2025 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1_UiLmtiF4GwUGgEwjfQhas9bSHiJpTHV/view"
+      },
+      "excluded": {
+        "special_category_seat": 69
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2025 up to STRAY, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1sgHQTQUKOHk9KwJnjVgWSUVfi_sq8YNn/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9092605ef0780a3c05718acf48ca920a07cbc94654eed5344861a5e99ec53132",
+        "data_year": 2025,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2025 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/16awesuV724GHyWqy9hschIhWpbe1szE8/view; AMRU 2025 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1EPAvfDBrtFhW88HgcY-SMOd01pX5eesW/view; AMRU 2025 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1ZXvgDh9tPVT6C3hEjyQtCarwm2lb5KQ0/view; AMRU 2025 MBBS/BDS seat allocation list stray round 1 https://drive.google.com/file/d/1sgHQTQUKOHk9KwJnjVgWSUVfi_sq8YNn/view; AMRU 2025 MBBS/BDS seat allocation list stray round 2 https://drive.google.com/file/d/1SysSSuo1df12UBacHyOgbn3dRt9a30U5/view; AMRU 2025 MBBS/BDS seat allocation list stray round 3 https://drive.google.com/file/d/177LrRtJjvvt9vakUynkhqBeHszp2P58l/view; AMRU 2025 MBBS/BDS seat allocation list stray round 4 https://drive.google.com/file/d/1JPJmTeaovaDs3S7vO30BV8Ewyiya1x2j/view; AMRU 2025 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1_UiLmtiF4GwUGgEwjfQhas9bSHiJpTHV/view"
+      },
+      "excluded": {
+        "special_category_seat": 69
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 67,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2026 up to R1, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9a72e53135e59239d4428a73ead9f87f6f48c455709de26e47826737fbd254d8",
+        "data_year": 2026,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2026 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view; AMRU 2026 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1sh_YRIjrgMfxPsdzIBfsOE-g76arF4Zk/view; AMRU 2026 MBBS/BDS merit list round 2 https://drive.google.com/file/d/15mQqEUxm5d3mYpLpLFeDkJVqLKl5e9Or/view; AMRU 2026 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1ulScR-vpWfUXSL-ekDlfMacl0cP_5er4/view; AMRU 2026 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1Xf5Ozk3Omuh3UWJKyVbmMhoaTqrKFopd/view; AMRU 2026 MBBS/BDS merit list stray round 2 https://drive.google.com/file/d/1ihX4AtQOCYjfqe0OnjVzKjJG-n6TpmHw/view"
+      },
+      "excluded": {
+        "special_category_seat": 60
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2026 up to R2, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1cC_QrA2fv9tpCRIxmVcKqO3Of1HfjSsi/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "b0e68da685eb0d780993d82497806b89e4d5c92b8677521c202ec68ce9faa0e6",
+        "data_year": 2026,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2026 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view; AMRU 2026 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1cC_QrA2fv9tpCRIxmVcKqO3Of1HfjSsi/view; AMRU 2026 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1sh_YRIjrgMfxPsdzIBfsOE-g76arF4Zk/view; AMRU 2026 MBBS/BDS merit list round 2 https://drive.google.com/file/d/15mQqEUxm5d3mYpLpLFeDkJVqLKl5e9Or/view; AMRU 2026 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1ulScR-vpWfUXSL-ekDlfMacl0cP_5er4/view; AMRU 2026 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1Xf5Ozk3Omuh3UWJKyVbmMhoaTqrKFopd/view; AMRU 2026 MBBS/BDS merit list stray round 2 https://drive.google.com/file/d/1ihX4AtQOCYjfqe0OnjVzKjJG-n6TpmHw/view"
+      },
+      "excluded": {
+        "special_category_seat": 72
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2026 up to R3, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1jTozGhkz0yR1hYu6O11XTRS1PrRj2CNV/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "9df7467f12894bfe190744f012dcb671db9f1ee43f41ddbce4837b1b2bfe5a27",
+        "data_year": 2026,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2026 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view; AMRU 2026 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1cC_QrA2fv9tpCRIxmVcKqO3Of1HfjSsi/view; AMRU 2026 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1jTozGhkz0yR1hYu6O11XTRS1PrRj2CNV/view; AMRU 2026 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1sh_YRIjrgMfxPsdzIBfsOE-g76arF4Zk/view; AMRU 2026 MBBS/BDS merit list round 2 https://drive.google.com/file/d/15mQqEUxm5d3mYpLpLFeDkJVqLKl5e9Or/view; AMRU 2026 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1ulScR-vpWfUXSL-ekDlfMacl0cP_5er4/view; AMRU 2026 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1Xf5Ozk3Omuh3UWJKyVbmMhoaTqrKFopd/view; AMRU 2026 MBBS/BDS merit list stray round 2 https://drive.google.com/file/d/1ihX4AtQOCYjfqe0OnjVzKjJG-n6TpmHw/view"
+      },
+      "excluded": {
+        "special_category_seat": 74
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
+    },
+    {
+      "file": "hp_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 41,
+      "rows": 66,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists 2026 up to STRAY, with the merit lists for all-India ranks",
+        "publisher": "Atal Medical and Research University, Himachal Pradesh",
+        "url": "https://drive.google.com/file/d/1ASeq3JzcubgR9QfGzr7bwR2b-mipkwH0/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "0ac3a1016e16244f2a1a414cc62593c4842041e72435d8f1d7f9e5116857db16",
+        "data_year": 2026,
+        "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the university's heading on every page). Not compared with amruhp.ac.in. Lists used: AMRU 2026 MBBS/BDS seat allocation list round 1 https://drive.google.com/file/d/1LdP_Q2vTJE7j16R0sFu76eQiCcBJdcT2/view; AMRU 2026 MBBS/BDS seat allocation list round 2 https://drive.google.com/file/d/1cC_QrA2fv9tpCRIxmVcKqO3Of1HfjSsi/view; AMRU 2026 MBBS/BDS seat allocation list round 3 https://drive.google.com/file/d/1jTozGhkz0yR1hYu6O11XTRS1PrRj2CNV/view; AMRU 2026 MBBS/BDS seat allocation list stray round 1 https://drive.google.com/file/d/1ASeq3JzcubgR9QfGzr7bwR2b-mipkwH0/view; AMRU 2026 MBBS/BDS seat allocation list stray round 2 https://drive.google.com/file/d/1SdmLXna_N5xpReuheJQjsSeQJ0X8TJOS/view; AMRU 2026 MBBS/BDS merit list round 1 https://drive.google.com/file/d/1sh_YRIjrgMfxPsdzIBfsOE-g76arF4Zk/view; AMRU 2026 MBBS/BDS merit list round 2 https://drive.google.com/file/d/15mQqEUxm5d3mYpLpLFeDkJVqLKl5e9Or/view; AMRU 2026 MBBS/BDS merit list round 3 https://drive.google.com/file/d/1ulScR-vpWfUXSL-ekDlfMacl0cP_5er4/view; AMRU 2026 MBBS/BDS merit list stray round 1 https://drive.google.com/file/d/1Xf5Ozk3Omuh3UWJKyVbmMhoaTqrKFopd/view; AMRU 2026 MBBS/BDS merit list stray round 2 https://drive.google.com/file/d/1ihX4AtQOCYjfqe0OnjVzKjJG-n6TpmHw/view"
+      },
+      "excluded": {
+        "special_category_seat": 75
+      },
+      "notes": "Seat holdings after the round (each round list prints only its own allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category; the rank comes from the list or, when the list prints none, from the year's merit lists. HP Quota -> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and candidates missing from the merit lists."
     },
     {
       "file": "mp_2018_marks_rank.csv",

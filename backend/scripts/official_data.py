@@ -2560,9 +2560,132 @@ def _ap_display(code: str, names: dict) -> str:
     return AP_MCC_NAMES.get(code) or (names[code].most_common(1)[0][0] if names[code] else code)
 
 
+# ---- Himachal Pradesh (AMRU) ------------------------------------------------------------------------------------
+# (pattern on the printed institute name, MCC's spelling or the printed name, course, type)
+HP_INSTITUTES = [
+    (r"indira gandhi medical", "INDIRA GANDHI MEDICAL COLL., SHIMLA", "government"),
+    (r"rajendra prasad", "DR.RAJENDRA PRASAD MC, TANDA", "government"),
+    (r"yashwant parmar", "Dr. YS Parmar Govt. Medical College, Nahan", "government"),
+    (r"radha ?krish", "Dr.Radhakrishnan Government Medical College, Hamirpur", "government"),
+    (r"jawahar lal nehru", "Pt. Jawahar Lal Nehru Govt. Med. College, Chamba", "government"),
+    (r"lal bahadur shastri", "SLBS Govt. Medical College, Mandi", "government"),
+    (r"government dental college", "GOVT. DENTAL COLLEGE, SHIMLA", "government"),
+    (r"maharishi markandeshwar", "Maharishi Markandeshwar Medical College, Kumarhatti, Solan", "private"),
+    (r"bhojia dental", "Bhojia Dental College and Hospital, Nalagarh", "private"),
+    (r"himachal dental college", "Himachal Dental College, Sunder Nagar", "private"),
+    (r"himachal institute of dental", "Himachal Institute of Dental Sciences, Paonta Sahib", "private"),
+]
+HP_QUOTA = {"hpquota": "SQ", "managementquota": "MGMT", "manageme": "MGMT", "nriquota": "NRI"}
+HP_CATEGORY = {"general": "GEN", "sc": "SC", "st": "ST", "obc": "OBC", "ews": "EWS",
+               "economicalyweakersections": "EWS", "physicallyhandicapped": "GEN_PWD"}
+
+
+def _hp_institute(printed: str) -> tuple[str, str] | None:
+    low = printed.lower()
+    hits = [(d, t) for pat, d, t in HP_INSTITUTES if re.search(pat, low)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _hp_seat(quota: str, category: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) of an AMRU allotted seat, or why it is left out."""
+    q = HP_QUOTA.get(re.sub(r"\s+", "", quota).lower())
+    if q is None:
+        return "unknown_quota"
+    if q != "SQ":
+        return q, "GEN"  # management and NRI seats are not reserved by category
+    cat = re.sub(r"\s+", "", category).lower()
+    if cat in HP_CATEGORY:
+        return q, HP_CATEGORY[cat]
+    if re.fullmatch(r"[a-z/]+", cat) and len(cat) > 6 and cat not in ("nrisponsered", "nrisponsored"):
+        # Backward Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan refugees,
+        # freedom fighters, IRDP/BPL: HP's special-category seats
+        return "special_category_seat"
+    return "unknown_category"
+
+
+def convert_hp(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({years: {year: {jsonl, files: [{file, kind: allotment | merit, round, title,
+    url, reliability}]}}}), the PDFs and the per-year JSONL of seat holdings after each round written by
+    scripts/hp_extract.py (which follows every candidate through the round lists by application number in memory
+    and takes the all-India rank from the year's merit lists)."""
+    years = json.loads((src / "sources.json").read_text())["years"]
+    m = Manifest(out)
+    report: dict = {}
+    seen: dict = {}
+    for year, y in sorted(years.items()):
+        year = int(year)
+        rows = [json.loads(x) for x in (src / y["jsonl"]).open(encoding="utf-8")]
+        for rnd in ("R1", "R2", "R3", "STRAY"):
+            excluded: Counter = Counter()
+            groups: dict[tuple, dict] = {}
+            for r in (r for r in rows if r["round"] == rnd):
+                printed = r["college"].split(" - ")[0].strip()
+                inst = _hp_institute(printed)
+                if inst is None:
+                    excluded["unknown_institute"] += 1
+                    continue
+                seat = _hp_seat(r["quota"], r["category"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                course = "BDS" if "dental" in (printed + r["course"]).lower() else "MBBS"
+                seen.setdefault(inst, Counter())[printed] += 1
+                o = groups.setdefault((inst[0], course, *seat), {"open": r["rank"], "close": r["rank"], "n": 0})
+                o["open"], o["close"], o["n"] = min(o["open"], r["rank"]), max(o["close"], r["rank"]), o["n"] + 1
+            if not groups:
+                continue
+            rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(c, "HP"), "course_code": crs,
+                         "authority_code": "HP_AMRU", "quota_code": q, "category_code": cat, "round": rnd,
+                         "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"]}
+                        for (c, crs, q, cat), o in sorted(groups.items())]
+            name_out = f"hp_{year}_{rnd.lower()}_cutoffs.csv"
+            write_csv(out / name_out, CUTOFF_FIELDS, rows_out)
+            used = [f for f in y["files"] if f["kind"] == "merit" or ROUND_ORDER[f["round"]] <= ROUND_ORDER[rnd]]
+            first = next(f for f in used if f["kind"] == "allotment" and f["round"] == rnd)
+            m.put({"file": name_out, "dataset": "cutoffs", "order": 41, "rows": len(rows_out), "years": [year],
+                   "source": {"title": f"AMRU Himachal Pradesh MBBS/BDS seat allocation lists {year} up to {rnd}, "
+                                       "with the merit lists for all-India ranks",
+                              "publisher": "Atal Medical and Research University, Himachal Pradesh",
+                              "url": first["url"], "reliability": first["reliability"], "doc_kind": "allotment",
+                              "sha256": sha256_of(src / first["file"]), "data_year": year,
+                              "note": "Copies of the AMRU allocation and merit lists from a Google Drive archive (the "
+                                      "university's heading on every page). Not compared with amruhp.ac.in. Lists "
+                                      "used: " + "; ".join(f"{f['title']} {f['url']}" for f in used)},
+                   "excluded": dict(excluded),
+                   "notes": "Seat holdings after the round (each round list prints only its own allotments, so "
+                            "every candidate's latest allotment is kept), aggregated as lowest/highest NEET "
+                            "all-India rank and seats per college / course / quota / category; the rank comes "
+                            "from the list or, when the list prints none, from the year's merit lists. HP Quota "
+                            "-> SQ with General/SC/ST/OBC/EWS and Physically Handicapped -> GEN_PWD; Management "
+                            "Quota -> MGMT; NRI Quota -> NRI. Left out: HP's special-category seats (Backward "
+                            "Area, Single Girl Child, defence / ex-servicemen wards, J&K migrants, Tibetan "
+                            "refugees, freedom fighters, IRDP/BPL), rows whose category cell cannot be read, and "
+                            "candidates missing from the merit lists."})
+            report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+    cols = []
+    for (disp, typ), printed in sorted(seen.items()):
+        alt = printed.most_common(1)[0][0]
+        cols.append({"name": disp, "state_code": "HP", "institution_type": typ, "official_code": "",
+                     "alt_names": alt if alt != disp else ""})
+    write_csv(out / "hp_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(years)
+    f0 = next(f for f in years[newest]["files"] if f["kind"] == "allotment")
+    m.put({"file": "hp_colleges.csv", "dataset": "colleges", "order": 29, "rows": len(cols),
+           "years": sorted(int(y) for y in years),
+           "source": {"title": "AMRU Himachal Pradesh MBBS/BDS seat allocation lists — colleges",
+                      "publisher": "Atal Medical and Research University, Himachal Pradesh", "url": f0["url"],
+                      "reliability": "secondary", "doc_kind": "allotment", "sha256": sha256_of(src / f0["file"]),
+                      "data_year": int(newest),
+                      "note": "MCC's spelling is used for the government colleges MCC also lists, with the AMRU "
+                              "name as an alternative; the four private colleges keep the AMRU name."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2579,7 +2702,8 @@ def main(argv: list[str] | None = None) -> int:
           "gj": lambda: convert_gj(a.src, a.out),
           "od": lambda: convert_od(a.src, a.out),
           "cg": lambda: convert_cg(a.src, a.out),
-          "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out)}[a.kind]
+          "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out),
+          "hp": lambda: convert_hp(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

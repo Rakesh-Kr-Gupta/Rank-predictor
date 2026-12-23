@@ -397,3 +397,18 @@ def test_ap_seat_types():
     assert s("B1") == ("MGMT", "GEN")
     assert s("C") == ("NRI", "GEN")
     assert s("CA-SF") == s("C-L") == "unexplained_management_code"
+
+
+def test_hp_seat_types_and_institutes():
+    s = conv._hp_seat
+    assert s("HP Quota", "General") == ("SQ", "GEN")
+    assert s("HP Quota", "Economicaly Weaker Sections") == ("SQ", "EWS")  # header and cell text wrap inside words
+    assert s("HP Quota", "Physically Handicap ped") == ("SQ", "GEN_PWD")
+    assert s("HP Quota", "Single Girl child") == "special_category_seat"
+    assert s("Managem ent Quota", "General") == ("MGMT", "GEN")
+    assert s("NRI Quota", "NRI") == ("NRI", "GEN")
+    assert s("", "General") == "unknown_quota"
+    i = conv._hp_institute
+    assert i("Dr RadhaKrishanan Govt Medical College Hamirpur")[1] == "government"
+    assert i("Himachal Institute of Dental Sciences, Paonta Sahib, Sirmour.")[1] == "private"
+    assert i("Some Other College") is None

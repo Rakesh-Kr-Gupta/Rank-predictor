@@ -98,6 +98,8 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
      "https://cgdme.in"),
     ("AP_NTRUHS", "Dr. N.T.R. University of Health Sciences, Vijayawada (Andhra Pradesh MBBS/BDS)", "AP",
      "https://drntr.uhsap.in"),
+    ("HP_AMRU", "Atal Medical and Research University, Himachal Pradesh (MBBS/BDS state counselling)", "HP",
+     "https://amruhp.ac.in"),
     ("OD_OJEE", "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar (MBBS/BDS state quota)", "OD",
      "https://ojee.nic.in"),
 ]
