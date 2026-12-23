@@ -100,6 +100,8 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
      "https://drntr.uhsap.in"),
     ("HP_AMRU", "Atal Medical and Research University, Himachal Pradesh (MBBS/BDS state counselling)", "HP",
      "https://amruhp.ac.in"),
+    ("UK_HNBUMU", "Hemwati Nandan Bahuguna Uttarakhand Medical Education University (UK NEET-UG counselling)", "UK",
+     "https://hnbumu.ac.in"),
     ("OD_OJEE", "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar (MBBS/BDS state quota)", "OD",
      "https://ojee.nic.in"),
 ]

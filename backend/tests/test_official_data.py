@@ -412,3 +412,20 @@ def test_hp_seat_types_and_institutes():
     assert i("Dr RadhaKrishanan Govt Medical College Hamirpur")[1] == "government"
     assert i("Himachal Institute of Dental Sciences, Paonta Sahib, Sirmour.")[1] == "private"
     assert i("Some Other College") is None
+
+
+def test_uk_seat_types_and_institutes():
+    s = conv._uk_seat
+    assert s("STATE QUOTA SEATS", "UR(OPEN)") == ("SQ", "GEN")
+    assert s("STATE QUOTA", "OBC(NCL)( OPEN)") == ("SQ", "OBC")  # cell text wraps inside words
+    assert s("STATE QUOTA SEATS", "SC") == ("SQ", "SC")
+    assert s("STATE QUOTA SEATS", "EWS(PWD)") == ("SQ", "EWS_PWD")
+    assert s("STATE QUOTA SEATS", "UR(WOME N)") == "women_horizontal"
+    assert s("ALL INDIA - MANAGEME NT QUOTA", "UR") == ("OPEN_STATE", "GEN")
+    assert s("NRI QUOTA SEATS", "UR") == ("NRI", "GEN")
+    assert s("SEATS", "UR") == "unknown_quota"
+    assert s("STATE QUOTA SEATS", "N)") == "unknown_category"
+    i = conv._uk_institute
+    assert i("Government Medical College, Haldwani")[0] == "UTTARANCHAL F HOSP TRUST MC"
+    assert i("Seema Dental College, Rishikesh")[1:] == ("BDS", "private")
+    assert i("Rishikesh") is None

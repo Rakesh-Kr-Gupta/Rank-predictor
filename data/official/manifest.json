@@ -634,6 +634,28 @@
       "notes": "R2 = seat held after round 2 (new allotments plus retained round-1 seats)."
     },
     {
+      "file": "uk_colleges.csv",
+      "dataset": "colleges",
+      "order": 30,
+      "rows": 11,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets — colleges",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4e8972834f2434823e7daf3f901cdb376e94ac8aeb44ff84664f6a31e872be59",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the government colleges MCC also lists (Haldwani = MCC's Uttaranchal Forest Hospital Trust MC), with the printed name as an alternative."
+      }
+    },
+    {
       "file": "br_2024_oc_r1_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 31,
@@ -6200,6 +6222,415 @@
         "note": "Lists used: 2026_R1.pdf, 2026_R1_rev.pdf, 2026_R2_rev.pdf, 2026_R3.pdf, 2026_R4_stray_rev.pdf, 2026_R5_special.pdf"
       },
       "dropped_out_of_order": 0
+    },
+    {
+      "file": "uk_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 46,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2023 up to R1",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1XsZwwxcntmimmR5uMUepDXrnnhxBxDuG/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "8578548da89742811a914c79a4e2e83f151a8ad5172eb5464d322c4576d4662d",
+        "data_year": 2023,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2023 Round 1 allotment https://drive.google.com/file/d/1XsZwwxcntmimmR5uMUepDXrnnhxBxDuG/view"
+      },
+      "excluded": {
+        "women_horizontal": 217,
+        "dpw_horizontal": 22,
+        "wkm_horizontal": 4,
+        "ff_horizontal": 7
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 45,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2023 up to R2",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1HNR88I6DGb72sOz-RtlL0AF4m_lXWV5O/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "1e583f70f0433c98a562db208b0702d979d89ffca5aeb1a67ab070919abe64f2",
+        "data_year": 2023,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2023 Round 1 allotment https://drive.google.com/file/d/1XsZwwxcntmimmR5uMUepDXrnnhxBxDuG/view; HNBUMU NEET-UG 2023 Round 2 allotment https://drive.google.com/file/d/1HNR88I6DGb72sOz-RtlL0AF4m_lXWV5O/view"
+      },
+      "excluded": {
+        "women_horizontal": 249,
+        "dpw_horizontal": 24,
+        "wkm_horizontal": 7,
+        "ff_horizontal": 7
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 45,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2023 up to R3",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1VvFjtBb78dOSTccMu5IV7cPjxzFXE2o3/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "f41a7f7dac4dbcbdeb983a7c10999a577b4875dc9db142c09a67c4da2f800cc2",
+        "data_year": 2023,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2023 Round 1 allotment https://drive.google.com/file/d/1XsZwwxcntmimmR5uMUepDXrnnhxBxDuG/view; HNBUMU NEET-UG 2023 Round 2 allotment https://drive.google.com/file/d/1HNR88I6DGb72sOz-RtlL0AF4m_lXWV5O/view; HNBUMU NEET-UG 2023 Round 3 allotment https://drive.google.com/file/d/1VvFjtBb78dOSTccMu5IV7cPjxzFXE2o3/view"
+      },
+      "excluded": {
+        "women_horizontal": 261,
+        "dpw_horizontal": 24,
+        "wkm_horizontal": 7,
+        "ff_horizontal": 10
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2023_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 45,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2023 up to STRAY",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1RFpoxzfxVJgLD1-6KqsbiZD21zEnVEWR/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "e051736398a7281e4ebd762b02862e6858125a1b62bbe3b7139d15029d4223e9",
+        "data_year": 2023,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2023 Round 1 allotment https://drive.google.com/file/d/1XsZwwxcntmimmR5uMUepDXrnnhxBxDuG/view; HNBUMU NEET-UG 2023 Round 2 allotment https://drive.google.com/file/d/1HNR88I6DGb72sOz-RtlL0AF4m_lXWV5O/view; HNBUMU NEET-UG 2023 Round 3 allotment https://drive.google.com/file/d/1VvFjtBb78dOSTccMu5IV7cPjxzFXE2o3/view; HNBUMU NEET-UG 2023 Round 4 stray vacancy allotment https://drive.google.com/file/d/1RFpoxzfxVJgLD1-6KqsbiZD21zEnVEWR/view"
+      },
+      "excluded": {
+        "women_horizontal": 261,
+        "dpw_horizontal": 23,
+        "wkm_horizontal": 7,
+        "ff_horizontal": 11
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 42,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2024 up to R1",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1G2EtjHjHQjZ1bb7fYZ7zeeU5ktZC0bRx/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "683920eb1bfb1a40c942578f5e1b4b3b3c197b19e2f73e57df23001dfd55e58a",
+        "data_year": 2024,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2024 Round 1 allotment https://drive.google.com/file/d/1G2EtjHjHQjZ1bb7fYZ7zeeU5ktZC0bRx/view"
+      },
+      "excluded": {
+        "women_horizontal": 180,
+        "dpw_horizontal": 27,
+        "wkm_horizontal": 4,
+        "unknown_category": 8,
+        "unknown_quota": 15,
+        "unknown_institute": 26,
+        "ff_horizontal": 8
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 44,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2024 up to R2",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/11HaAXA_AEu3mZx--WnIb-IhiUD63bynR/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5f34b10456aaa033ae11da15a4600c1235576130acda4df956b95bac07db51c2",
+        "data_year": 2024,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2024 Round 1 allotment https://drive.google.com/file/d/1G2EtjHjHQjZ1bb7fYZ7zeeU5ktZC0bRx/view; HNBUMU NEET-UG 2024 Round 2 allotment https://drive.google.com/file/d/11HaAXA_AEu3mZx--WnIb-IhiUD63bynR/view"
+      },
+      "excluded": {
+        "women_horizontal": 224,
+        "dpw_horizontal": 34,
+        "wkm_horizontal": 7,
+        "unknown_quota": 15,
+        "unknown_institute": 20,
+        "ff_horizontal": 9,
+        "unknown_category": 5,
+        "orphan_horizontal": 1
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 51,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2024 up to R3",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1Dc359-xnt4e3tzbOMgYDYj4X2M1WCsrW/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "fd0e591bb8de4f5727268a1aac1ff414fd4687b5b743044e21c6ea82ab2f4938",
+        "data_year": 2024,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2024 Round 1 allotment https://drive.google.com/file/d/1G2EtjHjHQjZ1bb7fYZ7zeeU5ktZC0bRx/view; HNBUMU NEET-UG 2024 Round 2 allotment https://drive.google.com/file/d/11HaAXA_AEu3mZx--WnIb-IhiUD63bynR/view; HNBUMU NEET-UG 2024 Round 3 allotment https://drive.google.com/file/d/1Dc359-xnt4e3tzbOMgYDYj4X2M1WCsrW/view"
+      },
+      "excluded": {
+        "women_horizontal": 262,
+        "dpw_horizontal": 36,
+        "wkm_horizontal": 10,
+        "unknown_quota": 15,
+        "unknown_institute": 20,
+        "ff_horizontal": 9,
+        "unknown_category": 4,
+        "orphan_horizontal": 2
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 57,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2025 up to R1",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1mHGX-sTVj7k3ppDqgUWuvQPHnnU3nrc9/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7222bb234607fca816c0dfa437b9b0c51289ff2e1494f8501920bb7fbf166643",
+        "data_year": 2025,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2025 Round 1 allotment https://drive.google.com/file/d/1mHGX-sTVj7k3ppDqgUWuvQPHnnU3nrc9/view"
+      },
+      "excluded": {
+        "women_horizontal": 246,
+        "dpw_horizontal": 40,
+        "wkm_horizontal": 5,
+        "orphan_horizontal": 10,
+        "ff_horizontal": 9
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 58,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2025 up to R2",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1kQ4igZkMuMXPRNddZigas2fTYFbs5cRJ/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "7583f03627f3b90869af2e3361e11798e301f46071c3a8e26f89266a1d74daf8",
+        "data_year": 2025,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2025 Round 1 allotment https://drive.google.com/file/d/1mHGX-sTVj7k3ppDqgUWuvQPHnnU3nrc9/view; HNBUMU NEET-UG 2025 Round 2 allotment https://drive.google.com/file/d/1kQ4igZkMuMXPRNddZigas2fTYFbs5cRJ/view"
+      },
+      "excluded": {
+        "women_horizontal": 294,
+        "dpw_horizontal": 45,
+        "wkm_horizontal": 7,
+        "orphan_horizontal": 11,
+        "ff_horizontal": 12
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 61,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2025 up to R3",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1sxTrHRe97Sjx28cYMBzRwrVwGQCoaXbN/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "bc67be79fc52f891ce1fe25447ed108a0aa20f7bfe330b9b5cf9c23afa87559f",
+        "data_year": 2025,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2025 Round 1 allotment https://drive.google.com/file/d/1mHGX-sTVj7k3ppDqgUWuvQPHnnU3nrc9/view; HNBUMU NEET-UG 2025 Round 2 allotment https://drive.google.com/file/d/1kQ4igZkMuMXPRNddZigas2fTYFbs5cRJ/view; HNBUMU NEET-UG 2025 Round 3 allotment https://drive.google.com/file/d/1sxTrHRe97Sjx28cYMBzRwrVwGQCoaXbN/view"
+      },
+      "excluded": {
+        "women_horizontal": 307,
+        "dpw_horizontal": 45,
+        "wkm_horizontal": 8,
+        "orphan_horizontal": 19,
+        "ff_horizontal": 16
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2025_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 61,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2025 up to STRAY",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1F8EZHERvH0AC6JOIyYCSpIU4tt3gEGVN/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "26ff8bd1b44e573b58e7c0af9489ea3ed09d151b0018cb76fd601a2e6223e020",
+        "data_year": 2025,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2025 Round 1 allotment https://drive.google.com/file/d/1mHGX-sTVj7k3ppDqgUWuvQPHnnU3nrc9/view; HNBUMU NEET-UG 2025 Round 2 allotment https://drive.google.com/file/d/1kQ4igZkMuMXPRNddZigas2fTYFbs5cRJ/view; HNBUMU NEET-UG 2025 Round 3 allotment https://drive.google.com/file/d/1sxTrHRe97Sjx28cYMBzRwrVwGQCoaXbN/view; HNBUMU NEET-UG 2025 Round 4 stray vacancy allotment https://drive.google.com/file/d/1F8EZHERvH0AC6JOIyYCSpIU4tt3gEGVN/view"
+      },
+      "excluded": {
+        "women_horizontal": 312,
+        "dpw_horizontal": 45,
+        "wkm_horizontal": 8,
+        "orphan_horizontal": 19,
+        "ff_horizontal": 16
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 59,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2026 up to R1",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "4e8972834f2434823e7daf3f901cdb376e94ac8aeb44ff84664f6a31e872be59",
+        "data_year": 2026,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2026 Round 1 allotment https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view"
+      },
+      "excluded": {
+        "women_horizontal": 286,
+        "dpw_horizontal": 41,
+        "wkm_horizontal": 5,
+        "ff_horizontal": 9,
+        "orphan_horizontal": 19
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 61,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2026 up to R2",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1uqTO_-rP4k39V04a62xkvVktVXJA0p53/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "f5773c1ea2dc10356c8137344f650149a11cd1254ede9999be2ee70527a25b74",
+        "data_year": 2026,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2026 Round 1 allotment https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view; HNBUMU NEET-UG 2026 Round 2 allotment https://drive.google.com/file/d/1uqTO_-rP4k39V04a62xkvVktVXJA0p53/view"
+      },
+      "excluded": {
+        "women_horizontal": 317,
+        "dpw_horizontal": 43,
+        "wkm_horizontal": 8,
+        "ff_horizontal": 13,
+        "orphan_horizontal": 23
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 65,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2026 up to R3",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1xqiTsXWQmWTYvZYhhuYvm_ZgULH5QAwP/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d0137854147408ae4f8926374ce9d9f026c87293a8014a3a54bd920f387b42bf",
+        "data_year": 2026,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2026 Round 1 allotment https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view; HNBUMU NEET-UG 2026 Round 2 allotment https://drive.google.com/file/d/1uqTO_-rP4k39V04a62xkvVktVXJA0p53/view; HNBUMU NEET-UG 2026 Round 3 allotment https://drive.google.com/file/d/1xqiTsXWQmWTYvZYhhuYvm_ZgULH5QAwP/view"
+      },
+      "excluded": {
+        "women_horizontal": 353,
+        "dpw_horizontal": 43,
+        "wkm_horizontal": 11,
+        "ff_horizontal": 16,
+        "orphan_horizontal": 23
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
+    },
+    {
+      "file": "uk_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 66,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets 2026 up to STRAY",
+        "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+        "url": "https://drive.google.com/file/d/1hreIsA6PraKRHRt92NOIhBfsm7h5OD68/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "a2f28660d3ae713cb802b8f1504e3354457d93e56d9a4ac7d9960d04d7ab2762",
+        "data_year": 2026,
+        "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive archive. Not compared with hnbumu.ac.in. Lists used: HNBUMU NEET-UG 2026 Round 1 allotment https://drive.google.com/file/d/15ZkBMZNPU8gRdiL0gxAG4mQXejhoKiRF/view; HNBUMU NEET-UG 2026 Round 2 allotment https://drive.google.com/file/d/1uqTO_-rP4k39V04a62xkvVktVXJA0p53/view; HNBUMU NEET-UG 2026 Round 3 allotment https://drive.google.com/file/d/1xqiTsXWQmWTYvZYhhuYvm_ZgULH5QAwP/view; HNBUMU NEET-UG 2026 Round 4 stray vacancy allotment https://drive.google.com/file/d/1hreIsA6PraKRHRt92NOIhBfsm7h5OD68/view; HNBUMU NEET-UG 2026 Round 5 special stray allotment https://drive.google.com/file/d/1fwkwr7WBY6uL-r7lEqjdhgzkb2Nsi2fQ/view"
+      },
+      "excluded": {
+        "women_horizontal": 360,
+        "dpw_horizontal": 47,
+        "wkm_horizontal": 12,
+        "ff_horizontal": 16,
+        "orphan_horizontal": 23
+      },
+      "notes": "Seat holdings after the round (a round list prints only the candidates taking part, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. State quota seats -> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence personnel, WKM, orphans)."
     },
     {
       "file": "up_2026_marks_rank.csv",

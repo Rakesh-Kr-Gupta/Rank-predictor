@@ -2683,9 +2683,134 @@ def convert_hp(src: Path, out: Path) -> dict:
     return report
 
 
+# ---- Uttarakhand (HNBUMU) ----------------------------------------------------------------------------------------
+# (pattern on the printed college name, MCC's spelling or a clean name, course, type)
+UK_INSTITUTES = [
+    (r"doon medical", "Government Doon Medcial College, Dehradun", "MBBS", "government"),
+    (r"haldwani", "UTTARANCHAL F HOSP TRUST MC", "MBBS", "government"),
+    (r"medical college, haridwar", "Government Medical college, Haridwar", "MBBS", "government"),
+    (r"soban singh jeena", "SOBAN SINGH JEENA GOVERNMENT INSTITUTE OF MEDICAL SCIENCE & RESEARCH, ALMORA", "MBBS",
+     "government"),
+    (r"veer chandra singh garhwali", "Veer Chandra Singh Garhwali Govt. Institute of Medical Science & Research",
+     "MBBS", "government"),
+    (r"jagjivan ram", "Late Jagjivan Ram Goverment medical College", "MBBS", "government"),
+    (r"himalayan institute", "Himalayan Institute of Medical Sciences, Jolly Grant, Dehradun", "MBBS", "private"),
+    (r"guru ram rai", "Shri Guru Ram Rai Institute of Medical & Health Sciences, Dehradun", "MBBS", "private"),
+    (r"gautam buddha", "Gautam Buddha Chikitsa Mahavidyalaya (dental), Dehradun", "BDS", "private"),
+    (r"seema dental", "Seema Dental College, Rishikesh", "BDS", "private"),
+    (r"uttaranchal dental", "Uttaranchal Dental College, Dehradun", "BDS", "private"),
+]
+# All-India seats of the private colleges: "ALL INDIA - MANAGEMENT QUOTA" (2023), "ALL INDIA QUOTA SEATS" (2024),
+# "ALL INDIA OPEN QUOTA SEATS" (2025-26) -- open to candidates from any state.
+UK_QUOTA = {"statequotaseats": "SQ", "statequota": "SQ", "allindiaopenquotaseats": "OPEN_STATE",
+            "allindiaquotaseats": "OPEN_STATE", "allindia-managementquota": "OPEN_STATE", "nriquotaseats": "NRI",
+            "nriquota": "NRI"}
+UK_CATEGORY = {"UR": "GEN", "SC": "SC", "ST": "ST", "OBC(NCL)": "OBC", "EWS": "EWS"}
+
+
+def _uk_institute(printed: str) -> tuple[str, str, str] | None:
+    low = printed.lower()
+    hits = [(d, c, t) for pat, d, c, t in UK_INSTITUTES if re.search(pat, low)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _uk_seat(quota: str, category: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) of an HNBUMU allotted seat, or why it is left out. Categories print as
+    BASE(SUB): UR(OPEN), SC(WOMEN), OBC(NCL)(PWD); a bare base is a seat open to every category of the quota."""
+    q = UK_QUOTA.get(re.sub(r"\s+", "", quota).lower())
+    if q is None:
+        return "unknown_quota"
+    m = re.fullmatch(r"(UR|SC|ST|OBC\(NCL\)|EWS)(?:\((\w+)\))?", re.sub(r"\s+", "", category).upper())
+    if not m:
+        return "unknown_category"
+    base, sub = UK_CATEGORY[m.group(1)], m.group(2) or "OPEN"
+    if q != "SQ":
+        return q, "GEN"  # all-India open and NRI seats in private colleges are not reserved
+    if sub == "OPEN":
+        return q, base
+    if sub == "PWD":
+        return q, base + "_PWD"
+    # WOMEN, DPW (dependants of freedom fighters / defence), FF, WKM, ORPHAN: Uttarakhand's horizontal seats
+    return f"{sub.lower()}_horizontal"
+
+
+def convert_uk(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({years: {year: {jsonl, files: [{file, round, title, url, reliability}]}}}),
+    the PDFs and the per-year JSONL of seat holdings after each round (scripts/uk_extract.py)."""
+    years = json.loads((src / "sources.json").read_text())["years"]
+    m = Manifest(out)
+    report: dict = {}
+    seen: dict = {}
+    for year, y in sorted(years.items()):
+        year = int(year)
+        rows = [json.loads(x) for x in (src / y["jsonl"]).open(encoding="utf-8")]
+        for rnd in ("R1", "R2", "R3", "STRAY"):
+            excluded: Counter = Counter()
+            groups: dict[tuple, dict] = {}
+            for r in (r for r in rows if r["round"] == rnd):
+                inst = _uk_institute(r["college"])
+                if inst is None:
+                    excluded["unknown_institute"] += 1
+                    continue
+                seat = _uk_seat(r["quota"], r["category"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                seen.setdefault((inst[0], inst[2]), Counter())[r["college"]] += 1
+                o = groups.setdefault((inst[0], inst[1], *seat), {"open": r["rank"], "close": r["rank"], "n": 0})
+                o["open"], o["close"], o["n"] = min(o["open"], r["rank"]), max(o["close"], r["rank"]), o["n"] + 1
+            if not groups:
+                continue
+            rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(c, "UK"), "course_code": crs,
+                         "authority_code": "UK_HNBUMU", "quota_code": q, "category_code": cat, "round": rnd,
+                         "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"]}
+                        for (c, crs, q, cat), o in sorted(groups.items())]
+            name_out = f"uk_{year}_{rnd.lower()}_cutoffs.csv"
+            write_csv(out / name_out, CUTOFF_FIELDS, rows_out)
+            used = [f for f in y["files"] if ROUND_ORDER[f["round"]] <= ROUND_ORDER[rnd]]
+            first = next(f for f in used if f["round"] == rnd)
+            m.put({"file": name_out, "dataset": "cutoffs", "order": 42, "rows": len(rows_out), "years": [year],
+                   "source": {"title": f"HNBUMU Uttarakhand NEET-UG allotment broadsheets {year} up to {rnd}",
+                              "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+                              "url": first["url"], "reliability": first["reliability"], "doc_kind": "allotment",
+                              "sha256": sha256_of(src / first["file"]), "data_year": year,
+                              "note": "Copies of the HNBUMU provisional allotment broadsheets from a Google Drive "
+                                      "archive. Not compared with hnbumu.ac.in. Lists used: "
+                                      + "; ".join(f"{f['title']} {f['url']}" for f in used)},
+                   "excluded": dict(excluded),
+                   "notes": "Seat holdings after the round (a round list prints only the candidates taking part, "
+                            "so every candidate's latest allotment is kept), aggregated as lowest/highest NEET "
+                            "all-India rank and seats per college / course / quota / category. State quota seats "
+                            "-> SQ with UR/SC/ST/OBC(NCL)/EWS (OPEN sub-category) and PwD -> _PWD; all-India open "
+                            "quota seats of the private colleges -> OPEN_STATE; NRI quota -> NRI. Left out: "
+                            "Uttarakhand's horizontal seats (women, dependants of freedom fighters / defence "
+                            "personnel, WKM, orphans)."})
+            report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+    cols = []
+    for (disp, typ), printed in sorted(seen.items()):
+        alt = printed.most_common(1)[0][0]
+        cols.append({"name": disp, "state_code": "UK", "institution_type": typ, "official_code": "",
+                     "alt_names": alt if alt != disp else ""})
+    write_csv(out / "uk_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(years)
+    f0 = years[newest]["files"][0]
+    m.put({"file": "uk_colleges.csv", "dataset": "colleges", "order": 30, "rows": len(cols),
+           "years": sorted(int(y) for y in years),
+           "source": {"title": "HNBUMU Uttarakhand NEET-UG allotment broadsheets — colleges",
+                      "publisher": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+                      "url": f0["url"], "reliability": "secondary", "doc_kind": "allotment",
+                      "sha256": sha256_of(src / f0["file"]), "data_year": int(newest),
+                      "note": "MCC's spelling is used for the government colleges MCC also lists (Haldwani = "
+                              "MCC's Uttaranchal Forest Hospital Trust MC), with the printed name as an "
+                              "alternative."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp", "uk"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2703,7 +2828,8 @@ def main(argv: list[str] | None = None) -> int:
           "od": lambda: convert_od(a.src, a.out),
           "cg": lambda: convert_cg(a.src, a.out),
           "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out),
-          "hp": lambda: convert_hp(a.src, a.out)}[a.kind]
+          "hp": lambda: convert_hp(a.src, a.out),
+          "uk": lambda: convert_uk(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 
