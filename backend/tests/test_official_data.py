@@ -446,3 +446,15 @@ def test_ap_2023_seat_layouts():
     assert s("OU-OC-G") == "ou_area_seat"
     assert s("APUR-OC-G") == ("OPEN_STATE", "GEN")
     assert s("B2") == ("MGMT_LOCAL", "GEN")
+
+
+def test_py_seat_types():
+    s = conv._py_seat
+    assert s("GOVERNMENT QUOTA - U.T.", "UGE", "Indira Gandhi Medical College") == ("SQ", "GEN")
+    assert s("GOVERNMENT QUOTA - U.T.", "UMB", "x") == ("SQ", "PY_MBC")
+    assert s("GOVERNMENT QUOTA - U.T.", "UOB/GSS", "x") == "gss_horizontal"
+    assert s("GOVERNMENT QUOTA - U.T.", "KGE", "x") == "karaikal_region_seat"
+    assert s("MANAGEMENT QUOTA", "AGE", "x") == ("MGMT", "GEN")
+    assert s("MANAGEMENT QUOTA", "UGE", "x") == "unexplained_category"
+    assert s("NRI / NRI SPONSORED / OCI / PIO / FN", "AGE", "x") == ("NRI", "GEN")
+    assert s("MANAGEMENT QUOTA", "AGE", "TELUGU MINORITY - Sri Venkateshwaraa") == "linguistic_minority_seat"

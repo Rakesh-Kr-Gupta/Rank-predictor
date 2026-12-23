@@ -2818,9 +2818,127 @@ def convert_uk(src: Path, out: Path) -> dict:
     return report
 
 
+# ---- Puducherry (CENTAC) -----------------------------------------------------------------------------------------
+# (pattern on the printed college name, MCC's spelling or the printed name, type)
+PY_INSTITUTES = [
+    (r"indira gandhi medical college", "Indira Gandhi Medical College & RI, Puducherry", "government"),
+    (r"pondicherry institute of medical", "Pondicherry Institute of Medical Sciences, Puducherry", "private"),
+    (r"manakula vinayagar", "Sri Manakula Vinayagar Medical College and Hospital, Puducherry", "private"),
+    (r"venkateshwaraa medical", "Sri Venkateshwaraa Medical College and Research Institute, Puducherry", "private"),
+    (r"mahatma gandhi post graduate institute of dental", "M.G.D.C. & HOSPITAL, PUDUCHERRY", "government"),
+    (r"mahe institute of dental", "Mahe Institute of Dental Sciences, Mahe", "private"),
+    (r"venkateswara dental", "Sri Venkateswara Dental College, Puducherry", "private"),
+]
+PY_COURSE = {"M.B.B.S.": "MBBS", "B.D.S.": "BDS"}
+PY_CATEGORY = {"GE": "GEN", "OB": "OBC", "SC": "SC", "ST": "ST", "EW": "EWS", "MB": "PY_MBC", "EB": "PY_EBC",
+               "BM": "PY_BCM", "BT": "PY_BT"}
+PY_REGION = {"K": "karaikal", "M": "mahe", "Y": "yanam"}
+
+
+def _py_seat(quota: str, category: str, college: str) -> tuple[str, str] | str:
+    """(quota_code, category_code) of a CENTAC allotment, or why it is left out. Government (U.T.) quota
+    categories print region + category [/ horizontal]: U = open to residents of the whole U.T., K / M / Y = seats
+    reserved for the Karaikal / Mahe / Yanam regions; GE OB SC ST EW MB EB BM BT; /GSS (government school
+    students), /FF, /ESM, /MSP are horizontal. Management and NRI seats print AGE (all candidates, general)."""
+    if college.upper().startswith("TELUGU MINORITY"):
+        return "linguistic_minority_seat"
+    cat = re.sub(r"\s+", "", category).upper()
+    if quota.startswith("GOVERNMENT"):
+        m = re.fullmatch(r"([UKMY])(GE|OB|SC|ST|EW|MB|EB|BM|BT)(?:/(\w+))?", cat)
+        if not m:
+            return "unknown_category"
+        if m.group(1) != "U":
+            return f"{PY_REGION[m.group(1)]}_region_seat"
+        if m.group(3):
+            return f"{m.group(3).lower()}_horizontal"
+        return "SQ", PY_CATEGORY[m.group(2)]
+    q = "MGMT" if quota.startswith("MANAGEMENT") else "NRI"
+    return (q, "GEN") if cat == "AGE" else "unexplained_category"
+
+
+def convert_py(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({years: {year: {jsonl, files: [{file, round, title, url, reliability}]}}}),
+    the PDFs and the per-year JSONL of seat holdings after each round (scripts/py_extract.py)."""
+    years = json.loads((src / "sources.json").read_text())["years"]
+    m = Manifest(out)
+    report: dict = {}
+    seen: dict = {}
+    for year, y in sorted(years.items()):
+        year = int(year)
+        rows = [json.loads(x) for x in (src / y["jsonl"]).open(encoding="utf-8")]
+        for rnd in ("R1", "R2", "R3", "STRAY"):
+            excluded: Counter = Counter()
+            groups: dict[tuple, dict] = {}
+            for r in (r for r in rows if r["round"] == rnd):
+                course = PY_COURSE.get(r["course"].split(" ")[0])
+                if course is None:
+                    continue  # B.A.M.S. / B.V.Sc. lists
+                low = r["college"].lower()
+                inst = [(d, t) for pat, d, t in PY_INSTITUTES if re.search(pat, low)]
+                if len(inst) != 1:
+                    excluded["unknown_institute"] += 1
+                    continue
+                seat = _py_seat(r["quota"], r["category"], r["college"])
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                disp, typ = inst[0]
+                seen.setdefault((disp, typ), Counter())[re.sub(r"^TELUGU MINORITY - ", "", r["college"])] += 1
+                o = groups.setdefault((disp, course, *seat), {"open": r["rank"], "close": r["rank"], "n": 0})
+                o["open"], o["close"], o["n"] = min(o["open"], r["rank"]), max(o["close"], r["rank"]), o["n"] + 1
+            if not groups:
+                continue
+            rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(c, "PY"), "course_code": crs,
+                         "authority_code": "PY_CENTAC", "quota_code": q, "category_code": cat, "round": rnd,
+                         "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"]}
+                        for (c, crs, q, cat), o in sorted(groups.items())]
+            name_out = f"py_{year}_{rnd.lower()}_cutoffs.csv"
+            write_csv(out / name_out, CUTOFF_FIELDS, rows_out)
+            used = [f for f in y["files"] if ROUND_ORDER[f["round"]] <= ROUND_ORDER[rnd]]
+            first = next(f for f in used if f["round"] == rnd)
+            m.put({"file": name_out, "dataset": "cutoffs", "order": 42, "rows": len(rows_out), "years": [year],
+                   "source": {"title": f"CENTAC Puducherry UG NEET provisional allotment lists {year} up to {rnd}",
+                              "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+                              "url": first["url"], "reliability": first["reliability"], "doc_kind": "allotment",
+                              "sha256": sha256_of(src / first["file"]), "data_year": year,
+                              "note": "Provisional allotment lists linked from centacpuducherry.in (UG NEET page; "
+                                      "CENTAC hosts the PDFs on Google Drive). Lists used: "
+                                      + "; ".join(f"{f['title']} {f['url']}" for f in used)},
+                   "excluded": dict(excluded),
+                   "notes": "Seat holdings after the round (a round's list prints only that round's allotments, "
+                            "so every candidate's latest allotment is kept), aggregated as lowest/highest NEET "
+                            "all-India rank and seats per college / course / quota / category. MBBS and BDS "
+                            "only. Government (U.T.) quota seats open to the whole U.T. (U) -> SQ with GEN / OBC "
+                            "/ SC / ST / EWS and Puducherry's MBC / EBC / BCM / BT; management quota -> MGMT, "
+                            "NRI / NRI-sponsored / OCI / PIO / foreign national -> NRI. Left out: seats reserved "
+                            "for the Karaikal, Mahe and Yanam regions, the horizontal seats (government school "
+                            "students, freedom fighters, ex-servicemen, sports persons) and the Telugu "
+                            "linguistic-minority seats."})
+            report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+    cols = []
+    for (disp, typ), printed in sorted(seen.items()):
+        alt = printed.most_common(1)[0][0]
+        cols.append({"name": disp, "state_code": "PY", "institution_type": typ, "official_code": "",
+                     "alt_names": alt if alt != disp else ""})
+    write_csv(out / "py_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(years)
+    f0 = years[newest]["files"][0]
+    m.put({"file": "py_colleges.csv", "dataset": "colleges", "order": 30, "rows": len(cols),
+           "years": sorted(int(y) for y in years),
+           "source": {"title": "CENTAC Puducherry UG NEET allotment lists — colleges",
+                      "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+                      "url": f0["url"], "reliability": f0["reliability"], "doc_kind": "allotment",
+                      "sha256": sha256_of(src / f0["file"]), "data_year": int(newest),
+                      "note": "MCC's spelling is used for the colleges MCC also lists, with the CENTAC name as an "
+                              "alternative."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp", "uk"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp", "uk", "py"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2839,7 +2957,8 @@ def main(argv: list[str] | None = None) -> int:
           "cg": lambda: convert_cg(a.src, a.out),
           "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out),
           "hp": lambda: convert_hp(a.src, a.out),
-          "uk": lambda: convert_uk(a.src, a.out)}[a.kind]
+          "uk": lambda: convert_uk(a.src, a.out),
+          "py": lambda: convert_py(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

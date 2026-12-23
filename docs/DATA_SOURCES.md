@@ -70,6 +70,7 @@
 | Cutoffs: Andhra Pradesh (Dr. NTR UHS; MBBS, competent-authority quota by AU / SVU local area and unreserved, with BC-A..E / SC-I..III / PwD, minority, management B1 / B2 (local), NRI) | **2023–2026** (16 files, 9,029 rows; secondary) | NTRUHS college-wise allotment lists, all phases (Drive copies) | 2017–2023, BDS |
 | Cutoffs: Himachal Pradesh (AMRU; MBBS + BDS, HP Quota with General / SC / ST / OBC / EWS / PwD, management, NRI) | **2023–2026** (16 files, 1,053 rows; secondary) | AMRU seat allocation lists of every round + merit lists for the all-India rank (Drive copies) | 2017–2023 |
 | Cutoffs: Uttarakhand (HNBUMU; MBBS + BDS, state quota with UR / SC / ST / OBC / EWS / PwD, all-India open quota of private colleges, NRI) | **2023–2026** (15 files, 806 rows; secondary) | HNBUMU provisional allotment broadsheets of every round (Google Drive copies, not yet compared with hnbumu.ac.in) |
+| Cutoffs: Puducherry (CENTAC; MBBS + BDS, government U.T. quota with GEN / OBC / SC / ST / EWS / MBC / EBC / BCM / BT, management, NRI) | **2026** (4 files, 188 rows; official) | CENTAC provisional allotment lists of every round, linked from centacpuducherry.in |
 | Cutoffs: Chhattisgarh (DME CG; MBBS + BDS, government quota incl. PwD, management, NRI, minority) | **2024–2026** (12 files, 941 rows; secondary) | CG NEET-UG allotment lists (Drive copies); round 1 checked against the official OR-CR lists | 2017–2023 |
 | Cutoffs: Odisha (OJEE; MBBS + BDS, state quota incl. SEBC from 2026 + PwD, NRI) | **2023–2026** (13 files, 1,026 rows; secondary) | OJEE allotment lists; NEET AIR for 2023–2025 from OJEE state merit lists (Drive copies, not compared with ojee.nic.in) | 2017–2022 |
 | Cutoffs: Gujarat (ACPUGMEC; MBBS + BDS, government seats incl. PwD, municipal local seats, management, NRI) | **2023–2026** (16 files, 4,420 rows; secondary) | ACPUGMEC merit-wise allotment lists (Drive copies; medadmgujarat.ncode.in not reachable from the build network) | 2017–2022 |
@@ -84,7 +85,7 @@
 
 **What users see meanwhile:**
 - **Rank predictor:** an AIR range, labelled with the years used (2018–2026 marks–rank points).
-- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
+- **College analysis:** MCC all-India seats (2019–2026) plus Madhya Pradesh, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, Puducherry, Haryana and Bihar state-quota seats. NRI, minority, institution-internal, CW and ESIC-IP seats appear only when the student asks for them.
 - **Gaps:** shown as "no verified data", never as numbers.
 
 ### First-load plan (recommended order)

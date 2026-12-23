@@ -636,6 +636,25 @@
       "notes": "R2 = seat held after round 2 (new allotments plus retained round-1 seats)."
     },
     {
+      "file": "py_colleges.csv",
+      "dataset": "colleges",
+      "order": 30,
+      "rows": 7,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "CENTAC Puducherry UG NEET allotment lists — colleges",
+        "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+        "url": "https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "1818c335ad6dd5e6e5deeb51d0cbcae6b94db45c20173faa04eb97e657e0c1c6",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the colleges MCC also lists, with the CENTAC name as an alternative."
+      }
+    },
+    {
       "file": "uk_colleges.csv",
       "dataset": "colleges",
       "order": 30,
@@ -6384,6 +6403,125 @@
         "data_year": 2026
       },
       "dropped_out_of_order": 0
+    },
+    {
+      "file": "py_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 36,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "CENTAC Puducherry UG NEET provisional allotment lists 2026 up to R1",
+        "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+        "url": "https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "1818c335ad6dd5e6e5deeb51d0cbcae6b94db45c20173faa04eb97e657e0c1c6",
+        "data_year": 2026,
+        "note": "Provisional allotment lists linked from centacpuducherry.in (UG NEET page; CENTAC hosts the PDFs on Google Drive). Lists used: CENTAC UG NEET 2026 Round 1 provisional allotment list https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view"
+      },
+      "excluded": {
+        "karaikal_region_seat": 16,
+        "mahe_region_seat": 2,
+        "ff_horizontal": 7,
+        "esm_horizontal": 4,
+        "gss_horizontal": 13,
+        "msp_horizontal": 3,
+        "yanam_region_seat": 3
+      },
+      "notes": "Seat holdings after the round (a round's list prints only that round's allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. MBBS and BDS only. Government (U.T.) quota seats open to the whole U.T. (U) -> SQ with GEN / OBC / SC / ST / EWS and Puducherry's MBC / EBC / BCM / BT; management quota -> MGMT, NRI / NRI-sponsored / OCI / PIO / foreign national -> NRI. Left out: seats reserved for the Karaikal, Mahe and Yanam regions, the horizontal seats (government school students, freedom fighters, ex-servicemen, sports persons) and the Telugu linguistic-minority seats."
+    },
+    {
+      "file": "py_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 50,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "CENTAC Puducherry UG NEET provisional allotment lists 2026 up to R2",
+        "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+        "url": "https://drive.google.com/file/d/1fFxGO86-9cZW77UzpSAIhutPikcR3DKl/view",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "ce9658cec26bfc64e45d927c5012d1dda3a10b8971cb86ee3ba423eab56739b1",
+        "data_year": 2026,
+        "note": "Provisional allotment lists linked from centacpuducherry.in (UG NEET page; CENTAC hosts the PDFs on Google Drive). Lists used: CENTAC UG NEET 2026 Round 1 provisional allotment list https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view; CENTAC UG NEET 2026 Round 2 provisional allotment list https://drive.google.com/file/d/1fFxGO86-9cZW77UzpSAIhutPikcR3DKl/view"
+      },
+      "excluded": {
+        "karaikal_region_seat": 30,
+        "mahe_region_seat": 3,
+        "ff_horizontal": 13,
+        "esm_horizontal": 6,
+        "gss_horizontal": 19,
+        "msp_horizontal": 3,
+        "yanam_region_seat": 4,
+        "linguistic_minority_seat": 2
+      },
+      "notes": "Seat holdings after the round (a round's list prints only that round's allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. MBBS and BDS only. Government (U.T.) quota seats open to the whole U.T. (U) -> SQ with GEN / OBC / SC / ST / EWS and Puducherry's MBC / EBC / BCM / BT; management quota -> MGMT, NRI / NRI-sponsored / OCI / PIO / foreign national -> NRI. Left out: seats reserved for the Karaikal, Mahe and Yanam regions, the horizontal seats (government school students, freedom fighters, ex-servicemen, sports persons) and the Telugu linguistic-minority seats."
+    },
+    {
+      "file": "py_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 51,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "CENTAC Puducherry UG NEET provisional allotment lists 2026 up to R3",
+        "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+        "url": "https://drive.google.com/file/d/1YsZpbj7YGEv1rqj5ip1fITGTZMbMcIyk/view",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "10262ffc83aa8233260eee11d6c8e045e06f6522a6211acafea444ee7efbea26",
+        "data_year": 2026,
+        "note": "Provisional allotment lists linked from centacpuducherry.in (UG NEET page; CENTAC hosts the PDFs on Google Drive). Lists used: CENTAC UG NEET 2026 Round 1 provisional allotment list https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view; CENTAC UG NEET 2026 Round 2 provisional allotment list https://drive.google.com/file/d/1fFxGO86-9cZW77UzpSAIhutPikcR3DKl/view; CENTAC UG NEET 2026 Round 3 provisional allotment list https://drive.google.com/file/d/1YsZpbj7YGEv1rqj5ip1fITGTZMbMcIyk/view"
+      },
+      "excluded": {
+        "yanam_region_seat": 5,
+        "karaikal_region_seat": 34,
+        "mahe_region_seat": 5,
+        "ff_horizontal": 15,
+        "esm_horizontal": 6,
+        "gss_horizontal": 21,
+        "msp_horizontal": 4,
+        "linguistic_minority_seat": 2
+      },
+      "notes": "Seat holdings after the round (a round's list prints only that round's allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. MBBS and BDS only. Government (U.T.) quota seats open to the whole U.T. (U) -> SQ with GEN / OBC / SC / ST / EWS and Puducherry's MBC / EBC / BCM / BT; management quota -> MGMT, NRI / NRI-sponsored / OCI / PIO / foreign national -> NRI. Left out: seats reserved for the Karaikal, Mahe and Yanam regions, the horizontal seats (government school students, freedom fighters, ex-servicemen, sports persons) and the Telugu linguistic-minority seats."
+    },
+    {
+      "file": "py_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 51,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "CENTAC Puducherry UG NEET provisional allotment lists 2026 up to STRAY",
+        "publisher": "Centralised Admission Committee (CENTAC), Puducherry",
+        "url": "https://drive.google.com/file/d/1MgtwCYUA0kuXNU8ZKv-hQXstxTOkPBGT/view",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "01dcc3c525c6e1b449ebd2d3e36a2387a8cf6732830b73cf825d156858fc6667",
+        "data_year": 2026,
+        "note": "Provisional allotment lists linked from centacpuducherry.in (UG NEET page; CENTAC hosts the PDFs on Google Drive). Lists used: CENTAC UG NEET 2026 Round 1 provisional allotment list https://drive.google.com/file/d/1iAWxPaKbOcZlWJfzqsbsStstcxtbzYLN/view; CENTAC UG NEET 2026 Round 2 provisional allotment list https://drive.google.com/file/d/1fFxGO86-9cZW77UzpSAIhutPikcR3DKl/view; CENTAC UG NEET 2026 Round 3 provisional allotment list https://drive.google.com/file/d/1YsZpbj7YGEv1rqj5ip1fITGTZMbMcIyk/view; CENTAC UG NEET 2026 Stray round provisional allotment list (existing candidates) https://drive.google.com/file/d/1MgtwCYUA0kuXNU8ZKv-hQXstxTOkPBGT/view; CENTAC UG NEET 2026 Stray round provisional allotment list (fresh candidates) https://drive.google.com/file/d/1XmSOd7drQbgHpRNDfhKxax1i-4zDlDZZ/view; CENTAC UG NEET 2026 Stray two provisional allotment list https://drive.google.com/file/d/1553p88CZIzvBm8SDQh5fSyCdAmkQUJzM/view; CENTAC UG NEET 2026 Special stray provisional allotment list (medical / dental) https://drive.google.com/file/d/1ViTEDmE-_HTDEmUNouKyONERZ0OfWzrC/view; CENTAC UG NEET 2026 Special stray two provisional allotment list (dental) https://drive.google.com/file/d/1lanfYf8HF0m3hi3zAvjP0Q0JJUkK_V5J/view; CENTAC UG NEET 2026 MQ MBBS special stray 2 provisional allotment list https://drive.google.com/file/d/1dBndvjWEbd7dkgq_AKFCczmtkqYshKl9/view"
+      },
+      "excluded": {
+        "yanam_region_seat": 5,
+        "karaikal_region_seat": 34,
+        "mahe_region_seat": 5,
+        "ff_horizontal": 15,
+        "esm_horizontal": 6,
+        "gss_horizontal": 21,
+        "msp_horizontal": 4,
+        "linguistic_minority_seat": 2
+      },
+      "notes": "Seat holdings after the round (a round's list prints only that round's allotments, so every candidate's latest allotment is kept), aggregated as lowest/highest NEET all-India rank and seats per college / course / quota / category. MBBS and BDS only. Government (U.T.) quota seats open to the whole U.T. (U) -> SQ with GEN / OBC / SC / ST / EWS and Puducherry's MBC / EBC / BCM / BT; management quota -> MGMT, NRI / NRI-sponsored / OCI / PIO / foreign national -> NRI. Left out: seats reserved for the Karaikal, Mahe and Yanam regions, the horizontal seats (government school students, freedom fighters, ex-servicemen, sports persons) and the Telugu linguistic-minority seats."
     },
     {
       "file": "rj_2023_marks_rank.csv",

@@ -7,7 +7,7 @@
 
 | Suite | Result | Command |
 |---|---|---|
-| Backend unit + integration + security (pytest), incl. loading all official data files (MCC, MP, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, UP, Haryana, Bihar, NTA) | **89 / 89 passed** (23 Dec) | `cd backend && pytest -q` |
+| Backend unit + integration + security (pytest), incl. loading all official data files (MCC, MP, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, Puducherry, UP, Haryana, Bihar, NTA) | **97 / 97 passed** (23 Dec; the 2 OCR tests need the `tesseract` binary, installed with `apt-get install tesseract-ocr tesseract-ocr-hin`) | `cd backend && pytest -q` |
 | Backend lint (ruff) | clean | `ruff check app tests` |
 | Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
 | Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |
