@@ -2936,9 +2936,216 @@ def convert_py(src: Path, out: Path) -> dict:
     return report
 
 
+TN_COMMUNITY = {"OC": "GEN", "BC": "OBC", "BCM": "TN_BCM", "MBC&DNC": "TN_MBC", "SC": "SC", "SCA": "TN_SCA", "ST": "ST"}
+TN_TYPE = {"Govt. Colleges": "government", "SF Colleges": "private", "Private": "private"}
+TN_HORIZONTAL = re.compile(r"PWD|SPORTS|EXSERVICEMEN|EX-SERVICEMEN|FREEDOM", re.I)
+TN_MINORITY = re.compile(r"MINORITY|NETWORK|CMC|IRT|WARD", re.I)
+
+
+def _tn_seat(r: dict) -> tuple | str:
+    cat = " ".join(re.sub(r"\b(?:R|Re|Ret|Reta|Retai|Retain|Retained)\b", " ", r["category"] or "").split())
+    if r["quota"] == "A1":
+        return "esic_insured_persons_quota"
+    if TN_HORIZONTAL.search(cat):
+        return "horizontal_seat"
+    if TN_MINORITY.search(cat):
+        return "minority_or_institution_seat"
+    if r["quota"] == "NRI" or re.search(r"\bNRI\b", cat):
+        return ("NRI", "GEN")
+    if r["quota"] == "MQ":
+        return ("MGMT", "GEN") if cat in ("", "Quota", "OPEN", "Management Quota") else "unexplained_category"
+    if r["quota"] == "GQ" and r["list"] == "GQ":
+        if cat:
+            return "unexplained_category"
+        c = TN_COMMUNITY.get(r["community"] or "")
+        return ("SQ", c) if c else "community_not_read"
+    return "other_quota"
+
+
+def tn_air_table(out: Path, year: int) -> dict[int, int]:
+    """Largest NEET all-India rank seen at each NEET mark in the same year's official (mark, AIR) points."""
+    by_mark: dict[int, list] = defaultdict(list)
+    for f in sorted(out.glob(f"*_{year}*marks_rank.csv")):
+        for row in csv.DictReader(f.open(encoding="utf-8")):
+            by_mark[int(float(row["marks"]))].append(int(row["rank"]))
+    return {mk: max(v) for mk, v in by_mark.items()} | {-mk - 1: min(v) for mk, v in by_mark.items()}
+
+
+def _tn_air(table: dict[int, int], mark: int) -> int | None:
+    if mark in table:
+        return table[mark]
+    lower = [mk for mk in table if 0 <= mk < mark]
+    higher = [mk for mk in table if mk > mark]
+    if not lower or not higher:
+        return None  # outside the marks the year's (mark, AIR) points cover
+    return table[-max(lower) - 1] - 1  # every candidate with this mark ranks ahead of the next lower mark seen
+
+
+TN_GENERIC = {"MEDICAL", "COLLEGE", "COLL", "HOSPITAL", "HOSPITALS", "GOVT", "GOVERNMENT", "AND", "INSTITUTE",
+              "RESEARCH", "OF", "THE", "SCIENCES", "MC", "M", "C", "DENTAL", "TN", "CHENNAI"}
+
+
+def _tn_tokens(n: str) -> set[str]:
+    return {t for t in re.findall(r"[A-Z]+", n.upper()) if t not in TN_GENERIC and len(t) > 2}
+
+
+def _tn_token_match(name: str, mcc_names: list[str]) -> set[str]:
+    """MCC prints some TN colleges truncated or abbreviated: match when the distinctive words agree and the
+    course kind (dental or not) is the same."""
+    tn = _tn_tokens(name)
+    dental = "DENTAL" in name.upper()
+    inst = "INSTITUTE" in name.upper()
+    hits = {m for m in mcc_names if ("DENTAL" in m.upper()) == dental and ("INSTITUTE" in m.upper()) == inst and _tn_tokens(m)
+            and (tn <= _tn_tokens(m) or (_tn_tokens(m) <= tn and len(_tn_tokens(m)) >= 2 and "GOV" in m.upper()))}
+    return hits if len(hits) == 1 else set()
+
+
+def _tn_clean(n: str) -> str:
+    n = re.sub(r"\s*\(PRIVATE UNIVERSITY\)|,\s*TAMIL NADU\b", "", n)
+    return re.sub(r"\s+", " ", re.sub(r"\s*,\s*", ", ", n)).strip(" .,")
+
+
+def _tn_canon(names: Counter) -> dict[str, str]:
+    """Spelling of each printed college name to use: a row's wrapped name can lose its last line or pick up a
+    stray word, and the lists spell a few colleges differently between years. Names printed at least 20 times
+    are the candidates; a variant joins the most-printed candidate whose letters start with it (or the other way
+    round) or that differs by a letter or two. Anything else stays unmatched (left out as college_not_read)."""
+    import difflib
+
+    full = [n for n, c in names.most_common() if c >= 20 and len(n) >= 12]
+    target: dict[str, str] = {}
+    for n in full:
+        k = _name_key(n)
+        for t in list(dict.fromkeys(target.values())):
+            kt = _name_key(t)
+            if ("dental" in k) != ("dental" in kt):
+                continue
+            if kt.startswith(k) or k.startswith(kt) or difflib.SequenceMatcher(None, k, kt).ratio() >= 0.93:
+                target[n] = t if ("," in t or "," not in n) else n
+                if target[n] == n:
+                    for v, tt in list(target.items()):
+                        if tt == t:
+                            target[v] = n
+                break
+        else:
+            target[n] = n
+    for n in names:
+        if n in target or len(n) < 12:
+            continue
+        k = _name_key(n)
+        hits = {t for v, t in target.items() if (_name_key(v).startswith(k) or _name_key(v).endswith(k))
+                and ("dental" in k) == ("dental" in _name_key(v))}
+        if len(hits) == 1:
+            target[n] = hits.pop()
+    return target
+
+
+def convert_tn(src: Path, out: Path) -> dict:
+    """``src`` holds sources.json ({years: {year: {jsonl, files: [{file, round, title, url, reliability}]}}}) and
+    the per-year JSONL from scripts/tn_extract.py. TN lists print the NEET mark, not the AIR: each candidate's AIR
+    is the largest AIR the same year's (mark, AIR) points show for that mark (see tn_air_table)."""
+    years = json.loads((src / "sources.json").read_text())["years"]
+    m = Manifest(out)
+    report: dict = {}
+    mcc = {}
+    mcc_file = out / "mcc_colleges.csv"
+    if mcc_file.exists():
+        for row in csv.DictReader(mcc_file.open(encoding="utf-8")):
+            if row["state_code"] == "TN":
+                for n in [row["name"]] + [a for a in (row.get("alt_names") or "").split("|") if a]:
+                    mcc.setdefault(_name_key(n), set()).add(row["name"])
+    mcc_names = sorted({n for v in mcc.values() for n in v})
+    every = Counter(_tn_clean(json.loads(x)["college"]) for y in years.values()
+                    for x in (src / y["jsonl"]).open(encoding="utf-8") if json.loads(x)["quota"])
+    canon = _tn_canon(every)
+    colleges: dict[str, dict] = {}
+    for year, y in sorted(years.items()):
+        year = int(year)
+        table = tn_air_table(out, year)
+        rows = [json.loads(x) for x in (src / y["jsonl"]).open(encoding="utf-8")]
+        snap = canon.get
+        for rnd in ("R1", "R2", "R3", "STRAY"):
+            excluded: Counter = Counter()
+            groups: dict[tuple, dict] = {}
+            for r in (r for r in rows if r["round"] == rnd):
+                if not r["quota"]:
+                    continue  # not allotted / discontinued
+                seat = _tn_seat(r)
+                if isinstance(seat, str):
+                    excluded[seat] += 1
+                    continue
+                name = snap(_tn_clean(r["college"]))
+                if name is None:
+                    excluded["college_not_read"] += 1
+                    continue
+                air = _tn_air(table, r["mark"]) if r["mark"] is not None else None
+                if air is None:
+                    excluded["mark_outside_air_points"] += 1
+                    continue
+                hits = mcc.get(_name_key(name), set()) or mcc.get(_name_key(name.rsplit(",", 1)[0]), set()) \
+                    or _tn_token_match(name, mcc_names)
+                disp = next(iter(hits)) if len(hits) == 1 else name.title()
+                info = colleges.setdefault(disp, {"types": Counter(), "printed": Counter()})
+                info["types"][TN_TYPE.get(r["ctype"], "unverified")] += 1
+                info["printed"][name] += 1
+                o = groups.setdefault((disp, r["course"], *seat), {"open": air, "close": air, "n": 0, "marks": []})
+                o["open"], o["close"], o["n"] = min(o["open"], air), max(o["close"], air), o["n"] + 1
+                o["marks"].append(r["mark"])
+            if not groups:
+                continue
+            rows_out = [{"exam_code": "NEET_UG", "year": year, "college": college_ref(c, "TN"), "course_code": crs,
+                         "authority_code": "TN_DME", "quota_code": q, "category_code": cat, "round": rnd,
+                         "opening_rank": o["open"], "closing_rank": o["close"], "seats_allotted": o["n"],
+                         "closing_marks": min(o["marks"])}
+                        for (c, crs, q, cat), o in sorted(groups.items())]
+            name_out = f"tn_{year}_{rnd.lower()}_cutoffs.csv"
+            write_csv(out / name_out, CUTOFF_FIELDS + ["closing_marks"], rows_out)
+            used = [f for f in y["files"] if f["round"] == rnd]
+            m.put({"file": name_out, "dataset": "cutoffs", "order": 42, "rows": len(rows_out), "years": [year],
+                   "source": {"title": f"Tamil Nadu MBBS/BDS provisional allotment lists {year}, {rnd}",
+                              "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+                              "url": used[0]["url"], "reliability": used[0]["reliability"], "doc_kind": "allotment",
+                              "sha256": sha256_of(src / used[0]["file"]), "data_year": year,
+                              "note": "Lists used: " + "; ".join(f"{f['title']} {f['url']}" for f in used)},
+                   "excluded": dict(excluded),
+                   "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the "
+                            "lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from "
+                            "the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / "
+                            "Haryana / UP lists in this data centre) show for that mark, so they are accurate to "
+                            "the width of one mark's tie band (about 1-2%). The lists do not print the reserved "
+                            "category a seat was filled under, so government-quota rows are grouped by the "
+                            "candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing "
+                            "rank is the last rank of that community allotted (on an open or a reserved seat). "
+                            + (f"The {rnd} lists print every seat holder after the round (retained and newly "
+                               "allotted). " if rnd in ("R2", "R3") else "")
+                            + ("STRAY holds only the allotments made in the stray / special stray rounds. "
+                               if rnd == "STRAY" else "")
+                            + "Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC "
+                              "insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / "
+                              "IRT-ward seats."})
+            report[name_out] = {"rows": len(rows_out), "excluded": dict(excluded)}
+    cols = [{"name": d, "state_code": "TN", "institution_type": i["types"].most_common(1)[0][0], "official_code": "",
+             "alt_names": i["printed"].most_common(1)[0][0] if i["printed"].most_common(1)[0][0] != d else ""}
+            for d, i in sorted(colleges.items())]
+    write_csv(out / "tn_colleges.csv", COLLEGE_FIELDS + ["official_code", "alt_names"], cols)
+    newest = max(years)
+    f0 = years[newest]["files"][0]
+    m.put({"file": "tn_colleges.csv", "dataset": "colleges", "order": 30, "rows": len(cols),
+           "years": sorted(int(y) for y in years),
+           "source": {"title": "Tamil Nadu MBBS/BDS allotment lists — colleges",
+                      "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+                      "url": f0["url"], "reliability": f0["reliability"], "doc_kind": "allotment",
+                      "sha256": sha256_of(src / f0["file"]), "data_year": int(newest),
+                      "note": "MCC's spelling is used for the colleges MCC also lists. Type from the list's column "
+                              "(Govt. Colleges -> government; self-financing and private-university -> private)."}})
+    m.save()
+    report["colleges"] = len(cols)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp", "uk", "py"))
+    ap.add_argument("kind", choices=("nta", "haryana", "haryana-pdf", "bihar", "bihar-oc", "mcc", "mp", "rj", "up", "wb", "mh", "gj", "od", "cg", "tg", "ap", "hp", "uk", "py", "tn"))
     ap.add_argument("--src", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", type=int, default=2024)
@@ -2958,7 +3165,8 @@ def main(argv: list[str] | None = None) -> int:
           "tg": lambda: convert_tg(a.src, a.out), "ap": lambda: convert_ap(a.src, a.out),
           "hp": lambda: convert_hp(a.src, a.out),
           "uk": lambda: convert_uk(a.src, a.out),
-          "py": lambda: convert_py(a.src, a.out)}[a.kind]
+          "py": lambda: convert_py(a.src, a.out),
+          "tn": lambda: convert_tn(a.src, a.out)}[a.kind]
     print(json.dumps(fn(), indent=2))
     return 0
 

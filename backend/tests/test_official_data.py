@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -458,3 +459,27 @@ def test_py_seat_types():
     assert s("MANAGEMENT QUOTA", "UGE", "x") == "unexplained_category"
     assert s("NRI / NRI SPONSORED / OCI / PIO / FN", "AGE", "x") == ("NRI", "GEN")
     assert s("MANAGEMENT QUOTA", "AGE", "TELUGU MINORITY - Sri Venkateshwaraa") == "linguistic_minority_seat"
+
+
+def test_tn_seat_types_and_mark_to_air():
+    s = conv._tn_seat
+    gq = {"list": "GQ", "quota": "GQ", "category": "", "community": "MBC&DNC"}
+    assert s(gq) == ("SQ", "TN_MBC")
+    assert s({**gq, "community": "OC"}) == ("SQ", "GEN")
+    assert s({**gq, "category": "PWD"}) == "horizontal_seat"
+    assert s({**gq, "quota": "A1"}) == "esic_insured_persons_quota"
+    mq = {"list": "MQ", "quota": "MQ", "category": "Management Retained Quota", "community": None}
+    assert s(mq) == ("MGMT", "GEN")
+    assert s({**mq, "category": "Telugu Minority"}) == "minority_or_institution_seat"
+    assert s({**mq, "quota": "NRI", "category": "NRI"}) == ("NRI", "GEN")
+    # largest AIR seen at a mark; a mark between two seen marks ranks ahead of the next lower one
+    table = {600: 9900, -601: 9800, 598: 10400, -599: 10300}
+    assert conv._tn_air(table, 600) == 9900
+    assert conv._tn_air(table, 599) == 10299
+    assert conv._tn_air(table, 700) is None
+    canon = conv._tn_canon(Counter({"MADRAS MEDICAL COLLEGE, CHENNAI": 300, "MADRAS MEDICAL COLLEGE": 25,
+                                    "SREE MOOKAMBIKA INSTITUTE OF DENTAL SCIENCES, KANYAKUMARI": 80,
+                                    "SREE MOOKAMBIKA INSTITUTE OF MEDICAL SCIENCES, KANYAKUMARI": 90}))
+    assert canon["MADRAS MEDICAL COLLEGE"] == "MADRAS MEDICAL COLLEGE, CHENNAI"
+    assert canon["SREE MOOKAMBIKA INSTITUTE OF DENTAL SCIENCES, KANYAKUMARI"] != \
+        canon["SREE MOOKAMBIKA INSTITUTE OF MEDICAL SCIENCES, KANYAKUMARI"]

@@ -83,6 +83,9 @@ STATE_CATEGORIES = [  # (code, name, base_category)
     ("AP_SC1", "Andhra Pradesh SC Group I (SC sub-classification, 2025 onwards)", "SC"),
     ("AP_SC2", "Andhra Pradesh SC Group II (SC sub-classification, 2025 onwards)", "SC"),
     ("AP_SC3", "Andhra Pradesh SC Group III (SC sub-classification, 2025 onwards)", "SC"),
+    ("TN_BCM", "Tamil Nadu Backward Class Muslims (BCM)", "OBC"),
+    ("TN_MBC", "Tamil Nadu Most Backward Classes & Denotified Communities (MBC & DNC)", "OBC"),
+    ("TN_SCA", "Tamil Nadu Scheduled Caste Arunthathiyars (SCA)", "SC"),
     ("OD_SEBC", "Odisha Socially & Educationally Backward Class (SEBC)", "OBC"),
 ]
 
@@ -108,6 +111,8 @@ STATE_AUTHORITIES = [  # (code, name, state, website)
      "https://centacpuducherry.in"),
     ("UK_HNBUMU", "Hemwati Nandan Bahuguna Uttarakhand Medical Education University (UK NEET-UG counselling)", "UK",
      "https://hnbumu.ac.in"),
+    ("TN_DME", "Selection Committee, Directorate of Medical Education, Tamil Nadu (MBBS/BDS counselling)", "TN",
+     "https://tnmedicalselection.net"),
     ("OD_OJEE", "Odisha Joint Entrance Examination (OJEE) Committee, Bhubaneswar (MBBS/BDS state quota)", "OD",
      "https://ojee.nic.in"),
 ]

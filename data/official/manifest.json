@@ -655,6 +655,28 @@
       }
     },
     {
+      "file": "tn_colleges.csv",
+      "dataset": "colleges",
+      "order": 30,
+      "rows": 88,
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS allotment lists — colleges",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://tnmedicalselection.net/news/27082026021010.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "576dab7139a68e04e4375ea7c5401197836e1a9ab0d33229a4f0301c9a74c1e0",
+        "data_year": 2026,
+        "note": "MCC's spelling is used for the colleges MCC also lists. Type from the list's column (Govt. Colleges -> government; self-financing and private-university -> private)."
+      }
+    },
+    {
       "file": "uk_colleges.csv",
       "dataset": "colleges",
       "order": 30,
@@ -6562,6 +6584,318 @@
         "note": "Lists used: 2026_R1.pdf, 2026_R1_rev.pdf, 2026_R2_rev.pdf, 2026_R3.pdf, 2026_R4_stray_rev.pdf, 2026_R5_special.pdf"
       },
       "dropped_out_of_order": 0
+    },
+    {
+      "file": "tn_2023_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 582,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2023, R1",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1Eaywa0ZACONVwZoumXzg6n6E9EeoKrAK/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "513e82c441137d75c9ab2dfe336f82277457651df1f504c69852010b6cea058c",
+        "data_year": 2023,
+        "note": "Lists used: TN 2023 Government quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/1Eaywa0ZACONVwZoumXzg6n6E9EeoKrAK/view; TN 2023 Management quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/1MROPiDY9sJ7scic0QTHSHpTebC4NolI9/view"
+      },
+      "excluded": {
+        "mark_outside_air_points": 1,
+        "minority_or_institution_seat": 624,
+        "esic_insured_persons_quota": 90,
+        "college_not_read": 1,
+        "unexplained_category": 1
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2023_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 574,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2023, R2",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1lh-i8s0R26OWWKlElmRNi7GbTjpotJJa/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "d8e6a0f916803018661c8163a135491869fff5d920af799bac57f52a2db8ceaf",
+        "data_year": 2023,
+        "note": "Lists used: TN 2023 Government quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/1lh-i8s0R26OWWKlElmRNi7GbTjpotJJa/view; TN 2023 Management quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/1Xtp7rrlRO2T1IwxWd9VUmR5Vvl7yY6p0/view"
+      },
+      "excluded": {
+        "minority_or_institution_seat": 560,
+        "esic_insured_persons_quota": 90,
+        "college_not_read": 8,
+        "unexplained_category": 14,
+        "other_quota": 1
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R2 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2023_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 577,
+      "years": [
+        2023
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2023, R3",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1Mk-eoGT4o_qeH6LIJk9ZI1-BpfyiY1gu/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5d8c6b27159f9f44737b7eb63a9c0d2c565f04f223b71d54efd930a68fc37274",
+        "data_year": 2023,
+        "note": "Lists used: TN 2023 Government quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/1Mk-eoGT4o_qeH6LIJk9ZI1-BpfyiY1gu/view; TN 2023 Management quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/1stDfcOgI4P5NJq8gO0gT7MebLENcwwzI/view"
+      },
+      "excluded": {
+        "esic_insured_persons_quota": 90,
+        "college_not_read": 3,
+        "mark_outside_air_points": 1
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R3 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2024_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 597,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2024, R1",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/13N3vgIAnayHfT3rOOEdIIKfn7kYekJWO/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "5f4e3273740a6b054831cb4b1811446ef5255d96ddf8682291f420ea2957ac07",
+        "data_year": 2024,
+        "note": "Lists used: TN 2024 Government quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/13N3vgIAnayHfT3rOOEdIIKfn7kYekJWO/view; TN 2024 Management quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/1axy6CaTYp6tyDbrHBtba2QH0wv4_KDBV/view"
+      },
+      "excluded": {
+        "mark_outside_air_points": 11,
+        "minority_or_institution_seat": 586,
+        "esic_insured_persons_quota": 91
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2024_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 595,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2024, R2",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1eqQD4p2pUxcnYerB7URaDndkbwzbNp7l/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "29aaf4079b8489308ac212485a274c7acdf489b1c3f472eb75551a85645edc27",
+        "data_year": 2024,
+        "note": "Lists used: TN 2024 Government quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/1eqQD4p2pUxcnYerB7URaDndkbwzbNp7l/view; TN 2024 Management quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/17ppMVyOvJypJAQ4XztTKvzBhMVMGJqQ4/view"
+      },
+      "excluded": {
+        "mark_outside_air_points": 2,
+        "minority_or_institution_seat": 581,
+        "esic_insured_persons_quota": 91,
+        "college_not_read": 18,
+        "unexplained_category": 1
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R2 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2024_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 601,
+      "years": [
+        2024
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2024, R3",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/17T2id4YzkDYJSi9Bx-USTBu6A2S8b1We/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "09b2e4cbee2db2f27048ec050c8d88f8880f8c49b034ddee292c728fb5f5ab24",
+        "data_year": 2024,
+        "note": "Lists used: TN 2024 Government quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/17T2id4YzkDYJSi9Bx-USTBu6A2S8b1We/view; TN 2024 Management quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/1co9u-uzfre6HPnulNuyuI1ckKdGnhdeC/view"
+      },
+      "excluded": {
+        "minority_or_institution_seat": 50,
+        "esic_insured_persons_quota": 91,
+        "college_not_read": 12,
+        "mark_outside_air_points": 10,
+        "other_quota": 3
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R3 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2025_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 608,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2025, R1",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1zX4NtwYveq2zVq4t1C7nTCeatK2RyCxy/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "33474ffa7a49582c2cacda018ce7f9e3c7b9d3b3b738134c7d112d25df1e35e6",
+        "data_year": 2025,
+        "note": "Lists used: TN 2025 Government quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/1zX4NtwYveq2zVq4t1C7nTCeatK2RyCxy/view; TN 2025 Management quota round 1 allotment list (Drive copy) https://drive.google.com/file/d/16NnzSqOJpJ_QFpA9ZxNf6O4EhhVOmUfO/view"
+      },
+      "excluded": {
+        "mark_outside_air_points": 1,
+        "minority_or_institution_seat": 651,
+        "esic_insured_persons_quota": 91,
+        "college_not_read": 2
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2025_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 599,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2025, R2",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1Xr2j3-larsKxdODvucqPNQYDVSbLjli3/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "6a19fff6c11d77a12b5c436c80f2a0b218a90d8c14061a6475cc39780c63bf5a",
+        "data_year": 2025,
+        "note": "Lists used: TN 2025 Government quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/1Xr2j3-larsKxdODvucqPNQYDVSbLjli3/view; TN 2025 Management quota round 2 allotment list (Drive copy) https://drive.google.com/file/d/1RwaS9j6weJXSETy6YcQTHcWUmtXJRLtP/view"
+      },
+      "excluded": {
+        "minority_or_institution_seat": 656,
+        "esic_insured_persons_quota": 91,
+        "college_not_read": 3
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R2 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2025_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 610,
+      "years": [
+        2025
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2025, R3",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://drive.google.com/file/d/1_7oWI6meL2aRu_1cVUe8skC6qewvY6Tq/view",
+        "reliability": "secondary",
+        "doc_kind": "allotment",
+        "sha256": "96d5a62367b66f3e4649fae41ba5a473dec4364411fb5aed42c6db7ee9b9ffab",
+        "data_year": 2025,
+        "note": "Lists used: TN 2025 Government quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/1_7oWI6meL2aRu_1cVUe8skC6qewvY6Tq/view; TN 2025 Management quota round 3 allotment list (Drive copy) https://drive.google.com/file/d/13Q6y6pQdP0kj7ZyF4QV8Z8QlsI2eh6hx/view"
+      },
+      "excluded": {
+        "minority_or_institution_seat": 614,
+        "esic_insured_persons_quota": 91,
+        "college_not_read": 4,
+        "unexplained_category": 1
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R3 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2026_r1_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 568,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2026, R1",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://tnmedicalselection.net/news/27082026021010.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "576dab7139a68e04e4375ea7c5401197836e1a9ab0d33229a4f0301c9a74c1e0",
+        "data_year": 2026,
+        "note": "Lists used: GQ round 1 allotment, 27.08.2026 https://tnmedicalselection.net/news/27082026021010.pdf; MQ round 1 allotment, 27.08.2026 https://tnmedicalselection.net/news/27082026020858.pdf"
+      },
+      "excluded": {
+        "college_not_read": 12,
+        "minority_or_institution_seat": 642,
+        "esic_insured_persons_quota": 89
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2026_r2_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 571,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2026, R2",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://tnmedicalselection.net/news/15092026073114.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "c1c908dafb9fbfa02e02b2d5bb6fee4bcd7c55e43edc60ebe61f79da38ae0efb",
+        "data_year": 2026,
+        "note": "Lists used: GQ round 2 allotment (cumulative), 15.09.2026 https://tnmedicalselection.net/news/15092026073114.pdf; MQ round 2 allotment (cumulative), 21.09.2026 https://tnmedicalselection.net/news/21092026020744.pdf"
+      },
+      "excluded": {
+        "minority_or_institution_seat": 671,
+        "esic_insured_persons_quota": 89,
+        "college_not_read": 13,
+        "horizontal_seat": 133,
+        "unexplained_category": 2
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R2 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
+      "file": "tn_2026_stray_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 130,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2026, STRAY",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://tnmedicalselection.net/news/22102026005452.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "51f13be40c1439293b9047b5186fabd7127ced0b6da47ee5552e97a6e17b1074",
+        "data_year": 2026,
+        "note": "Lists used: GQ stray allotment, 22.10.2026 https://tnmedicalselection.net/news/22102026005452.pdf; MQ stray allotment, 22.10.2026 https://tnmedicalselection.net/news/22102026031440.pdf; GQ allotment, 11.11.2026 https://tnmedicalselection.net/news/10112026235622.pdf; MQ allotment, 11.11.2026 https://tnmedicalselection.net/news/10112026235603.pdf; GQ BDS allotment, 23.11.2026 https://tnmedicalselection.net/news/23112026001345.pdf; MQ BDS allotment, 23.11.2026 https://tnmedicalselection.net/news/23112026001326.pdf; GQ MBBS special stray round II, 15.12.2026 https://tnmedicalselection.net/news/15122026013011.pdf; MQ MBBS special stray round II, 15.12.2026 https://tnmedicalselection.net/news/15122026012955.pdf"
+      },
+      "excluded": {
+        "college_not_read": 2,
+        "minority_or_institution_seat": 4,
+        "unexplained_category": 2
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). STRAY holds only the allotments made in the stray / special stray rounds. Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
     },
     {
       "file": "uk_2023_r1_cutoffs.csv",
