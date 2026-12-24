@@ -12,10 +12,10 @@
 | Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
 | Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |
 | Web type-check (tsc) | clean | `npm run typecheck` |
-| Web unit tests (Vitest) | **7 / 7 passed** | `npm test` |
+| Web unit tests (Vitest) | **8 / 8 passed** (25 Dec, with the modal focus test) | `npm test` |
 | Web production build + SSR prerender | 38 pages, 0 data errors, sitemap 38 URLs | `npm run build` |
 | npm dependency audit | **0 vulnerabilities** | `npm audit` |
-| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations (re-run 24 Dec against `vite preview` with the new Back-button journey: **13 / 13**) | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
+| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations (re-run 24 Dec against `vite preview` with the new Back-button journey: **13 / 13**; again 25 Dec with the counsellor case-page check: **13 / 13**) | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
 | Flutter static analysis | no issues | `flutter analyze` |
 | Flutter widget + client tests | **5 / 5 passed** | `flutter test` |
 | Load test (Locust, 300 users, 2 min) | **24,897 requests, 0 failures, p95 170 ms, 209 req/s** | see [Load test](#load-test) |
@@ -40,6 +40,14 @@ Fixed in this pass:
 - **Filtered URLs opened directly** (e.g. `/colleges?state=TN`): these no longer raise hydration errors.
 
 Data limits seen on the real data, not code faults: official files carry no fees, hospital beds, hostel, bond, established year or city, and no seat matrix, so those filters show an explanatory empty state.
+
+## Found while recording the full product demo (25 Dec)
+
+Every page and form was driven in Chromium for all six roles (public visitor, student, parent, mentor, super admin, counsellor) on the real data. Three faults turned up and are fixed:
+
+- **Pop-up forms lost focus while typing.** Every modal re-ran its open effect on each keystroke, so focus jumped back to the button that opened it, then to the first field. Typing into the second field of any modal (e.g. Year in "New choice list") went wrong. The close callback is now kept in a ref. Vitest `modal.test.tsx` fails on the old code.
+- **Counsellor case page crashed** as soon as the student had any document: the API sends the document list, the page expected status counts. The page now counts by status. The E2E counsellor journey opens a case whose student has a document; it fails on the old code.
+- **"Add staff" said "Please correct the highlighted fields" but highlighted nothing.** Field errors (e.g. an invalid email) now show under the field.
 
 ## Backend tests (80)
 

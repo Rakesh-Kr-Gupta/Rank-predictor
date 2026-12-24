@@ -219,5 +219,10 @@ test.describe("staff", () => {
     await page.getByRole("button", { name: "Sign out" }).first().click();
     await login(page, "counsellor@e2e.example.com");
     await expect(page.getByText("My counselling cases")).toBeVisible();
+    // The case page used to crash when the student had any document.
+    await page.getByRole("link", { name: "Asha Verma" }).click();
+    await expect(page.getByRole("heading", { name: "Asha Verma" })).toBeVisible();
+    await expect(page.getByText(/Pending manual review: \d+/i)).toBeVisible();
+    await expect(page.getByText("Case notes (internal)")).toBeVisible();
   });
 });

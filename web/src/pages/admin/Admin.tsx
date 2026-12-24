@@ -835,7 +835,8 @@ export function UsersPage() {
   const q = useQuery({ queryKey: ["users", typed], queryFn: () => api<Page<{ id: number; full_name: string; email: string | null; phone: string | null; role_key: string; status: string; created_at: string; last_login_at: string | null }>>("/admin/users", { query: typed }), placeholderData: (p) => p });
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ full_name: "", email: "", phone: "", role_key: "data_admin", password: "" });
-  const create = useMutation({ mutationFn: () => api("/admin/users", { body: { ...f, phone: f.phone || null } }), onSuccess: () => { setOpen(false); toast("success", "Staff account created"); qc.invalidateQueries({ queryKey: ["users"] }); }, onError: (e) => err(e) });
+  const [fe, setFe] = useState<Record<string, string>>({});
+  const create = useMutation({ mutationFn: () => { setFe({}); return api("/admin/users", { body: { ...f, phone: f.phone || null } }); }, onSuccess: () => { setOpen(false); toast("success", "Staff account created"); qc.invalidateQueries({ queryKey: ["users"] }); }, onError: (e) => setFe(err(e)) });
   return (
     <>
       <NoIndex title="Users" />
@@ -858,9 +859,9 @@ export function UsersPage() {
         {q.data && <Pagination page={q.data.page} pages={q.data.pages} total={q.data.total} pageSize={q.data.page_size} onPage={(p) => set({ page: String(p) }, false)} onPageSize={(n) => set({ page_size: String(n) })} />}
       </Card>
       <Modal open={open} onClose={() => setOpen(false)} title="Add staff account" footer={<Button loading={create.isPending} onClick={() => create.mutate()}>Create</Button>}>
-        <div className="grid gap-3 sm:grid-cols-2"><Input label="Full name" value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /><Input label="Email" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
-          <Input label="Phone" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /><Select label="Role" value={f.role_key} onChange={(e) => setF({ ...f, role_key: e.target.value })} options={(roles.data?.roles ?? []).map((r) => ({ value: r.key, label: r.name }))} />
-          <Input label="Initial password" type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} hint="Ask them to change it and enable MFA." className="sm:col-span-2" /></div>
+        <div className="grid gap-3 sm:grid-cols-2"><Input label="Full name" error={fe.full_name} value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /><Input label="Email" type="email" error={fe.email} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
+          <Input label="Phone" error={fe.phone} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /><Select label="Role" error={fe.role_key} value={f.role_key} onChange={(e) => setF({ ...f, role_key: e.target.value })} options={(roles.data?.roles ?? []).map((r) => ({ value: r.key, label: r.name }))} />
+          <Input label="Initial password" type="password" error={fe.password} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} hint="Ask them to change it and enable MFA." className="sm:col-span-2" /></div>
       </Modal>
     </>
   );

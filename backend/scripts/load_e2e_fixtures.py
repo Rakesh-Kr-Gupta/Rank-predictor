@@ -21,8 +21,8 @@ if "e2e" not in dbname and "test" not in dbname:
 from app.core.db import SessionLocal, engine, utcnow  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
 from app.models import (  # noqa: E402
-    Base, College, CollegeCourse, Chapter, CounsellingAuthority, CounsellingEvent, Cutoff, ExamYearStat, FeeRecord, MarksRankPoint, MentorProfile,
-    MentorSlot, MockTest, Question, SeatMatrixEntry, StudentProfile, User,
+    Base, College, CollegeCourse, Chapter, CounsellingAuthority, CounsellingCase, CounsellingEvent, Cutoff, ExamYearStat, FeeRecord, MarksRankPoint, MentorProfile,
+    MentorSlot, MockTest, Question, SeatMatrixEntry, StudentDocument, StudentProfile, User,
 )
 from app.seeds import seed  # noqa: E402
 from app.services.rank import train  # noqa: E402
@@ -86,6 +86,10 @@ def main() -> None:
                           preferred_states=["MH", "KA"], preferred_courses=["MBBS"]))
     db.add(MentorProfile(user_id=users["mentor"].id, headline="NEET UG counselling mentor (test fixture)", bio="Synthetic mentor profile for automated tests.",
                          specializations=["NEET UG", "MCC"], languages=["English", "Hindi"], experience_years=6, session_price_paise=0, verification_status="verified", is_listed=True))
+    # A case assigned to the counsellor, with one document awaiting review (no file: status only).
+    db.add(CounsellingCase(user_id=users["student"].id, authority_code="MH_TEST", course_code="MBBS", year=now.year, assigned_counsellor_id=users["counsellor"].id))
+    db.add(StudentDocument(user_id=users["student"].id, doc_type="class12", filename="fixture-class12.pdf", storage_key="fixtures/missing.pdf",
+                           mime="application/pdf", size_bytes=1, sha256="0" * 64, status="pending_manual_review"))
     for d in range(1, 4):
         db.add(MentorSlot(mentor_id=users["mentor"].id, starts_at=now + timedelta(days=d, hours=2), ends_at=now + timedelta(days=d, hours=2, minutes=30)))
     ch = db.query(Chapter).filter_by(name="Units and Measurements").first()

@@ -182,7 +182,7 @@ export function CounsellorCase() {
   return (
     <>
       <PageHeader title={d.student.name} crumbs={[{ label: "Cases", to: "/counsellor" }, { label: d.student.name }]} />
-      <StudentSummary s={{ ...d, choice_lists: undefined }} />
+      <StudentSummary s={{ ...d, choice_lists: undefined, documents: d.documents.reduce<Record<string, number>>((acc, x) => ({ ...acc, [x.status]: (acc[x.status] ?? 0) + 1 }), {}) }} />
       <div className="mt-6 space-y-6">
         {d.choice_lists.map((l) => (
           <Card key={l.id}><CardHeader title={`Choice list: ${l.name}`} subtitle={`${l.items.length} choices · ${humanize(l.status)}`} action={<Button size="sm" onClick={() => { const n = prompt("Review note for the student"); if (n) review.mutate({ lid: l.id, note: n }); }}>Send review</Button>} />

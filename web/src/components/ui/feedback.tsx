@@ -55,15 +55,19 @@ export function Alert({ tone = "info", title, children }: { tone?: "info" | "war
 // ---------------------------------------------------------------- modal ----
 export function Modal({ open, onClose, title, children, footer, size = "md" }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; size?: "md" | "lg" | "xl" }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Callers pass a new onClose on every render; keep it in a ref so that typing in the
+  // modal does not re-run the effect (which would move focus back to the first field).
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     setTimeout(() => ref.current?.querySelector<HTMLElement>("input,select,textarea,button")?.focus(), 30);
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; prev?.focus?.(); };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   const w = { md: "max-w-lg", lg: "max-w-2xl", xl: "max-w-4xl" }[size];
   return (
