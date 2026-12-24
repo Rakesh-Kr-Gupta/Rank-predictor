@@ -5,7 +5,7 @@ from typing import Any, Generic, TypeVar
 
 from fastapi import Query
 from pydantic import BaseModel
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, String, func, select
 from sqlalchemy.orm import Session
 
 T = TypeVar("T")
@@ -37,7 +37,10 @@ def apply_sort(stmt: Select, model: Any, sort: str | None, allowed: set[str], de
     desc = key.startswith("-")
     col = getattr(model, key.lstrip("-"))
     pk = getattr(model, "id", None)
-    order = [col.desc() if desc else col.asc()]
+    # text sorts ignore letter case (official lists mix "MADRAS MEDICAL COLLEGE" and "Madha Medical College");
+    # empty values go last in both directions so "most hospital beds" does not start with unknowns
+    expr = func.lower(col) if isinstance(getattr(col, "type", None), String) else col
+    order = [(expr.desc() if desc else expr.asc()).nulls_last()]
     if pk is not None and col is not pk:
         order.append(pk.asc())  # stable tiebreaker
     return stmt.order_by(*order)

@@ -28,6 +28,43 @@ def test_public_college_search_filters_pagination_detail(client, db):
     assert cut["total"] == 2
 
 
+def test_college_finder_course_rank_and_sort_on_official_cutoff_data(client, db):
+    """Official data loads cutoffs but no intake rows: course, "match my rank" and sorting must still work."""
+    from app.models import College, Cutoff
+
+    cols = synthetic_dataset(db)
+    pub = {"publish_status": "published", "verification_status": "verified"}
+    dental = College(slug="amc-dental", name="amc dental college", state_code="GJ", institution_type="government", **pub)
+    stray_only = College(slug="stray-only", name="ZZ Stray Only College", state_code="GJ", institution_type="private", **pub)
+    old = College(slug="old-year", name="Old Year College", state_code="GJ", institution_type="government", **pub)
+    db.add_all([dental, stray_only, old])
+    db.flush()
+    db.add_all([
+        Cutoff(year=2024, college_id=dental.id, course_code="BDS", authority_code="MCC", quota_code="AIQ", category_code="GEN", round="R1", closing_rank=90_000, **pub),
+        # high closing rank only in a stray round or on an NRI seat: not a match for an ordinary student
+        Cutoff(year=2024, college_id=stray_only.id, course_code="MBBS", authority_code="MCC", quota_code="AIQ", category_code="GEN", round="R1", closing_rank=1_000, **pub),
+        Cutoff(year=2024, college_id=stray_only.id, course_code="MBBS", authority_code="MCC", quota_code="AIQ", category_code="GEN", round="STRAY", closing_rank=900_000, **pub),
+        Cutoff(year=2024, college_id=stray_only.id, course_code="MBBS", authority_code="MCC", quota_code="NRI", category_code="GEN", round="R1", closing_rank=800_000, **pub),
+        # a college whose latest published year is older than the newest year in the data still counts
+        Cutoff(year=2022, college_id=old.id, course_code="MBBS", authority_code="MCC", quota_code="AIQ", category_code="GEN", round="R1", closing_rank=700_000, **pub),
+        # a stray round must not become the year's point in the trend
+        Cutoff(year=2024, college_id=cols[0].id, course_code="MBBS", authority_code="MCC", quota_code="AIQ", category_code="GEN", round="STRAY", closing_rank=999_999, **pub),
+    ])
+    db.commit()
+    get = lambda **p: client.get("/api/v1/public/colleges", params={"page_size": 50, **p}).json()  # noqa: E731
+    bds = get(course="BDS")
+    assert [c["slug"] for c in bds["items"]] == ["amc-dental"] and bds["items"][0]["courses"] == ["BDS"]
+    assert get(course="MBBS")["total"] == len(cols) + 2
+    big = {c["slug"] for c in get(rank=500_000)["items"]}
+    assert big == {"old-year"}
+    assert {c["slug"] for c in get(rank=500_000, quota="NRI")["items"]} == {"stray-only"}
+    names = [c["name"] for c in get(sort="name")["items"]]
+    assert names == sorted(names, key=str.lower) and names[0] == "amc dental college"
+    trend = client.get(f"/api/v1/public/colleges/{cols[0].slug}").json()["cutoff_trends"][0]
+    assert (trend["course_code"], trend["quota_code"], trend["category_code"]) == ("MBBS", "AIQ", "GEN")
+    assert {p["round"] for p in trend["points"]} == {"R2"}
+
+
 def test_cutoff_explorer_respects_plan_years(client, db, student):
     synthetic_dataset(db)
     free = client.get("/api/v1/public/cutoffs", params={"page_size": 100}).json()

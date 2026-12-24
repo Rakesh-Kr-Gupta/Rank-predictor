@@ -8,7 +8,7 @@ import { Seo } from "@/lib/seo";
 import { cx, dateTime, humanize, inr, num, pct } from "@/lib/format";
 import { Badge, Button, Card, CardHeader, Checkbox, Input, PageHeader, Select, Stat, StatusBadge, Tabs, Textarea } from "@/components/ui/core";
 import { Alert, EmptyState, ErrorState, Modal, PageLoader, useConfirm, useErrorToast, useToast } from "@/components/ui/feedback";
-import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
+import { DataTable, Pagination, useDebounced, useUrlState } from "@/components/ui/data";
 import { BarChart, LineChart } from "@/components/ui/charts";
 
 const NoIndex = ({ title }: { title: string }) => <Seo title={`Admin · ${title}`} path="/admin" description="Admin" noindex />;
@@ -527,8 +527,9 @@ export function ResourceList() {
   const meta = metas.data?.find((m) => m.name === name);
   const defaults = useMemo(() => ({ page: "1", page_size: "20", sort: "", q: "", include_archived: "", ...Object.fromEntries((meta?.filters ?? []).map((f) => [`filter.${f}`, ""])) }), [meta]);
   const [s, set] = useUrlState(defaults as Record<string, string>);
+  const typed = useDebounced(s, 300);
   const [selected, setSelected] = useState<Set<string | number>>(new Set());
-  const q = useQuery({ queryKey: ["admin-r", name, s], queryFn: () => api<Page<Record<string, unknown>>>(`/admin/r/${name}`, { query: s }), enabled: !!meta, placeholderData: (p) => p });
+  const q = useQuery({ queryKey: ["admin-r", name, typed], queryFn: () => api<Page<Record<string, unknown>>>(`/admin/r/${name}`, { query: typed }), enabled: !!meta, placeholderData: (p) => p });
   const bulk = useMutation({ mutationFn: (action: string) => api<{ done: number; failed: { id: string; error: string }[] }>(`/admin/r/${name}/bulk`, { body: { ids: [...selected], action } }),
     onSuccess: (r) => { toast(r.failed.length ? "error" : "success", `${r.done} updated${r.failed.length ? `, ${r.failed.length} failed: ${r.failed[0].error}` : ""}`); setSelected(new Set()); qc.invalidateQueries({ queryKey: ["admin-r", name] }); }, onError: (e) => err(e) });
   if (metas.isLoading) return <PageLoader />;
@@ -555,7 +556,7 @@ export function ResourceList() {
                     aria-label="Search"
                     placeholder={`Search ${meta.search.join(", ")}...`}
                     value={s.q}
-                    onChange={(e) => set({ q: e.target.value })}
+                    onChange={(e) => set({ q: e.target.value }, true, { typing: true })}
                     className="input h-10 w-full pl-10 pr-4 text-sm"
                   />
                 </div>
@@ -829,8 +830,9 @@ export function UsersPage() {
   const err = useErrorToast();
   const qc = useQueryClient();
   const [s, set] = useUrlState({ page: "1", page_size: "20", q: "", role: "", status: "" });
+  const typed = useDebounced(s, 300);
   const roles = useQuery({ queryKey: ["roles"], queryFn: () => api<{ roles: { key: string; name: string }[] }>("/admin/roles"), retry: false });
-  const q = useQuery({ queryKey: ["users", s], queryFn: () => api<Page<{ id: number; full_name: string; email: string | null; phone: string | null; role_key: string; status: string; created_at: string; last_login_at: string | null }>>("/admin/users", { query: s }), placeholderData: (p) => p });
+  const q = useQuery({ queryKey: ["users", typed], queryFn: () => api<Page<{ id: number; full_name: string; email: string | null; phone: string | null; role_key: string; status: string; created_at: string; last_login_at: string | null }>>("/admin/users", { query: typed }), placeholderData: (p) => p });
   const [open, setOpen] = useState(false);
   const [f, setF] = useState({ full_name: "", email: "", phone: "", role_key: "data_admin", password: "" });
   const create = useMutation({ mutationFn: () => api("/admin/users", { body: { ...f, phone: f.phone || null } }), onSuccess: () => { setOpen(false); toast("success", "Staff account created"); qc.invalidateQueries({ queryKey: ["users"] }); }, onError: (e) => err(e) });
@@ -841,7 +843,7 @@ export function UsersPage() {
       <Card>
         <div className="flex flex-wrap items-center gap-3 border-b border-ink-100 bg-ink-50/40 p-4">
           <div className="min-w-[220px] flex-1">
-            <Input aria-label="Search" placeholder="Name, email or phone" value={s.q} onChange={(e) => set({ q: e.target.value })} />
+            <Input aria-label="Search" placeholder="Name, email or phone" value={s.q} onChange={(e) => set({ q: e.target.value }, true, { typing: true })} />
           </div>
           <div className="w-full sm:w-auto min-w-[150px]">
             <Select aria-label="Role" value={s.role} onChange={(e) => set({ role: e.target.value })} placeholder="All roles" options={(roles.data?.roles ?? []).map((r) => ({ value: r.key, label: r.name }))} />

@@ -51,6 +51,40 @@ test.describe("public website", () => {
     await expect(page.getByText("Latest closing rank")).toBeVisible();
   });
 
+  test("Back button: one step per search, results kept after visiting a college", async ({ page }) => {
+    await page.goto("/");
+    await dismissCookies(page);
+    await page.goto("/colleges");
+    await page.getByLabel("Search").first().pressSequentially("Test Medical", { delay: 30 });
+    await expect(page).toHaveURL(/q=Test\+Medical|q=Test%20Medical/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/colleges$/);
+    await expect(page.getByLabel("Search").first()).toHaveValue("");
+
+    await page.goto("/rank-predictor");
+    await page.getByLabel("Your marks").fill("600");
+    await page.getByLabel("Category").first().selectOption("OBC");
+    await page.getByRole("button", { name: "Estimate my rank range" }).click();
+    await expect(page.getByText("Estimated All India Rank range")).toBeVisible();
+    await expect(page).toHaveURL(/marks=600.*go=1|go=1.*marks=600/);
+    await page.getByRole("link", { name: /See all matching colleges/ }).click();
+    await expect(page).toHaveURL(/admission-analysis/);
+    await page.goBack();
+    await expect(page.getByText("Estimated All India Rank range")).toBeVisible();
+    await expect(page.getByLabel("Your marks")).toHaveValue("600");
+    await expect(page.getByLabel("Category").first()).toHaveValue("OBC");
+
+    await page.goto("/admission-analysis?rank=5000");
+    await page.getByRole("button", { name: "Analyse colleges" }).click();
+    const firstCollege = page.locator("main a[href^='/colleges/']").first();
+    await expect(firstCollege).toBeVisible();
+    await firstCollege.click();
+    await expect(page).toHaveURL(/\/colleges\/[^/?]+$/);
+    await page.goBack();
+    await expect(page.locator("main a[href^='/colleges/']").first()).toBeVisible();
+    await expect(page.getByLabel("All India Rank")).toHaveValue("5000");
+  });
+
   test("cutoff explorer server-side filters and sort", async ({ page }) => {
     await page.goto("/cutoffs?category=OBC&round=R1");
     await dismissCookies(page);

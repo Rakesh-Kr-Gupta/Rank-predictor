@@ -1,24 +1,45 @@
-import { useCallback, useMemo, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { cx } from "@/lib/format";
 import { EmptyState, ErrorState, SkeletonRows } from "./feedback";
 
-/** URL-backed filter/pagination state: survives refresh, back button and sharing. */
+/**
+ * URL-backed filter/pagination state: survives refresh, back button and sharing.
+ * Every filter change is one history entry, so Back undoes one change. Typing into a text box
+ * (`{ typing: true }`) keeps updating the same entry instead of adding one per keystroke, so Back
+ * leaves the search in one step rather than deleting it letter by letter.
+ */
 export function useUrlState<T extends Record<string, string>>(defaults: T) {
   const [sp, setSp] = useSearchParams();
+  const typedKey = useRef<string | null>(null);
+  const ownUrl = useRef<string | null>(null);
   const state = useMemo(() => {
     const o: Record<string, string> = { ...defaults };
     for (const k of Object.keys(defaults)) { const v = sp.get(k); if (v !== null) o[k] = v; }
     return o as T;
   }, [sp, defaults]);
-  const set = useCallback((patch: Partial<T>, resetPage = true) => {
+  const set = useCallback((patch: Partial<T>, resetPage = true, opts: { typing?: boolean } = {}) => {
     const next = new URLSearchParams(sp);
     for (const [k, v] of Object.entries(patch)) { if (v === "" || v === undefined || v === defaults[k]) next.delete(k); else next.set(k, String(v)); }
     if (resetPage && !("page" in patch)) next.delete("page");
-    setSp(next, { replace: false });
+    if (next.toString() === sp.toString()) return;
+    const key = Object.keys(patch).join(",");
+    const replace = !!opts.typing && typedKey.current === key;
+    typedKey.current = opts.typing ? key : null;
+    ownUrl.current = next.toString();
+    setSp(next, { replace });
   }, [sp, setSp, defaults]);
+  // a Back/Forward step (any URL change not made by `set`) ends the current typing run
+  useEffect(() => { if (sp.toString() !== ownUrl.current) typedKey.current = null; }, [sp]);
   return [state, set] as const;
+}
+
+/** The value, once it has stopped changing for `ms` milliseconds (for search-as-you-type queries). */
+export function useDebounced<V>(value: V, ms = 300): V {
+  const [v, setV] = useState(value);
+  useEffect(() => { const t = setTimeout(() => setV(value), ms); return () => clearTimeout(t); }, [value, ms]);
+  return v;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

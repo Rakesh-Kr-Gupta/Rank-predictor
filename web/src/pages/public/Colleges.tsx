@@ -9,7 +9,7 @@ import { Seo } from "@/lib/seo";
 import { INSTITUTION_TYPES, date, humanize, num, rupees } from "@/lib/format";
 import { Badge, Button, ButtonLink, Card, CardHeader, Checkbox, Input, PageHeader, Select, SourceNote, StatusBadge } from "@/components/ui/core";
 import { Alert, EmptyState, ErrorState, PageLoader, Skeleton, useErrorToast, useToast } from "@/components/ui/feedback";
-import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
+import { DataTable, Pagination, useDebounced, useUrlState } from "@/components/ui/data";
 import { LineChart } from "@/components/ui/charts";
 
 const DEFAULTS = { page: "1", page_size: "24", sort: "name", q: "", state: "", type: "", course: "", hostel: "", max_tuition: "", min_beds: "", no_bond: "", rank: "", category: "", quota: "" };
@@ -54,26 +54,30 @@ export function CollegeCardView({ c }: { c: CollegeCard }) {
   );
 }
 
+// filters on details (fees, facilities) that official sources publish for only some colleges
+const detailFilters = (s: typeof DEFAULTS) => [s.max_tuition && "Tuition", s.min_beds && "Hospital beds", s.hostel && "Hostel"].filter(Boolean) as string[];
+
 export function CollegeFinder() {
   const ref = useQuery(Q.reference());
   const [s, set] = useUrlState(DEFAULTS);
-  const params = Object.fromEntries(Object.entries(s).filter(([, v]) => v !== ""));
+  const typed = useDebounced(s, 300);
+  const params = Object.fromEntries(Object.entries(typed).filter(([, v]) => v !== ""));
   const q = useQuery({ ...Q.colleges(params), placeholderData: (p) => p });
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
       <Card className="card-pad h-fit space-y-4 lg:sticky lg:top-20">
-        <Input label="Search" placeholder="College, city or code" value={s.q} onChange={(e) => set({ q: e.target.value })} />
+        <Input label="Search" placeholder="College, city or code" value={s.q} onChange={(e) => set({ q: e.target.value }, true, { typing: true })} />
         <Select label="State" value={s.state} onChange={(e) => set({ state: e.target.value })} placeholder="All states" options={(ref.data?.states ?? []).map((x) => ({ value: x.code, label: x.name }))} />
         <Select label="Type" value={s.type} onChange={(e) => set({ type: e.target.value })} placeholder="All types" options={Object.entries(INSTITUTION_TYPES).map(([v, l]) => ({ value: v, label: l }))} />
         <Select label="Course" value={s.course} onChange={(e) => set({ course: e.target.value })} placeholder="Any course" options={(ref.data?.courses ?? []).map((x) => ({ value: x.code, label: x.name }))} />
-        <Input label="Max tuition / year (₹)" type="number" value={s.max_tuition} onChange={(e) => set({ max_tuition: e.target.value })} />
-        <Input label="Min hospital beds" type="number" value={s.min_beds} onChange={(e) => set({ min_beds: e.target.value })} />
+        <Input label="Max tuition / year (₹)" type="number" value={s.max_tuition} onChange={(e) => set({ max_tuition: e.target.value }, true, { typing: true })} />
+        <Input label="Min hospital beds" type="number" value={s.min_beds} onChange={(e) => set({ min_beds: e.target.value }, true, { typing: true })} />
         <div className="space-y-2 rounded-xl bg-ink-50 p-3">
           <p className="text-sm font-semibold">Match my rank</p>
-          <Input aria-label="Your AIR" type="number" placeholder="Your AIR" value={s.rank} onChange={(e) => set({ rank: e.target.value })} />
+          <Input aria-label="Your AIR" type="number" placeholder="Your AIR" value={s.rank} onChange={(e) => set({ rank: e.target.value }, true, { typing: true })} />
           <Select aria-label="Quota" value={s.quota} onChange={(e) => set({ quota: e.target.value })} placeholder="Any quota" options={(ref.data?.quotas ?? []).map((x) => ({ value: x.code, label: x.name }))} />
           <Select aria-label="Category" value={s.category} onChange={(e) => set({ category: e.target.value })} placeholder="Any category" options={(ref.data?.categories ?? []).map((x) => ({ value: x.code, label: x.name }))} />
-          <p className="text-xs text-ink-500">Shows colleges whose latest published closing rank was at or above your rank.</p>
+          <p className="text-xs text-ink-500">Shows colleges whose closing rank in their latest published year (regular rounds) was at or above your rank. NRI, minority and other restricted quotas count only when you pick that quota.</p>
         </div>
         <Checkbox label="Hostel available" checked={s.hostel === "true"} onChange={(v) => set({ hostel: v ? "true" : "" })} />
         <Checkbox label="No service bond" checked={s.no_bond === "true"} onChange={(v) => set({ no_bond: v ? "true" : "" })} />
@@ -86,7 +90,10 @@ export function CollegeFinder() {
         </div>
         {q.error && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
         {q.isLoading && <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-48" />)}</div>}
-        {q.data && !q.data.items.length && <Card><EmptyState icon={<School className="h-6 w-6" />} title="No colleges match these filters" body="Only verified, published college records are listed. Try removing a filter." /></Card>}
+        {q.data && !q.data.items.length && <Card><EmptyState icon={<School className="h-6 w-6" />} title="No colleges match these filters"
+          body={detailFilters(s).length
+            ? `${detailFilters(s).join(", ")} ${detailFilters(s).length > 1 ? "are" : "is"} recorded only for colleges whose official fee or facility details have been published, so this filter hides every college without that record. Remove it to see all matches.`
+            : "Only verified, published college records are listed. Try removing a filter."} /></Card>}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{q.data?.items.map((c) => <CollegeCardView key={c.id} c={c} />)}</div>
         {q.data && <Card className="mt-4"><Pagination page={q.data.page} pages={q.data.pages} total={q.data.total} pageSize={q.data.page_size} onPage={(p) => set({ page: String(p) }, false)} onPageSize={(n) => set({ page_size: String(n) })} /></Card>}
       </div>
@@ -145,13 +152,13 @@ export function CollegeDetailView({ slug }: { slug: string }) {
       </Card>
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader title="Closing rank trend" subtitle="Last recorded round for each year. Lower is more competitive." />
+          <CardHeader title="Closing rank trend" subtitle="Last regular round (R1–R3 / mop-up) of each year; stray rounds only where a year has nothing else. Lower is more competitive." />
           <div className="p-5">
             {trends.length ? (
               <>
                 <Select aria-label="Trend series" value={key} onChange={(e) => setTrendKey(e.target.value)} options={trends.map((x) => ({ value: `${x.course_code}|${x.authority_code}|${x.quota_code}|${x.category_code}`, label: `${x.course_code} · ${x.authority_code} · ${x.quota_code} · ${x.category_code}` }))} />
                 <div className="mt-4"><LineChart invertY series={[{ name: "Closing rank", points: (t?.points ?? []).map((p) => ({ x: p.year, y: p.closing_rank })) }]} yLabel="closing rank" /></div>
-                <Link to={`/cutoffs?q=${encodeURIComponent(c.name)}`} className="link text-sm">All round-wise cutoffs for this college →</Link>
+                <Link to={`/cutoffs?q=${encodeURIComponent(c.name)}${t && t.course_code !== "MBBS" ? `&course=${t.course_code}` : ""}`} className="link text-sm">All round-wise cutoffs for this college →</Link>
               </>
             ) : <EmptyState title="No published cutoffs yet" body="This college's cutoffs will appear once official allotment data is imported and verified." />}
           </div>

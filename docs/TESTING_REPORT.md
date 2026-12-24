@@ -7,7 +7,7 @@
 
 | Suite | Result | Command |
 |---|---|---|
-| Backend unit + integration + security (pytest), incl. loading all official data files (MCC, MP, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, Puducherry, Tamil Nadu, UP, Haryana, Bihar, NTA) | **98 / 98 passed** (24 Dec; the 2 OCR tests need the `tesseract` binary, installed with `apt-get install tesseract-ocr tesseract-ocr-hin`) | `cd backend && pytest -q` |
+| Backend unit + integration + security (pytest), incl. loading all official data files (MCC, MP, Rajasthan, West Bengal, Maharashtra, Gujarat, Odisha, Chhattisgarh, Telangana, Andhra Pradesh, Himachal Pradesh, Uttarakhand, Puducherry, Tamil Nadu, UP, Haryana, Bihar, NTA) | **99 / 99 passed** (24 Dec; the 2 OCR tests need the `tesseract` binary, installed with `apt-get install tesseract-ocr tesseract-ocr-hin`) | `cd backend && pytest -q` |
 | Backend lint (ruff) | clean | `ruff check app tests` |
 | Backend static security (bandit, medium+high) | **0 issues** | `bandit -q -r app -ll` |
 | Python dependency audit (pip-audit) | **0 known vulnerabilities** | `pip-audit -r requirements.txt` |
@@ -15,13 +15,31 @@
 | Web unit tests (Vitest) | **7 / 7 passed** | `npm test` |
 | Web production build + SSR prerender | 38 pages, 0 data errors, sitemap 38 URLs | `npm run build` |
 | npm dependency audit | **0 vulnerabilities** | `npm audit` |
-| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations (re-run 10 Dec against `vite preview`, 12 / 12) | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
+| End-to-end, desktop + mobile (Playwright) through nginx with production CSP | **12 / 12 passed**, 0 CSP violations (re-run 24 Dec against `vite preview` with the new Back-button journey: **13 / 13**) | `E2E_BASE_URL=http://localhost:8088 npm run e2e` |
 | Flutter static analysis | no issues | `flutter analyze` |
 | Flutter widget + client tests | **5 / 5 passed** | `flutter test` |
 | Load test (Locust, 300 users, 2 min) | **24,897 requests, 0 failures, p95 170 ms, 209 req/s** | see [Load test](#load-test) |
 | Encrypted backup → restore | row counts identical after restore | see [Backup / restore](#backup--restore) |
 
 > The E2E and load tests run against an isolated database loaded with **synthetic fixtures** (`scripts/load_e2e_fixtures.py`: "Test Medical College 0–7", made-up numbers, refuses non-test databases). These records exist only to exercise the software. They are not admission data and are never shipped.
+
+## Filters, search and Back button on the real data (24 Dec)
+
+All official data files were loaded into a scratch database (1,081 colleges, 117,447 cutoff rows, 76,643 marks→rank points) and checked through the API and in Chromium:
+
+- **API:** 253 checks. Each college / cutoff / seat-matrix filter (every state, type, course, round, quota, category, rank range, search, sort direction, pagination, invalid input → 422) returns only rows that match it.
+- **Browser:** 55 checks. College finder filters, search, sort, pagination, detail page and Back to the list; cutoff explorer (6 filters, search, sort, then Back through every step); compare; rank predictor for five score / category / domicile cases; admission analysis with its classification filter; state and public pages.
+
+Fixed in this pass:
+
+- **Search boxes:** each keystroke added a history entry, so Back deleted the search one letter at a time. Typing now updates one entry, and the request waits 300 ms after the last key.
+- **Rank predictor and admission analysis:** opening a college and pressing Back emptied the result and reset category and state. The submitted inputs now live in the URL, so Back and refresh show the same result.
+- **Course filter and "match my rank":** these found nothing on the real data, because official files carry cutoffs but no intake rows. A college now counts as offering a course when its published cutoffs show it. Rank matching uses each college's own latest year and regular rounds only, as the admission analysis does.
+- **Name sort:** ignores letter case, and empty values sort last.
+- **College trend:** uses each year's last regular round, not a stray round.
+- **Filtered URLs opened directly** (e.g. `/colleges?state=TN`): these no longer raise hydration errors.
+
+Data limits seen on the real data, not code faults: official files carry no fees, hospital beds, hostel, bond, established year or city, and no seat matrix, so those filters show an explanatory empty state.
 
 ## Backend tests (80)
 

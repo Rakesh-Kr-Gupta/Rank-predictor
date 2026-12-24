@@ -8,7 +8,9 @@ import { Providers, makeQueryClient } from "./Providers";
 
 const client = makeQueryClient();
 const root = document.getElementById("root")!;
-const prerendered = root.dataset.path === window.location.pathname && root.firstElementChild;
+// The HTML was prerendered for the bare path; a URL with filters (?state=TN&page=2…) renders different
+// content, so it starts fresh on the client instead of hydrating mismatched markup.
+const prerendered = root.dataset.path === window.location.pathname && !window.location.search && root.firstElementChild;
 const state = (window as unknown as { __RQ_STATE__?: unknown }).__RQ_STATE__;
 if (prerendered && state) hydrate(client, state);
 

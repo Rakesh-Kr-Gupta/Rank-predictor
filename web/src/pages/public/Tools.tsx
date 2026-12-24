@@ -1,6 +1,6 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BarChart3, Building2, Calculator, GitCompare, Printer, Scale, Table2 } from "lucide-react";
 import { api, type Page } from "@/lib/api";
 import { Q } from "@/lib/queries";
@@ -9,7 +9,7 @@ import { Seo } from "@/lib/seo";
 import { CLASS_STYLE, INSTITUTION_TYPES, cx, isStateCategory, num, rupees, stateCategories } from "@/lib/format";
 import { Badge, Button, Card, Input, PageHeader, Select, SourceNote, Stat } from "@/components/ui/core";
 import { Alert, EmptyState, ErrorState, SkeletonRows, useErrorToast } from "@/components/ui/feedback";
-import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
+import { DataTable, Pagination, useDebounced, useUrlState } from "@/components/ui/data";
 import { LineChart, RangeBar } from "@/components/ui/charts";
 
 // ---------------------------------------------------------------- rank predictor ----
@@ -22,17 +22,39 @@ type Prediction = {
   category_rank?: { status: string; point_estimate?: number; range_low?: number; range_high?: number };
 };
 
+// the inputs of the last estimate are kept in the URL (with go=1), so Back from a college page
+// or a refresh shows the same estimate again instead of an empty form
+const PREDICT_KEYS = ["marks", "exam", "category", "domicile", "state_category", "expected"] as const;
+
 export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
-  const [sp] = useSearchParams();
+  const [sp, setSp] = useSearchParams();
   const ref = useQuery(Q.reference());
   const [marks, setMarks] = useState(() => sp.get("marks") ?? "");
-  const [exam, setExam] = useState("NEET_UG");
-  const [category, setCategory] = useState("");
-  const [domicile, setDomicile] = useState("");
-  const [stateCategory, setStateCategory] = useState("");
-  const [expected, setExpected] = useState("");
+  const [exam, setExam] = useState(() => sp.get("exam") ?? "NEET_UG");
+  const [category, setCategory] = useState(() => sp.get("category") ?? "");
+  const [domicile, setDomicile] = useState(() => sp.get("domicile") ?? "");
+  const [stateCategory, setStateCategory] = useState(() => sp.get("state_category") ?? "");
+  const [expected, setExpected] = useState(() => sp.get("expected") ?? "");
   const [err, setErr] = useState<string>();
-  const m = useMutation({ mutationFn: (b: Record<string, unknown>) => api<Prediction>("/public/rank/predict", { body: b }) });
+  // Back/Forward between two estimates: show the inputs that belong to the estimate on screen
+  const spKey = sp.toString();
+  useEffect(() => {
+    if (sp.get("go") !== "1") return;
+    setMarks(sp.get("marks") ?? ""); setExam(sp.get("exam") ?? "NEET_UG"); setCategory(sp.get("category") ?? "");
+    setDomicile(sp.get("domicile") ?? ""); setStateCategory(sp.get("state_category") ?? ""); setExpected(sp.get("expected") ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spKey]);
+  const submitted = useMemo(() => {
+    const v = Number(sp.get("marks"));
+    if (sp.get("go") !== "1" || sp.get("marks") === null || Number.isNaN(v)) return null;
+    const exp = Number(sp.get("expected"));
+    return { marks: v, exam_code: sp.get("exam") || "NEET_UG", category_code: sp.get("category") || undefined, expected_candidates: exp > 0 ? exp : undefined };
+  }, [sp]);
+  const m = useQuery({
+    queryKey: ["rank-predict", submitted],
+    queryFn: () => api<Prediction>("/public/rank/predict", { body: submitted! }),
+    enabled: !!submitted, staleTime: 10 * 60_000, retry: false,
+  });
   const exams = ref.data?.exams.filter((e) => e.rank_basis !== "percentile") ?? [];
   const maxMarks = ref.data?.exams.find((e) => e.code === exam)?.max_marks ?? 720;
   const submit = (e: FormEvent) => {
@@ -40,24 +62,41 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
     const v = Number(marks);
     if (marks === "" || Number.isNaN(v) || v < -180 || v > maxMarks) return setErr(`Enter marks between -180 and ${maxMarks}.`);
     setErr(undefined);
-    m.mutate({ marks: v, exam_code: exam, category_code: category || undefined, expected_candidates: expected ? Number(expected) : undefined });
+    const next = new URLSearchParams(sp);
+    const values: Record<(typeof PREDICT_KEYS)[number], string> = { marks, exam: exam === "NEET_UG" ? "" : exam, category, domicile, state_category: stateCategory, expected };
+    for (const k of PREDICT_KEYS) { if (values[k]) next.set(k, values[k]); else next.delete(k); }
+    next.set("go", "1");
+    if (next.toString() === sp.toString()) m.refetch(); else setSp(next);
   };
   const r = m.data;
-  const effectiveCategory = category || "GEN";
+  // the result panel describes the submitted estimate (URL), not inputs edited since
+  const shownDomicile = submitted ? (sp.get("domicile") ?? "") : domicile;
+  const effectiveCategory = (submitted ? sp.get("category") : category) || "GEN";
   const categoryLabel = ref.data?.categories.find((c) => c.code === effectiveCategory)?.name ?? effectiveCategory;
   const states = ref.data?.states ?? [];
-  const domicileLabel = states.find((s) => s.code === domicile)?.name ?? domicile;
+  const domicileLabel = states.find((s) => s.code === shownDomicile)?.name ?? shownDomicile;
   const stateCats = stateCategories(ref.data?.categories, domicile);
-  const effectiveStateCategory = stateCats.some((c) => c.code === stateCategory) ? stateCategory : "";
+  const formStateCategory = stateCats.some((c) => c.code === stateCategory) ? stateCategory : "";
+  const shownStateCategory = submitted ? (sp.get("state_category") ?? "") : stateCategory;
+  const effectiveStateCategory = stateCategories(ref.data?.categories, shownDomicile).some((c) => c.code === shownStateCategory) ? shownStateCategory : "";
+  // changing the domicile in the result panel re-checks colleges without a new estimate
+  const showDomicile = (v: string) => {
+    setDomicile(v);
+    if (!submitted) return;
+    const next = new URLSearchParams(sp);
+    if (v) next.set("domicile", v); else next.delete("domicile");
+    next.delete("state_category");
+    setSp(next, { replace: true });
+  };
   const preview = useQuery({
     // the upper end of the estimated range is used so that the list is not more optimistic than the estimate allows
-    queryKey: ["rank-college-preview", r?.range_high, effectiveCategory, effectiveStateCategory, domicile],
+    queryKey: ["rank-college-preview", r?.range_high, effectiveCategory, effectiveStateCategory, shownDomicile],
     queryFn: () => api<Analysis>("/public/eligibility/analyse", {
       body: {
         rank: r!.range_high!,
         category_code: effectiveCategory,
         state_category_code: effectiveStateCategory || undefined,
-        domicile_state: domicile || undefined,
+        domicile_state: shownDomicile || undefined,
         course_code: "MBBS",
       },
     }),
@@ -70,7 +109,7 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
   const analysisParams = new URLSearchParams({
     rank: String(r?.range_high ?? ""),
     category: effectiveCategory,
-    ...(domicile ? { domicile } : {}),
+    ...(shownDomicile ? { domicile: shownDomicile } : {}),
   }).toString();
   const analysisPath = `${embedded ? "/app/analysis" : "/admission-analysis"}?${analysisParams}`;
   const collegeBase = embedded ? "/app/colleges" : "/colleges";
@@ -91,11 +130,11 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
           <Select label="Domicile state (for state quota colleges)" value={domicile} onChange={(e) => setDomicile(e.target.value)} placeholder="All states / Not specified"
             options={states.map((s) => ({ value: s.code, label: s.name }))} />
           {stateCats.length > 0 && (
-            <Select label="State category (state quota only)" value={effectiveStateCategory} onChange={(e) => setStateCategory(e.target.value)} placeholder="Not applicable"
+            <Select label="State category (state quota only)" value={formStateCategory} onChange={(e) => setStateCategory(e.target.value)} placeholder="Not applicable"
               options={stateCats.map((c) => ({ value: c.code, label: c.name }))} />
           )}
           <Input label="Expected candidates (optional)" type="number" value={expected} onChange={(e) => setExpected(e.target.value)} hint="Leave blank to use the latest published appeared count." />
-          <Button type="submit" className="w-full" loading={m.isPending} icon={<Calculator className="h-4 w-4" />}>Estimate my rank range</Button>
+          <Button type="submit" className="w-full" loading={m.isFetching} icon={<Calculator className="h-4 w-4" />}>Estimate my rank range</Button>
           <p className="text-xs text-ink-500">Statistical estimate from published results. Not an official rank.</p>
         </form>
       </Card>
@@ -179,8 +218,8 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
                 <div className="w-full sm:w-48 print:hidden">
                   <Select
                     aria-label="Filter by domicile state"
-                    value={domicile}
-                    onChange={(e) => setDomicile(e.target.value)}
+                    value={shownDomicile}
+                    onChange={(e) => showDomicile(e.target.value)}
                     placeholder="All states (set domicile)"
                     options={states.map((s) => ({ value: s.code, label: s.name }))}
                   />
@@ -204,7 +243,7 @@ export function RankPredictorTool({ embedded }: { embedded?: boolean }) {
                         </span>
                       );
                     })}
-                    {!domicile && (summary.eligibility_concern ?? 0) > 0 && (
+                    {!shownDomicile && (summary.eligibility_concern ?? 0) > 0 && (
                       <span className="text-xs text-ink-500 sm:ml-auto print:hidden">
                         Tip: select your domicile state to see state-quota seats you are eligible for
                       </span>
@@ -313,8 +352,39 @@ type AnalysisOption = {
 export type Analysis = { status: string; message?: string; options: AnalysisOption[]; summary?: Record<string, number>; rules: { status: string; message: string; description: string }[];
   disclaimer?: string; data_years?: [number, number]; truncated?: boolean; upgrade_note?: string | null; rank_used?: number; rank_is_estimate?: boolean };
 
+// ---------------------------------------------------------------- admission analysis ----
+// The submitted form lives in the URL (go=1) so Back from a college page, or a refresh, shows the same analysis.
+const ANALYSIS_URL: [string, string][] = [["rank", "rank"], ["category_code", "category"], ["domicile_state", "domicile"], ["course_code", "course"],
+  ["institution_preference", "type"], ["budget_per_year_inr", "budget"]];
+
+export function useUrlAnalysis(endpoint: string) {
+  const [sp, setSp] = useSearchParams();
+  const initial: Record<string, string> = {};
+  for (const [field, key] of ANALYSIS_URL) { const v = sp.get(key); if (v !== null) initial[field] = v; }
+  const body = useMemo(() => {
+    const rank = Number(sp.get("rank"));
+    if (sp.get("go") !== "1" || !(rank >= 1)) return null;
+    const budget = Number(sp.get("budget"));
+    return { rank, category_code: sp.get("category") || "GEN", domicile_state: sp.get("domicile") || undefined, course_code: sp.get("course") || "MBBS",
+      institution_preference: sp.get("type") || "any", budget_per_year_inr: budget > 0 ? budget : undefined };
+  }, [sp]);
+  const q = useQuery({ queryKey: ["analysis", endpoint, body], queryFn: () => api<Analysis>(endpoint, { body: body! }), enabled: !!body, staleTime: 10 * 60_000, retry: false });
+  const run = (b: Record<string, unknown>) => {
+    const next = new URLSearchParams(sp);
+    for (const [field, key] of ANALYSIS_URL) { const v = b[field]; if (v === undefined || v === null || v === "") next.delete(key); else next.set(key, String(v)); }
+    next.delete("show");
+    next.set("go", "1");
+    if (next.toString() === sp.toString()) q.refetch(); else setSp(next);
+  };
+  // remount the form when Back/Forward brings a different submitted analysis
+  const formKey = body ? JSON.stringify(body) : "new";
+  return { initial, run, q, formKey, submitted: !!body };
+}
+
 export function AnalysisResults({ data }: { data: Analysis }) {
-  const [filter, setFilter] = useState("all");
+  const [sp, setSp] = useSearchParams();
+  const filter = sp.get("show") ?? "all";
+  const setFilter = (v: string) => { const n = new URLSearchParams(sp); if (v === "all") n.delete("show"); else n.set("show", v); setSp(n, { replace: true }); };
   if (data.status !== "ok") return <Alert tone="warn">{data.message}</Alert>;
   const opts = data.options.filter((o) => filter === "all" || o.classification === filter);
   const todayLabel = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -400,8 +470,7 @@ export function AnalysisForm({ onSubmit, loading, initial }: { onSubmit: (b: Rec
 }
 
 export function AdmissionAnalysisPage() {
-  const [sp] = useSearchParams();
-  const m = useMutation({ mutationFn: (b: Record<string, unknown>) => api<Analysis>("/public/eligibility/analyse", { body: b }) });
+  const a = useUrlAnalysis("/public/eligibility/analyse");
   return (
     <div className="container-x py-10 print:py-0">
       <Seo title="NEET Admission Analysis – Which Colleges Match My Rank?" path="/admission-analysis"
@@ -411,17 +480,9 @@ export function AdmissionAnalysisPage() {
         <PageHeader title="Admission analysis" subtitle="Historical comparison against published closing ranks — with the reason for every classification." crumbs={[{ label: "Home", to: "/" }, { label: "Admission analysis" }]} />
       </div>
       <Card className="card-pad print:hidden">
-        <AnalysisForm
-          onSubmit={(b) => m.mutate(b)}
-          loading={m.isPending}
-          initial={{
-            rank: sp.get("rank") ?? "",
-            ...(sp.get("category") ? { category_code: sp.get("category")! } : {}),
-            ...(sp.get("domicile") ? { domicile_state: sp.get("domicile")! } : {}),
-          }}
-        />
+        <AnalysisForm key={a.formKey} onSubmit={a.run} loading={a.q.isFetching} initial={a.initial} />
       </Card>
-      <div className="mt-6 print:mt-0">{m.error ? <ErrorState error={m.error} /> : m.data ? <AnalysisResults data={m.data} /> : null}</div>
+      <div className="mt-6 print:mt-0">{a.q.error ? <ErrorState error={a.q.error} /> : a.q.data ? <AnalysisResults data={a.q.data} /> : null}</div>
     </div>
   );
 }
@@ -435,11 +496,12 @@ const CUTOFF_DEFAULTS = { page: "1", page_size: "20", sort: "closing_rank", year
 export function CutoffExplorer({ embedded }: { embedded?: boolean }) {
   const ref = useQuery(Q.reference());
   const [s, set] = useUrlState(CUTOFF_DEFAULTS);
-  const q = useQuery({ queryKey: ["cutoffs", s], queryFn: () => api<Page<CutoffRow> & { years_available: number[]; plan_years_limit: number }>("/public/cutoffs", { query: s }), placeholderData: (p) => p });
+  const typed = useDebounced(s, 300);
+  const q = useQuery({ queryKey: ["cutoffs", typed], queryFn: () => api<Page<CutoffRow> & { years_available: number[]; plan_years_limit: number }>("/public/cutoffs", { query: typed }), placeholderData: (p) => p });
   return (
     <Card>
       <div className="grid gap-3 border-b border-ink-100 p-4 sm:grid-cols-2 lg:grid-cols-6">
-        <Input aria-label="Search college" placeholder="Search college" value={s.q} onChange={(e) => set({ q: e.target.value })} className="lg:col-span-2" />
+        <Input aria-label="Search college" placeholder="Search college" value={s.q} onChange={(e) => set({ q: e.target.value }, true, { typing: true })} className="lg:col-span-2" />
         <Select aria-label="Year" value={s.year} onChange={(e) => set({ year: e.target.value })} placeholder="All years" options={(q.data?.years_available ?? []).map((y) => ({ value: String(y), label: String(y) }))} />
         <Select aria-label="Quota" value={s.quota} onChange={(e) => set({ quota: e.target.value })} placeholder="All quotas" options={(ref.data?.quotas ?? []).map((x) => ({ value: x.code, label: x.name }))} />
         <Select aria-label="Category" value={s.category} onChange={(e) => set({ category: e.target.value })} placeholder="All categories" options={(ref.data?.categories ?? []).map((x) => ({ value: x.code, label: x.name }))} />
@@ -447,8 +509,8 @@ export function CutoffExplorer({ embedded }: { embedded?: boolean }) {
         <Select aria-label="State" value={s.state} onChange={(e) => set({ state: e.target.value })} placeholder="All states" options={(ref.data?.states ?? []).map((x) => ({ value: x.code, label: x.name }))} />
         <Select aria-label="Course" value={s.course} onChange={(e) => set({ course: e.target.value })} options={(ref.data?.courses ?? []).map((x) => ({ value: x.code, label: x.name }))} />
         <Select aria-label="College type" value={s.type} onChange={(e) => set({ type: e.target.value })} placeholder="All types" options={Object.entries(INSTITUTION_TYPES).map(([v, l]) => ({ value: v, label: l }))} />
-        <Input aria-label="Closing rank from" type="number" placeholder="Closing rank ≥" value={s.rank_min} onChange={(e) => set({ rank_min: e.target.value })} />
-        <Input aria-label="Closing rank up to" type="number" placeholder="Closing rank ≤" value={s.rank_max} onChange={(e) => set({ rank_max: e.target.value })} />
+        <Input aria-label="Closing rank from" type="number" placeholder="Closing rank ≥" value={s.rank_min} onChange={(e) => set({ rank_min: e.target.value }, true, { typing: true })} />
+        <Input aria-label="Closing rank up to" type="number" placeholder="Closing rank ≤" value={s.rank_max} onChange={(e) => set({ rank_max: e.target.value }, true, { typing: true })} />
         <Button variant="ghost" onClick={() => set(CUTOFF_DEFAULTS)}>Reset filters</Button>
       </div>
       {q.data && q.data.plan_years_limit !== -1 && <p className="px-4 pt-3 text-xs text-ink-500">Your plan shows the latest {q.data.plan_years_limit} years. <Link className="link" to="/pricing">Upgrade for full history</Link>.</p>}

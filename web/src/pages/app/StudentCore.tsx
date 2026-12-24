@@ -11,7 +11,7 @@ import { Badge, Button, ButtonLink, Card, CardHeader, Checkbox, Input, PageHeade
 import { Alert, EmptyState, ErrorState, PageLoader, useErrorToast, useToast } from "@/components/ui/feedback";
 import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
 import { Meter } from "@/components/ui/charts";
-import { AnalysisForm, AnalysisResults, CompareTool, CutoffExplorer, RankPredictorTool, SeatMatrixExplorer, type Analysis } from "@/pages/public/Tools";
+import { AnalysisForm, AnalysisResults, CompareTool, CutoffExplorer, RankPredictorTool, SeatMatrixExplorer, useUrlAnalysis, type Analysis } from "@/pages/public/Tools";
 import { CollegeFinder, CollegeDetailView } from "@/pages/public/Colleges";
 
 const NoIndex = ({ title }: { title: string }) => <Seo title={title} path="/app" description="PraveshIQ student dashboard" noindex />;
@@ -331,9 +331,8 @@ export function ProfilePage() {
 }
 
 export function AnalysisPage() {
-  const [sp] = useSearchParams();
   const prof = useQuery({ queryKey: ["profile"], queryFn: () => api<ProfileResp>("/me/profile") });
-  const m = useMutation({ mutationFn: (b: Record<string, unknown>) => api<Analysis>("/me/analysis", { body: b }) });
+  const a = useUrlAnalysis("/me/analysis");
   const sim = useMutation({ mutationFn: (b: Record<string, unknown>) => api<{ base: { summary: Record<string, number> }; scenarios: { label: string; summary: Record<string, number>; explanation: string }[] }>("/me/analysis/simulate", { body: b }) });
   const p = prof.data?.profile ?? {};
   const [budget, setBudget] = useState("");
@@ -344,10 +343,10 @@ export function AnalysisPage() {
         <PageHeader title="Admission analysis" subtitle="Uses your saved profile; change any field below to explore." />
       </div>
       {prof.data && (
-        <Card className="card-pad print:hidden"><AnalysisForm loading={m.isPending} onSubmit={(b) => m.mutate(b)} initial={{ rank: sp.get("rank") ?? (p.air ? String(p.air) : ""), category_code: sp.get("category") ?? String(p.category_code ?? "GEN"), domicile_state: sp.get("domicile") ?? String(p.domicile_state ?? ""),
-          institution_preference: String(p.institution_preference ?? "any"), budget_per_year_inr: p.budget_per_year_inr ? String(p.budget_per_year_inr) : "" }} /></Card>
+        <Card className="card-pad print:hidden"><AnalysisForm key={a.formKey} loading={a.q.isFetching} onSubmit={a.run} initial={{ rank: p.air ? String(p.air) : "", category_code: String(p.category_code ?? "GEN"), domicile_state: String(p.domicile_state ?? ""),
+          institution_preference: String(p.institution_preference ?? "any"), budget_per_year_inr: p.budget_per_year_inr ? String(p.budget_per_year_inr) : "", ...a.initial }} /></Card>
       )}
-      <div className="mt-6 print:mt-0">{m.error ? <ErrorState error={m.error} /> : m.data && <AnalysisResults data={m.data} />}</div>
+      <div className="mt-6 print:mt-0">{a.q.error ? <ErrorState error={a.q.error} /> : a.q.data && <AnalysisResults data={a.q.data} />}</div>
       <Card className="mt-8 print:hidden">
         <CardHeader title="Scenario simulator" subtitle="See how options change under different choices. Uses your profile rank." icon={<Scale className="h-4 w-4" />} />
         <div className="flex flex-wrap items-end gap-3 p-5">

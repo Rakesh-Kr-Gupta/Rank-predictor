@@ -7,7 +7,7 @@ from collections import defaultdict
 from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import and_, exists, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, aliased
 
 from app.core.config import settings
 from app.core.db import get_db, utcnow
@@ -41,7 +41,7 @@ from app.models import (
     User,
 )
 from app.services import analytics, billing, rank
-from app.services.eligibility import StudentInput, analyse
+from app.services.eligibility import LEFTOVER_ROUNDS, RESTRICTED_QUOTAS, StudentInput, analyse
 
 router = APIRouter(prefix="/public", tags=["public"])
 PUB = lambda m: and_(m.publish_status == "published", m.deleted_at.is_(None)) if hasattr(m, "deleted_at") else (m.publish_status == "published")  # noqa: E731
@@ -78,12 +78,21 @@ def reference(db: Session = Depends(get_db)):
     }
 
 
-def _college_card(c: College) -> dict:
+def _college_card(c: College, cutoff_courses: set[str] | None = None) -> dict:
     return {"id": c.id, "slug": c.slug, "name": c.name, "state_code": c.state_code, "city": c.city, "district": c.district,
             "institution_type": c.institution_type, "established_year": c.established_year, "hospital_beds": c.hospital_beds,
             "hostel_available": c.hostel_available, "bond_years": c.bond_years, "verification_status": c.verification_status,
             "last_verified_at": c.last_verified_at.isoformat() if c.last_verified_at else None, "is_sponsored": c.is_sponsored,
-            "courses": sorted({cc.course_code for cc in c.courses if cc.publish_status == "published"})}
+            "courses": sorted({cc.course_code for cc in c.courses if cc.publish_status == "published"} | (cutoff_courses or set()))}
+
+
+def _cutoff_courses(db: Session, ids: list[int]) -> dict[int, set[str]]:
+    """Courses a college is shown to offer by its published official cutoffs (intake records are not always loaded)."""
+    out: dict[int, set[str]] = defaultdict(set)
+    if ids:
+        for cid, code in db.execute(select(Cutoff.college_id, Cutoff.course_code).where(Cutoff.college_id.in_(ids), PUB(Cutoff)).distinct()):
+            out[cid].add(code)
+    return out
 
 
 @router.get("/colleges")
@@ -118,22 +127,30 @@ def colleges(request: Request, params: PageParams = Depends(), q: str | None = Q
     if course:
         from app.models import CollegeCourse
 
-        stmt = stmt.where(exists().where(CollegeCourse.college_id == College.id, CollegeCourse.course_code == course, CollegeCourse.publish_status == "published"))
+        stmt = stmt.where(or_(
+            exists().where(CollegeCourse.college_id == College.id, CollegeCourse.course_code == course, CollegeCourse.publish_status == "published"),
+            exists().where(Cutoff.college_id == College.id, Cutoff.course_code == course, PUB(Cutoff))))
     if max_tuition is not None:
         stmt = stmt.where(exists().where(FeeRecord.college_id == College.id, FeeRecord.tuition_per_year <= max_tuition, PUB(FeeRecord)))
     if rank:
-        latest = select(func.max(Cutoff.year)).where(PUB(Cutoff)).scalar_subquery()
-        conds = [Cutoff.college_id == College.id, PUB(Cutoff), Cutoff.closing_rank >= rank, Cutoff.year == latest]
-        if category:
-            conds.append(Cutoff.category_code == category)
-        if quota:
-            conds.append(Cutoff.quota_code == quota)
-        if course:
-            conds.append(Cutoff.course_code == course)
-        stmt = stmt.where(exists().where(*conds))
+        # Same reading as the admission analysis: each college's own latest year with matching cutoffs, regular rounds only
+        # (stray rounds fill a few left-over seats far down the list), and quotas with a personal condition (NRI, minority,
+        # institution-internal, CW, ESIC) only when that quota is chosen.
+        def match(m):
+            conds = [m.college_id == College.id, PUB(m), m.round.not_in(LEFTOVER_ROUNDS)]
+            if category:
+                conds.append(m.category_code == category)
+            conds.append(m.quota_code == quota if quota else m.quota_code.not_in(RESTRICTED_QUOTAS))
+            if course:
+                conds.append(m.course_code == course)
+            return conds
+        c2 = aliased(Cutoff)
+        latest = select(func.max(c2.year)).where(*match(c2)).correlate(College).scalar_subquery()
+        stmt = stmt.where(exists().where(*match(Cutoff), Cutoff.closing_rank >= rank, Cutoff.year == latest))
     stmt = apply_sort(stmt, College, params.sort, {"name", "established_year", "hospital_beds", "state_code"}, default="name")
     page = paginate(db, stmt, params)
-    page["items"] = [_college_card(c) for c in page["items"]]
+    offered = _cutoff_courses(db, [c.id for c in page["items"]])
+    page["items"] = [_college_card(c, offered.get(c.id)) for c in page["items"]]
     analytics.bump_usage(db, str(user.id) if user else f"ip:{client_ip(request)}", "college_search")
     db.commit()
     return page
@@ -155,7 +172,10 @@ def college_detail(slug: str, db: Session = Depends(get_db)):
     fees = db.scalars(select(FeeRecord).where(FeeRecord.college_id == c.id, PUB(FeeRecord)).order_by(FeeRecord.year.desc(), FeeRecord.quota_code)).all()
     cuts = db.scalars(select(Cutoff).where(Cutoff.college_id == c.id, PUB(Cutoff)).order_by(Cutoff.year.desc())).all()
     trend: dict[tuple, dict] = defaultdict(dict)
-    order = {"R1": 1, "R2": 2, "R3": 3, "MOPUP": 4, "STRAY": 5, "FINAL": 6}
+    # last REGULAR round of each year (R1-R3, mop-up); stray / special-stray lists fill a few left-over seats far down
+    # the merit list and are loaded only for some years, so they would make the trend jump. They are used only for a
+    # year that has nothing else.
+    order = {"R1": 1, "R2": 2, "R3": 3, "MOPUP": 4, "STRAY": -2, "FINAL": -1}
     for x in cuts:
         k = (x.course_code, x.authority_code, x.quota_code, x.category_code)
         cur = trend[k].get(x.year)
@@ -173,8 +193,11 @@ def college_detail(slug: str, db: Session = Depends(get_db)):
         "fees": [{**to_dict(f, include={"year", "course_code", "quota_code", "tuition_per_year", "hostel_per_year", "admission_fee", "security_deposit",
                                         "misc_per_year", "other_charges", "notes", "verification_status"}),
                   "is_historical": f.year < current_year, "source": src(db, f.source_document_id)} for f in fees],
+        # the first series is what the page shows by default: MBBS, then the open all-India / state seats
         "cutoff_trends": [{"course_code": k[0], "authority_code": k[1], "quota_code": k[2], "category_code": k[3],
-                           "points": sorted(v.values(), key=lambda p: p["year"])} for k, v in trend.items()],
+                           "points": sorted(v.values(), key=lambda p: p["year"])}
+                          for k, v in sorted(trend.items(), key=lambda kv: (kv[0][0] != "MBBS", kv[0][2] not in ("AIQ", "SQ"), kv[0][3] != "GEN",
+                                                                             kv[0][2] in RESTRICTED_QUOTAS, -len(kv[1]), kv[0]))],
         "seat_matrix": {"year": seat_year, "entries": [{"round": s.round, "version": s.matrix_version, "quota_code": s.quota_code, "category_code": s.category_code,
                                                          "seats": s.seats, "change_type": s.change_type,
                                                          "effective_date": s.effective_date.isoformat() if s.effective_date else None} for s in seats]},
@@ -206,7 +229,8 @@ def state_page(slug: str, db: Session = Depends(get_db)):
     by_type = dict(db.execute(select(College.institution_type, func.count()).where(College.state_code == s.code, PUB(College)).group_by(College.institution_type)).all())
     cols = db.scalars(select(College).where(College.state_code == s.code, PUB(College)).order_by(College.name).limit(500)).all()
     auths = db.scalars(select(CounsellingAuthority).where(CounsellingAuthority.state_code == s.code)).all()
-    return {"state": to_dict(s), "college_count": sum(by_type.values()), "by_type": by_type, "colleges": [_college_card(c) for c in cols],
+    offered = _cutoff_courses(db, [c.id for c in cols])
+    return {"state": to_dict(s), "college_count": sum(by_type.values()), "by_type": by_type, "colleges": [_college_card(c, offered.get(c.id)) for c in cols],
             "authorities": [to_dict(a) for a in auths]}
 
 
