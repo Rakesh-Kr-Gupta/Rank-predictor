@@ -6873,6 +6873,33 @@
       "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R2 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
     },
     {
+      "file": "tn_2026_r3_cutoffs.csv",
+      "dataset": "cutoffs",
+      "order": 42,
+      "rows": 575,
+      "years": [
+        2026
+      ],
+      "source": {
+        "title": "Tamil Nadu MBBS/BDS provisional allotment lists 2026, R3",
+        "publisher": "Selection Committee, Directorate of Medical Education, Tamil Nadu",
+        "url": "https://stgaccbarathi.blob.core.windows.net/docs/2026/12102026161502.pdf",
+        "reliability": "official",
+        "doc_kind": "allotment",
+        "sha256": "0b73a9b233a2c26a62cff70ab5d27fdab23f165c3c099f79123a31f90f4e0b48",
+        "data_year": 2026,
+        "note": "Lists used: GQ round 3 allotment (cumulative), 12.10.2026 https://stgaccbarathi.blob.core.windows.net/docs/2026/12102026161502.pdf; MQ round 3 allotment (cumulative), 12.10.2026 https://stgaccbarathi.blob.core.windows.net/docs/2026/12102026161501.pdf"
+      },
+      "excluded": {
+        "college_not_read": 15,
+        "minority_or_institution_seat": 609,
+        "esic_insured_persons_quota": 90,
+        "horizontal_seat": 127,
+        "unexplained_category": 15
+      },
+      "notes": "TN lists print the state merit rank and NEET mark, not the NEET AIR. closing_marks is the lowest NEET mark allotted (as printed); opening/closing ranks are NEET AIRs DERIVED from the marks: the largest AIR that the same year's (mark, AIR) points (MP / Rajasthan / Haryana / UP lists in this data centre) show for that mark, so they are accurate to the width of one mark's tie band (about 1-2%). The lists do not print the reserved category a seat was filled under, so government-quota rows are grouped by the candidate's community (OC -> GEN, BC -> OBC, BCM, MBC & DNC, SC, SCA, ST): the closing rank is the last rank of that community allotted (on an open or a reserved seat). The R3 lists print every seat holder after the round (retained and newly allotted). Management -> MGMT, NRI -> NRI. Left out: the 7.5% government-school quota, ESIC insured-persons seats, PwD / sports / ex-servicemen seats, and minority / CMC / IRT-ward seats."
+    },
+    {
       "file": "tn_2026_stray_cutoffs.csv",
       "dataset": "cutoffs",
       "order": 42,
