@@ -34,7 +34,7 @@ const P = {
   Cases: L(PO, "CounsellorCases"), Case: L(PO, "CounsellorCase"), Review: L(PO, "ReviewQueue"),
   AdminDash: L(AD, "AdminDashboard"), Modules: L(AD, "ResourceIndex"), RList: L(AD, "ResourceList"), REdit: L(AD, "ResourceEdit"), Imports: L(AD, "ImportCenter"), ImportJob: L(AD, "ImportJobPage"),
   DataQ: L(AD, "DataQualityPage"), Users: L(AD, "UsersPage"), User: L(AD, "UserDetail"), Roles: L(AD, "RolesPage"), Finance: L(AD, "FinancePage"), AI: L(AD, "AiAdminPage"),
-  ATicket: L(AD, "AdminTicket"), Dpdp: L(AD, "DpdpPage"), System: L(AD, "SystemPage"),
+  ATicket: L(AD, "AdminTicket"), Dpdp: L(AD, "DpdpPage"), System: L(AD, "SystemPage"), RuleBooks: L(AD, "StateRuleBooksAdminPage"),
 };
 
 const STUDENT_NAV: NavSection[] = [
@@ -54,7 +54,8 @@ const ADMIN_NAV: NavSection[] = [
   { title: "Data", items: [{ to: "/admin/r/colleges", label: "Colleges", icon: Building2, perm: "data:read" }, { to: "/admin/r/cutoffs", label: "Cutoffs", icon: Table2, perm: "data:read" },
     { to: "/admin/r/seat_matrix", label: "Seat matrix", icon: Layers, perm: "data:read" }, { to: "/admin/r/fees", label: "Fees", icon: IndianRupee, perm: "data:read" },
     { to: "/admin/imports", label: "Import centre", icon: FileUp, perm: "data:import" }, { to: "/admin/data-quality", label: "Completeness & sources", icon: Database, perm: "data:read" },
-    { to: "/admin/r/counselling_events", label: "Counselling schedule", icon: CalendarCheck, perm: "data:read" }, { to: "/admin/r/eligibility_rules", label: "Eligibility rules", icon: ShieldCheck, perm: "data:read" }] },
+    { to: "/admin/r/counselling_events", label: "Counselling schedule", icon: CalendarCheck, perm: "data:read" }, { to: "/admin/r/eligibility_rules", label: "Eligibility rules", icon: ShieldCheck, perm: "data:read" },
+    { to: "/admin/rule-books", label: "State rule books", icon: BookOpen, perm: "data:read" }] },
   { title: "People", items: [{ to: "/admin/users", label: "Users", icon: Users, perm: "users:read" }, { to: "/admin/roles", label: "Roles", icon: UserCog, perm: "roles:manage" },
     { to: "/admin/r/mentor_profiles", label: "Mentors", icon: Briefcase, perm: "mentors:manage" }, { to: "/admin/review", label: "Document review", icon: FileCheck2, perm: "documents:review" },
     { to: "/admin/r/tickets", label: "Support tickets", icon: LifeBuoy, perm: "support:manage" }, { to: "/admin/dpdp", label: "DPDP requests", icon: ShieldCheck, perm: "dpdp:manage" }] },
@@ -183,6 +184,7 @@ export function App() {
           <Route path="tickets/:id" element={<S><P.ATicket /></S>} />
           <Route path="dpdp" element={<S><P.Dpdp /></S>} />
           <Route path="system" element={<S><P.System /></S>} />
+          <Route path="rule-books" element={<S><P.RuleBooks /></S>} />
         </Route>
       </Routes>
     </>

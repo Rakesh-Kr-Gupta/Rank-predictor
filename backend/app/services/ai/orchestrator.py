@@ -25,6 +25,7 @@ from app.core.config import settings
 from app.core.db import utcnow
 from app.core.security import decrypt_str
 from app.models import AIConversation, AIMessage, AIProvider, PromptVersion, User
+from app.services import rulebook as rb_svc
 from app.services.ai.tools import TOOLS, ToolCtx, anthropic_tool_defs, enabled_tools, validate_input
 
 log = logging.getLogger("app.ai")
@@ -56,11 +57,19 @@ def provider_chain(db: Session) -> list[dict]:
     chain = []
     for p in db.scalars(select(AIProvider).where(AIProvider.is_active.is_(True)).order_by(AIProvider.priority)):
         key = decrypt_str(p.api_key_enc) if p.api_key_enc else None
-        if p.kind == "anthropic" and (key or settings.anthropic_api_key):
-            chain.append({"id": p.id, "name": p.name, "model": p.model, "effort": p.effort, "api_key": key or settings.anthropic_api_key,
-                          "base_url": p.base_url, "in_cost": p.input_cost_per_mtok_usd, "out_cost": p.output_cost_per_mtok_usd})
+        if p.kind == "gemini" and (key or settings.gemini_api_key):
+            chain.append({"id": p.id, "kind": "gemini", "name": p.name, "model": p.model, "effort": p.effort,
+                          "api_key": key or settings.gemini_api_key, "base_url": p.base_url,
+                          "in_cost": p.input_cost_per_mtok_usd, "out_cost": p.output_cost_per_mtok_usd})
+        elif p.kind == "anthropic" and (key or settings.anthropic_api_key):
+            chain.append({"id": p.id, "kind": "anthropic", "name": p.name, "model": p.model, "effort": p.effort,
+                          "api_key": key or settings.anthropic_api_key, "base_url": p.base_url,
+                          "in_cost": p.input_cost_per_mtok_usd, "out_cost": p.output_cost_per_mtok_usd})
+    if not chain and settings.gemini_api_key:
+        chain.append({"id": None, "kind": "gemini", "name": "gemini-env", "model": settings.gemini_default_model, "effort": "medium",
+                      "api_key": settings.gemini_api_key, "base_url": None, "in_cost": 0.15, "out_cost": 0.6})
     if not chain and settings.anthropic_api_key:
-        chain.append({"id": None, "name": "anthropic-env", "model": settings.ai_default_model, "effort": "medium",
+        chain.append({"id": None, "kind": "anthropic", "name": "anthropic-env", "model": settings.ai_default_model, "effort": "medium",
                       "api_key": settings.anthropic_api_key, "base_url": None, "in_cost": 4.0, "out_cost": 20.0})
     return chain
 
@@ -122,7 +131,71 @@ def _history(db: Session, conv: AIConversation) -> list[dict]:
     return out
 
 
+def _strip_additional_props(schema: Any) -> Any:
+    if isinstance(schema, dict):
+        return {k: _strip_additional_props(v) for k, v in schema.items() if k != "additionalProperties"}
+    if isinstance(schema, list):
+        return [_strip_additional_props(x) for x in schema]
+    return schema
+
+
+def _gemini_answer(db: Session, user: User, prov: dict, messages: list[dict], tools: list, sys_prompt: str) -> dict:
+    import httpx
+
+    ctx = ToolCtx(db=db, user=user)
+    allowed = {t["name"] for t in tools}
+    decls = [{"name": t["name"], "description": t["description"], "parameters": _strip_additional_props(t["input_schema"])} for t in tools]
+    contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]} for m in messages]
+    root = (prov.get("base_url") or "https://generativelanguage.googleapis.com").rstrip("/")
+    url = f"{root}/v1beta/models/{prov['model']}:generateContent"
+    calls: list[dict] = []
+    citations: list[dict] = []
+    tokens_in = tokens_out = 0
+    started = time.monotonic()
+    final_text = ""
+
+    for step in range(settings.ai_max_tool_steps + 1):
+        if time.monotonic() - started > MAX_SECONDS:
+            final_text = final_text or "I could not finish within the time limit. Please ask a narrower question."
+            break
+        payload: dict[str, Any] = {
+            "system_instruction": {"parts": [{"text": sys_prompt}]},
+            "contents": contents,
+            "generationConfig": {"maxOutputTokens": min(settings.ai_max_output_tokens, 2048), "temperature": 0.4},
+        }
+        if decls and step < settings.ai_max_tool_steps:
+            payload["tools"] = [{"functionDeclarations": decls}]
+        r = httpx.post(url, headers={"x-goog-api-key": prov["api_key"], "Content-Type": "application/json"}, json=payload, timeout=30.0)
+        r.raise_for_status()
+        data = r.json()
+        usage = data.get("usageMetadata") or {}
+        tokens_in += int(usage.get("promptTokenCount") or 0)
+        tokens_out += int(usage.get("candidatesTokenCount") or 0)
+        cand = (data.get("candidates") or [{}])[0]
+        parts = ((cand.get("content") or {}).get("parts") or [])
+        fn_calls = [p["functionCall"] for p in parts if "functionCall" in p]
+        texts = [p["text"] for p in parts if p.get("text")]
+        if fn_calls:
+            contents.append({"role": "model", "parts": parts})
+            fn_resps = []
+            for fc in fn_calls:
+                fname = fc.get("name", "")
+                fargs = fc.get("args") or {}
+                out_str, is_err = run_tool(ctx, fname, fargs, allowed, calls, citations)
+                fn_resps.append({"functionResponse": {"name": fname, "response": {"content": out_str, "is_error": is_err}}})
+            contents.append({"role": "user", "parts": fn_resps})
+            continue
+        final_text = "\n".join(texts).strip()
+        break
+
+    cost = tokens_in / 1e6 * prov["in_cost"] + tokens_out / 1e6 * prov["out_cost"]
+    return {"text": final_text or "I don't have enough verified information to answer that.", "tool_calls": calls, "citations": citations,
+            "tokens_in": tokens_in, "tokens_out": tokens_out, "cost": cost, "model": prov["model"], "provider": prov["name"]}
+
+
 def _llm_answer(db: Session, user: User, prov: dict, messages: list[dict], tools: list, sys_prompt: str) -> dict:
+    if prov.get("kind") == "gemini":
+        return _gemini_answer(db, user, prov, messages, tools, sys_prompt)
     client = anthropic.Anthropic(api_key=prov["api_key"], base_url=prov["base_url"] or None, timeout=60.0, max_retries=2)
     ctx = ToolCtx(db=db, user=user)
     allowed = {t["name"] for t in tools}
@@ -168,6 +241,7 @@ def _llm_answer(db: Session, user: User, prov: dict, messages: list[dict], tools
 # ---------------------------------------------------------------- tools-only fallback ----
 INTENTS = [
     ("predict_rank", r"\b(rank|air)\b.*\b(marks?|score|number|ank)\b|\b(marks?|score|ank)\b.*\b(rank|air)\b|kitn[ai] rank|rank predict"),
+    ("get_state_rulebook", r"\b(rule\s*book|rulebook|nri|aiq|closed state|private college|85%|15%|madhya pradesh|mp)\b"),
     ("analyse_admission", r"\b(college|colleges|admission|seat milegi|milega|chance|options?|kaunsa|kahan)\b"),
     ("get_counselling_status", r"\b(deadline|counsell?ing|round|schedule|last date|registration|choice filling|reporting)\b"),
     ("get_documents_status", r"\b(document|documents|certificate|marksheet|scorecard|kagaz|dastavez)\b"),
@@ -191,6 +265,10 @@ def _tools_only(db: Session, user: User, question: str, allowed: set[str], reaso
             m = re.search(r"(\d{2,3}(?:\.\d+)?)\s*(?:marks?|score|ank|/\s*720)?", q)
             if m and float(m.group(1)) <= 720:
                 args["marks"] = float(m.group(1))
+        if name == "get_state_rulebook":
+            codes = rb_svc.extract_state_codes(db, question)
+            if codes:
+                args["state_code"] = codes[0]
         if name == "search_knowledge":
             if used:
                 continue
@@ -235,6 +313,15 @@ def _format(name: str, d: dict) -> str:
     if name == "check_eligibility":
         rules = "\n".join(f"- [{r['status']}] {r['message']}" for r in d["rules"]) or "- No published eligibility rules in our database yet."
         return f"**Eligibility checks:**\n{rules}"
+    if name == "get_state_rulebook":
+        if d.get("status") != "ok":
+            return f"**State Rule Book:** {d.get('message', 'not available yet')}"
+        if "rule_book" in d:
+            rb = d["rule_book"]
+            notes = "\n".join(f"- {n}" for n in (rb.get("rules_payload") or {}).get("key_notes", [])[:5])
+            return f"**{rb['state_name']} ({rb['state_code']}) Rule Book ({rb['effective_year']}):**\n{rb['summary']}\n{notes}".strip()
+        items = "\n".join(f"- **{r['state_name']} ({r['state_code']})**: {r['summary']}" for r in d.get("rule_books", []))
+        return f"**Published State Rule Books:**\n{items}" if items else "**State Rule Books:** None published yet."
     if name == "search_knowledge":
         if not d["results"]:
             return "No approved official document in our knowledge base answers this yet."
@@ -268,6 +355,8 @@ def ask(db: Session, user: User, conv: AIConversation, question: str) -> AIMessa
             errors.append(f"{prov['name']}: {type(exc).__name__}")
         except anthropic.APIStatusError as exc:
             errors.append(f"{prov['name']}: HTTP {exc.status_code}")
+        except Exception as exc:
+            errors.append(f"{prov['name']}: {type(exc).__name__}")
         if prov["id"]:
             db.get(AIProvider, prov["id"]).last_error = errors[-1][:500]
     if result is None:

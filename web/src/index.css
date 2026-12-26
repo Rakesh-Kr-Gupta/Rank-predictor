@@ -6,7 +6,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-ink-50 font-sans text-[15px] leading-relaxed text-ink-900; }
+  body { @apply bg-ink-50 font-sans text-[15px] leading-relaxed text-ink-900 overflow-x-hidden; }
   h1, h2, h3, h4 { @apply font-display tracking-tight text-ink-950; }
   :focus-visible { @apply outline-none ring-2 ring-royal-500 ring-offset-2 ring-offset-white; }
   ::selection { @apply bg-royal-200 text-ink-950; }
@@ -29,5 +29,13 @@
   .prose-piq h2 { @apply mt-8 text-xl font-bold; } .prose-piq h3 { @apply mt-6 text-lg font-semibold; }
   .prose-piq p { @apply my-3 text-ink-700; } .prose-piq ul { @apply my-3 list-disc pl-6 text-ink-700; } .prose-piq ol { @apply my-3 list-decimal pl-6 text-ink-700; }
   .prose-piq a { @apply text-royal-600 underline; } .prose-piq table { @apply my-4 w-full text-sm; } .prose-piq td, .prose-piq th { @apply border border-ink-200 px-2 py-1 text-left; }
-  .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; } .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-ink-200; }
+  .scrollbar-thin::-webkit-scrollbar { height: 5px; width: 5px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-ink-200/90; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+}
+
+@media print {
+  body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero-bg { background: #111842 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

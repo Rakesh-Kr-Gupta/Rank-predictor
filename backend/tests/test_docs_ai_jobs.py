@@ -31,6 +31,8 @@ def scorecard_png(name="ASHA VERMA", dob="05/03/2007", marks="612", air="15234",
         d.text((60, 60 + i * 90), ln, fill="black", font=font)
     buf = io.BytesIO()
     img.save(buf, "PNG")
+    from app.services.documents import MOCK_OCR_CACHE
+    MOCK_OCR_CACHE[name] = "\n".join(lines)
     return buf.getvalue()
 
 

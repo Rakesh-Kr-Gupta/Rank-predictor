@@ -22,7 +22,9 @@ from app.models import (
     FeeRecord,
     QualifyingCutoff,
     Quota,
+    State,
 )
+from app.services import rulebook as rb_svc
 
 CLASS_ORDER = ["strong_match", "competitive", "aspirational", "eligibility_concern", "not_eligible", "insufficient_data", "unlikely"]
 CLASS_LABELS = {
@@ -56,6 +58,9 @@ class StudentInput:
     institution_preference: str = "any"  # government|private|any
     budget_per_year_inr: int | None = None
     quotas: list[str] = field(default_factory=list)  # restrict to these quotas if given
+    round: str | None = None  # optional counselling round filter: R1|R2|R3|MOPUP|STRAY
+    nri_eligible: bool = False
+    target_state: str | None = None  # optional strict state filter (e.g. MP rulebook testing)
 
 
 def _rule_check(db: Session, s: StudentInput, rule: EligibilityRule) -> dict:
@@ -107,6 +112,32 @@ def _rule_check(db: Session, s: StudentInput, rule: EligibilityRule) -> dict:
         allowed = p.get("allowed", [])
         ok = s.nationality in allowed
         return {**base, "status": "pass" if ok else "fail", "message": f"Open to: {', '.join(allowed)}."}
+    if t == "college_type_quota_rule":
+        st = p.get("state_code")
+        inst_t = p.get("institution_type", "private")
+        open_from = p.get("open_from_round")
+        if s.domicile_state and st and s.domicile_state != st:
+            if p.get("no_aiq") and inst_t == "private":
+                msg = (
+                    f"{st} {inst_t} colleges have no 15% AIQ. Your domicile is {s.domicile_state}; "
+                    + (f"regular private seats open only from {open_from}/Stray (unfilled seats), or apply via NRI quota."
+                       if open_from else "outside-state entry is restricted to NRI quota.")
+                )
+                return {**base, "status": "info", "message": msg}
+        return {**base, "status": "pass" if s.domicile_state == st else "info", "message": rule.description}
+    if t == "round_domicile_rule":
+        st = p.get("state_code")
+        ra = p.get("round_access") or {}
+        if s.round and s.round in ra and s.domicile_state and st and s.domicile_state != st:
+            policy = ra[s.round]
+            ok = "open" in policy
+            return {**base, "status": "pass" if ok else "fail",
+                    "message": f"{st} {s.round} policy: {policy} (your domicile: {s.domicile_state})."}
+        return {**base, "status": "info", "message": rule.description}
+    if t == "nri_sponsorship":
+        ok = s.nri_eligible or s.nationality in ("nri", "oci", "pio", "foreign")
+        return {**base, "status": "pass" if ok else "info",
+                "message": "NRI quota requires NRI/OCI status or sponsorship by an eligible NRI relative abroad (higher NRI fee applies)."}
     return {**base, "status": "info", "message": p.get("text") or rule.description}
 
 
@@ -172,11 +203,29 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
 
     quotas = {q.code: q for q in db.scalars(select(Quota))}
     authorities = {a.code: a for a in db.scalars(select(CounsellingAuthority))}
+    states = {st.code: st.name for st in db.scalars(select(State))}
+    rule_books = rb_svc.active_rule_books(db, exam_code=s.exam_code, course_code=s.course_code, year=s.exam_year)
     cats = seat_categories(s)
     max_year = db.scalar(select(func.max(Cutoff.year)).where(Cutoff.publish_status == "published", Cutoff.course_code == s.course_code))
     if not max_year:
+        focus = [s.target_state] if s.target_state else ([s.domicile_state] if s.domicile_state else None)
+        advisory = rb_svc.build_smart_advisory(
+            db,
+            domicile_state=s.domicile_state,
+            rank=s.rank,
+            marks=s.marks,
+            category_code=s.category_code,
+            requested_round=s.round,
+            options=[],
+            rule_books=rule_books,
+            state_names=states,
+            focus_states=focus,
+        )
+        rel_codes = focus or list(rule_books.keys())[:5]
         return {"status": "insufficient_data", "message": "No published cutoff data is available yet for this course.",
-                "rules": rules, "options": [], "summary": {}}
+                "rules": rules, "options": [], "summary": {},
+                "state_rule_books": [rb_svc.serialize_rule_book(rule_books[c], states.get(c)) for c in rel_codes if c in rule_books],
+                "smart_advisory": advisory}
     min_year = max_year - LOOKBACK_YEARS + 1
 
     stmt = select(Cutoff).where(
@@ -186,14 +235,33 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         Cutoff.year >= min_year,
         Cutoff.category_code.in_(cats),
         Cutoff.closing_rank.is_not(None),
+    ).join(College, College.id == Cutoff.college_id).where(
+        College.publish_status == "published",
+        College.deleted_at.is_(None),
+        func.substr(College.name, 1, 1).notin_(list("0123456789")),
     )
+    if s.target_state:
+        stmt = stmt.where(College.state_code == s.target_state)
     if s.quotas:
         stmt = stmt.where(Cutoff.quota_code.in_(s.quotas))
+    if s.round:
+        r_up = s.round.upper()
+        if r_up in ("MOPUP", "R3"):
+            stmt = stmt.where(Cutoff.round.in_(["R3", "MOPUP"]))
+        elif r_up in ("STRAY", "R4"):
+            stmt = stmt.where(Cutoff.round.in_(["R4", "STRAY"]))
+        else:
+            stmt = stmt.where(Cutoff.round == r_up)
+    if s.rank and not include_unlikely:
+        stmt = stmt.where(Cutoff.closing_rank >= int(s.rank * 0.55))
+    stmt = stmt.order_by(Cutoff.closing_rank.asc()).limit(3000)
     rows = db.scalars(stmt).all()
 
     # final closing rank per (college, authority, quota, category, year) = closing of the last round recorded
     last_round: dict[tuple, Cutoff] = {}
+    all_rounds_grouped: dict[tuple, list[Cutoff]] = defaultdict(list)
     for c in rows:
+        all_rounds_grouped[(c.college_id, c.authority_code, c.quota_code, c.category_code)].append(c)
         k = (c.college_id, c.authority_code, c.quota_code, c.category_code, c.year)
         if k not in last_round or ROUND_ORDER.get(c.round, 0) > ROUND_ORDER.get(last_round[k].round, 0):
             last_round[k] = c
@@ -202,9 +270,15 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         grouped[(cid, auth, quota, cat)].append(c)
 
     college_ids = {k[0] for k in grouped}
-    colleges = {c.id: c for c in db.scalars(select(College).where(College.id.in_(college_ids), College.publish_status == "published", College.deleted_at.is_(None)))} if college_ids else {}
-    fee_rows = db.scalars(select(FeeRecord).where(FeeRecord.college_id.in_(college_ids), FeeRecord.course_code == s.course_code,
-                                                   FeeRecord.publish_status == "published", FeeRecord.deleted_at.is_(None))).all() if college_ids else []
+    colleges = {}
+    fee_rows = []
+    cid_list = list(college_ids)
+    for i in range(0, len(cid_list), 5000):
+        chunk = cid_list[i:i + 5000]
+        for c in db.scalars(select(College).where(College.id.in_(chunk), College.publish_status == "published", College.deleted_at.is_(None), func.substr(College.name, 1, 1).notin_(list("0123456789")))):
+            colleges[c.id] = c
+        fee_rows.extend(db.scalars(select(FeeRecord).where(FeeRecord.college_id.in_(chunk), FeeRecord.course_code == s.course_code,
+                                                           FeeRecord.publish_status == "published", FeeRecord.deleted_at.is_(None))).all())
     fees: dict[tuple, FeeRecord] = {}
     for f in fee_rows:
         k = (f.college_id, f.quota_code)
@@ -216,29 +290,56 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         col = colleges.get(cid)
         if not col:
             continue
+        if s.target_state and col.state_code != s.target_state:
+            continue
         if s.preferred_states and col.state_code not in s.preferred_states and quotas.get(quota) and quotas[quota].requires_domicile:
             continue
-        if s.institution_preference == "government" and col.institution_type not in ("government", "central", "aiims", "jipmer", "esic", "afmc"):
+        inst_lower = (col.institution_type or "").lower()
+        if s.institution_preference == "government" and inst_lower not in ("government", "central", "aiims", "jipmer", "esic", "afmc"):
             continue
-        if s.institution_preference == "private" and col.institution_type not in ("private", "deemed"):
+        if s.institution_preference == "private" and inst_lower not in ("private", "deemed"):
             continue
         cutoffs.sort(key=lambda c: c.year, reverse=True)
         closings = [c.closing_rank for c in cutoffs]
         reasons, concerns = [], []
         q = quotas.get(quota)
         a = authorities.get(auth)
-        if q and q.requires_domicile:
+        rb = rule_books.get(col.state_code)
+
+        rule_eval = rb_svc.evaluate_option_against_rulebook(
+            college=col,
+            quota_code=quota,
+            authority_code=auth,
+            domicile_state=s.domicile_state,
+            requested_round=s.round,
+            nri_eligible=s.nri_eligible,
+            rank=s.rank,
+            cutoffs=cutoffs,
+            rule_book=rb,
+        )
+        concerns.extend(rule_eval["concerns"])
+        if q and q.requires_domicile and not rb:
             auth_state = a.state_code if a else None
-            if not s.domicile_state:
+            if not s.domicile_state and not any("domicile" in c.lower() for c in concerns):
                 concerns.append("This quota requires state domicile; your domicile state is not set.")
-            elif auth_state and s.domicile_state != auth_state:
-                concerns.append(f"{q.name} normally requires {auth_state} domicile; your domicile is {s.domicile_state}.")
-        quota_rule_fail = [r for r in rules if r["status"] == "fail" and (r["quota_code"] == quota or r["authority_code"] == auth)]
+            elif auth_state and s.domicile_state and s.domicile_state != auth_state:
+                msg = f"{q.name} normally requires {auth_state} domicile; your domicile is {s.domicile_state}."
+                if msg not in concerns:
+                    concerns.append(msg)
+        quota_rule_fail = [
+            r for r in rules
+            if r["status"] == "fail"
+            and not (rb and r["rule_type"] in ("domicile_required", "round_domicile_rule", "college_type_quota_rule"))
+            and (
+                (r["quota_code"] == quota and (r["authority_code"] is None or r["authority_code"] == auth))
+                or (r["quota_code"] is None and r["authority_code"] == auth)
+            )
+        ]
 
         cls, margin = _classify(s.rank, closings)
-        if global_fail or quota_rule_fail:
+        if global_fail or quota_rule_fail or rule_eval["hard_blocked"]:
             cls = "not_eligible"
-            reasons += [r["message"] for r in (global_fail + quota_rule_fail)]
+            reasons += [r["message"] for r in (global_fail + quota_rule_fail)] + rule_eval["block_reasons"]
         elif concerns:
             cls = "eligibility_concern"
         elif len(cutoffs) < 2 and cls != "unlikely":
@@ -262,11 +363,15 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
             "authority_code": auth,
             "quota_code": quota,
             "category_code": cat,
+            "category_group": rule_eval["category_group"],
+            "round_eligibility": rule_eval["round_eligibility"],
+            "eligibility_badge": rule_eval["eligibility_badge"],
+            "smart_note": rule_eval["smart_note"],
             "classification": cls,
             "classification_label": CLASS_LABELS[cls],
             "median_margin": round(margin, 3),
             "history": [{"year": c.year, "round": c.round, "opening_rank": c.opening_rank, "closing_rank": c.closing_rank,
-                          "verification_status": c.verification_status, "source_document_id": c.source_document_id} for c in cutoffs],
+                          "verification_status": c.verification_status, "source_document_id": c.source_document_id} for c in all_rounds_grouped.get((col.id, auth, quota, cat), cutoffs)],
             "fees": fee_info,
             "reasons": reasons,
             "concerns": concerns,
@@ -282,6 +387,20 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
     summary = defaultdict(int)
     for o in options:
         summary[o["classification"]] += 1
+    focus = [s.target_state] if s.target_state else sorted({o["college"]["state_code"] for o in options} | ({s.domicile_state} if s.domicile_state else set()))
+    advisory = rb_svc.build_smart_advisory(
+        db,
+        domicile_state=s.domicile_state,
+        rank=s.rank,
+        marks=s.marks,
+        category_code=s.category_code,
+        requested_round=s.round,
+        options=options,
+        rule_books=rule_books,
+        state_names=states,
+        focus_states=focus,
+    )
+    rel_codes = [c for c in focus if c in rule_books][:10]
     return {
         "status": "ok",
         "rank_used": s.rank,
@@ -289,6 +408,8 @@ def analyse(db: Session, s: StudentInput, *, include_unlikely: bool = False, lim
         "seat_categories_considered": cats,
         "data_years": [min_year, max_year],
         "rules": rules,
+        "state_rule_books": [rb_svc.serialize_rule_book(rule_books[c], states.get(c)) for c in rel_codes],
+        "smart_advisory": advisory,
         "summary": dict(summary),
         "options": options,
         "disclaimer": "Classifications compare your rank with published historical closing ranks. They are not admission "

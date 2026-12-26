@@ -335,6 +335,9 @@ class EligibilityRule(Base, TimestampMixin, SoftDeleteMixin, ProvenanceMixin):
       min_age                   {"years": 17, "as_of": "12-31"}
       category_allowed          {"categories": ["GEN","OBC"]}
       nationality               {"allowed": ["indian","oci"]}
+      college_type_quota_rule   {"state_code": "MP", "institution_type": "private", "quota_code": "SQ", "allow_non_domicile": false, "open_from_round": "MOPUP", "no_aiq": true}
+      round_domicile_rule       {"state_code": "MP", "round_access": {"R1": "domicile_only", "R2": "domicile_only", "MOPUP": "open_private_leftover"}}
+      nri_sponsorship           {"state_code": "MP", "quota_code": "NRI", "requires_foreign_sponsor": true, "open_to_non_domicile": true}
       custom_note               {"text": "..."}            -> informational only
     """
 
@@ -348,6 +351,30 @@ class EligibilityRule(Base, TimestampMixin, SoftDeleteMixin, ProvenanceMixin):
     params: Mapped[dict] = mapped_column(JSONB, default=dict)
     effective_year: Mapped[int] = mapped_column(Integer)
     description: Mapped[str] = mapped_column(Text)
+
+
+class StateRuleBook(Base, TimestampMixin, SoftDeleteMixin, ProvenanceMixin):
+    """Single-page counselling rule book per (state, exam, course, year).
+
+    Captures quota percentages, domicile policy (closed/open/round-conditional), private-college
+    rules (no 15% AIQ), NRI sponsorship rules, and round-wise access before document checklists.
+    """
+
+    __tablename__ = "state_rule_books"
+    __table_args__ = (UniqueConstraint("state_code", "exam_code", "course_code", "effective_year"),)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    state_code: Mapped[str] = mapped_column(ForeignKey("states.code"), index=True)
+    exam_code: Mapped[str] = mapped_column(ForeignKey("exams.code"), default="NEET_UG")
+    course_code: Mapped[str] = mapped_column(ForeignKey("courses.code"), default="MBBS")
+    effective_year: Mapped[int] = mapped_column(Integer, index=True)
+    authority_code: Mapped[str | None] = mapped_column(ForeignKey("counselling_authorities.code"))
+    state_policy: Mapped[str] = mapped_column(String(30), default="closed_state")  # closed_state|open_state|round_conditional
+    aiq_percent: Mapped[int] = mapped_column(Integer, default=15)
+    state_quota_percent: Mapped[int] = mapped_column(Integer, default=85)
+    private_aiq_applicable: Mapped[bool] = mapped_column(Boolean, default=False)
+    nri_quota_percent: Mapped[int] = mapped_column(Integer, default=15)
+    summary: Mapped[str] = mapped_column(Text)
+    rules_payload: Mapped[dict] = mapped_column(JSONB, default=dict)
 
 
 class CounsellingEvent(Base, TimestampMixin, SoftDeleteMixin, ProvenanceMixin):

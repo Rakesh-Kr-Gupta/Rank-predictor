@@ -14,6 +14,7 @@ if "test" not in os.environ["DATABASE_URL"].rsplit("/", 1)[-1]:
 os.environ["ENVIRONMENT"] = "test"
 os.environ["STORAGE_LOCAL_PATH"] = tempfile.mkdtemp(prefix="piq-test-")
 os.environ["ANTHROPIC_API_KEY"] = ""
+os.environ["GEMINI_API_KEY"] = ""
 os.environ["RAZORPAY_KEY_ID"] = "rzp_test_dummy"
 os.environ["RAZORPAY_KEY_SECRET"] = "test_secret_key"
 os.environ["RAZORPAY_WEBHOOK_SECRET"] = "test_webhook_secret"

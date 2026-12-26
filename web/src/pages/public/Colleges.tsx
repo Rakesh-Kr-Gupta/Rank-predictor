@@ -11,6 +11,7 @@ import { Badge, Button, ButtonLink, Card, CardHeader, Checkbox, Input, PageHeade
 import { Alert, EmptyState, ErrorState, PageLoader, Skeleton, useErrorToast, useToast } from "@/components/ui/feedback";
 import { DataTable, Pagination, useUrlState } from "@/components/ui/data";
 import { LineChart } from "@/components/ui/charts";
+import { StateRuleBookCard } from "@/components/StateRuleBookCard";
 
 const DEFAULTS = { page: "1", page_size: "24", sort: "name", q: "", state: "", type: "", course: "", hostel: "", max_tuition: "", min_beds: "", no_bond: "", rank: "", category: "", quota: "" };
 
@@ -109,6 +110,7 @@ export function CollegeFinderPage() {
 export function CollegeDetailView({ slug }: { slug: string }) {
   const q = useQuery(Q.college(slug));
   const [trendKey, setTrendKey] = useState<string>("");
+  const [yearFilter, setYearFilter] = useState<string>("all");
   if (q.isLoading) return <PageLoader />;
   if (q.error) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data!;
@@ -130,6 +132,9 @@ export function CollegeDetailView({ slug }: { slug: string }) {
         breadcrumbs={[{ name: "Home", path: "/" }, { name: "Colleges", path: "/colleges" }, ...(c.state_name ? [{ name: c.state_name, path: `/states/${String(c.state_name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}` }] : []), { name: c.name, path: `/colleges/${c.slug}` }]}
         jsonLd={{ "@context": "https://schema.org", "@type": "CollegeOrUniversity", name: c.name, url: c.website || undefined, foundingDate: c.established_year ? String(c.established_year) : undefined,
           address: { "@type": "PostalAddress", addressLocality: c.city || undefined, addressRegion: c.state_name || undefined, addressCountry: "IN" } }} />
+      <button type="button" onClick={() => window.history.back()} className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-3.5 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50">
+        ← Back to results
+      </button>
       <Card className="overflow-hidden">
         <div className="hero-bg px-6 py-8 text-white">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -143,24 +148,68 @@ export function CollegeDetailView({ slug }: { slug: string }) {
         </div>
         <div className="px-6 py-3"><SourceNote source={d.source} verification={c.last_verified_at ? `last verified ${date(c.last_verified_at)}` : undefined} /></div>
       </Card>
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader title="Closing rank trend" subtitle="Last recorded round for each year. Lower is more competitive." />
-          <div className="p-5">
-            {trends.length ? (
-              <>
-                <Select aria-label="Trend series" value={key} onChange={(e) => setTrendKey(e.target.value)} options={trends.map((x) => ({ value: `${x.course_code}|${x.authority_code}|${x.quota_code}|${x.category_code}`, label: `${x.course_code} · ${x.authority_code} · ${x.quota_code} · ${x.category_code}` }))} />
-                <div className="mt-4"><LineChart invertY series={[{ name: "Closing rank", points: (t?.points ?? []).map((p) => ({ x: p.year, y: p.closing_rank })) }]} yLabel="closing rank" /></div>
-                <Link to={`/cutoffs?q=${encodeURIComponent(c.name)}`} className="link text-sm">All round-wise cutoffs for this college →</Link>
-              </>
-            ) : <EmptyState title="No published cutoffs yet" body="This college's cutoffs will appear once official allotment data is imported and verified." />}
-          </div>
-        </Card>
-        <Card>
-          <CardHeader title="Key facts" icon={<Building2 className="h-4 w-4" />} />
-          <dl className="divide-y divide-ink-100 px-5">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2.5 text-sm"><dt className="text-ink-500">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
-        </Card>
-      </div>
+      {trends.length > 0 && (() => {
+        const allYears = Array.from(new Set(trends.flatMap((tr) => (tr.points ?? []).map((p: any) => p.year)))).sort((a, b) => b - a);
+        const rows = trends.flatMap((tr) =>
+          (tr.points ?? [])
+            .filter((p: any) => yearFilter === "all" || String(p.year) === yearFilter)
+            .map((p: any) => ({
+              year: p.year,
+              course: tr.course_code,
+              quota: tr.quota_code,
+              category: tr.category_code,
+              round: p.round,
+              opening: p.opening_rank,
+              closing: p.closing_rank,
+            }))
+        ).sort((a, b) => b.year - a.year || a.category.localeCompare(b.category) || String(a.round).localeCompare(String(b.round)));
+        return (
+          <Card className="card-pad">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 className="text-lg font-bold text-ink-950">Year-wise &amp; Category-wise Opening / Closing Ranks</h2>
+                <p className="text-xs text-ink-500">All recorded rounds for this college</p>
+              </div>
+              <select
+                value={yearFilter}
+                onChange={(e) => setYearFilter(e.target.value)}
+                className="rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-800"
+              >
+                <option value="all">All years</option>
+                {allYears.map((y) => (
+                  <option key={y} value={String(y)}>{y}</option>
+                ))}
+              </select>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-ink-200 text-xs font-semibold uppercase text-ink-500">
+                    <th className="py-2 pr-3">Year</th>
+                    <th className="py-2 pr-3">Course</th>
+                    <th className="py-2 pr-3">Category</th>
+                    <th className="py-2 pr-3">Round</th>
+                    <th className="py-2 pr-3">Opening Rank</th>
+                    <th className="py-2">Closing Rank</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink-100">
+                  {rows.map((r, i) => (
+                    <tr key={i} className="hover:bg-ink-50/50">
+                      <td className="py-2 pr-3 font-medium text-ink-900">{r.year}</td>
+                      <td className="py-2 pr-3 text-ink-700">{r.course}</td>
+                      <td className="py-2 pr-3 font-semibold text-ink-800">{r.category}</td>
+                      <td className="py-2 pr-3 text-ink-700">{r.round}</td>
+                      <td className="py-2 pr-3 tabular-nums text-ink-700">{r.opening ? num(r.opening) : "—"}</td>
+                      <td className="py-2 tabular-nums font-semibold text-ink-950">{r.closing ? num(r.closing) : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        );
+      })()}
       <Card>
         <CardHeader title="Fees" subtitle="Year-specific. Historical fees are labelled — confirm current fees with the college." />
         <DataTable rowKey={(f: { year: number; quota_code: string; course_code: string }) => `${f.year}-${f.quota_code}-${f.course_code}`} rows={d.fees as never[]}
@@ -211,6 +260,7 @@ export function StatePage() {
       <PageHeader title={`Medical colleges in ${d.state.name}`} subtitle={`${d.college_count} verified, published college profiles.`} crumbs={[{ label: "Home", to: "/" }, { label: "Colleges", to: "/colleges" }, { label: d.state.name }]} />
       <div className="mb-6 flex flex-wrap gap-2">{Object.entries(d.by_type).map(([k, v]) => <Badge key={k} tone="royal">{INSTITUTION_TYPES[k] ?? k}: {v}</Badge>)}</div>
       {d.authorities.length > 0 && <Card className="card-pad mb-6"><p className="text-sm">State counselling authority: {d.authorities.map((a) => <span key={a.code} className="font-semibold">{a.name}{a.website && <> · <a className="link" href={a.website} rel="noopener nofollow" target="_blank">official site</a></>}</span>)}</p></Card>}
+      {d.rule_book && <div className="mb-6"><StateRuleBookCard book={d.rule_book} /></div>}
       {d.colleges.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{d.colleges.map((c) => <CollegeCardView key={c.id} c={c} />)}</div>
         : <Card><EmptyState title="No verified colleges published for this state yet" body="Our data team publishes colleges only after verifying them against official sources." /></Card>}
     </div>

@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     rate_limit_ai: str = "20/minute"
 
     # --- AI ---
+    gemini_api_key: str = ""
+    gemini_default_model: str = "gemini-3.5-flash-lite"
     anthropic_api_key: str = ""
     ai_default_model: str = "claude-opus-5-5"
     ai_max_tool_steps: int = 6

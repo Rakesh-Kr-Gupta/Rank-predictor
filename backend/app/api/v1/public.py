@@ -38,9 +38,10 @@ from app.models import (
     SiteSetting,
     SourceDocument,
     State,
+    StateRuleBook,
     User,
 )
-from app.services import analytics, billing, rank
+from app.services import analytics, billing, rank, rulebook as rb_svc
 from app.services.eligibility import StudentInput, analyse
 
 router = APIRouter(prefix="/public", tags=["public"])
@@ -206,8 +207,28 @@ def state_page(slug: str, db: Session = Depends(get_db)):
     by_type = dict(db.execute(select(College.institution_type, func.count()).where(College.state_code == s.code, PUB(College)).group_by(College.institution_type)).all())
     cols = db.scalars(select(College).where(College.state_code == s.code, PUB(College)).order_by(College.name).limit(500)).all()
     auths = db.scalars(select(CounsellingAuthority).where(CounsellingAuthority.state_code == s.code)).all()
+    rb = rb_svc.active_rule_books(db).get(s.code)
     return {"state": to_dict(s), "college_count": sum(by_type.values()), "by_type": by_type, "colleges": [_college_card(c) for c in cols],
-            "authorities": [to_dict(a) for a in auths]}
+            "authorities": [to_dict(a) for a in auths], "rule_book": rb_svc.serialize_rule_book(rb, s.name) if rb else None}
+
+
+@router.get("/rule-books")
+def list_rule_books(exam_code: str = "NEET_UG", course_code: str = "MBBS", db: Session = Depends(get_db)):
+    states = {st.code: st.name for st in db.scalars(select(State))}
+    books = rb_svc.active_rule_books(db, exam_code=exam_code, course_code=course_code)
+    return {"items": [rb_svc.serialize_rule_book(rb, states.get(code)) for code, rb in sorted(books.items())]}
+
+
+@router.get("/rule-books/{state_code}")
+def get_rule_book(state_code: str, exam_code: str = "NEET_UG", course_code: str = "MBBS", db: Session = Depends(get_db)):
+    sc = state_code.upper()
+    st = db.get(State, sc)
+    if not st:
+        raise NotFound("State not found.")
+    rb = rb_svc.active_rule_books(db, exam_code=exam_code, course_code=course_code).get(sc)
+    if not rb:
+        raise NotFound(f"No published rule book for {st.name} yet.")
+    return rb_svc.serialize_rule_book(rb, st.name)
 
 
 @router.get("/cutoffs")
@@ -334,19 +355,38 @@ class QuickEligibilityIn(BaseModel):
     preferred_states: list[str] = Field(default_factory=list, max_length=36)
     quotas: list[str] = Field(default_factory=list, max_length=20)
     class12_pcb_percent: float | None = Field(None, ge=0, le=100)
+    round: str | None = Field(None, pattern="^(R1|R2|R3|R4|MOPUP|STRAY|FINAL)$")
+    nri_eligible: bool = False
+    target_state: str | None = Field(None, min_length=2, max_length=4)
 
 
 @router.post("/eligibility/analyse")
 def quick_analyse(body: QuickEligibilityIn, db: Session = Depends(get_db), user: User | None = Depends(optional_user), _rl=Depends(rate_limit("analyse", "30/minute"))):
     s = StudentInput(**body.model_dump())
+    if s.target_state:
+        s.target_state = s.target_state.upper()
     res = analyse(db, s)
-    ent = billing.entitlements(db, user)
-    if not ent.get("admission_analysis"):
-        full = len(res.get("options", []))
-        res["options"] = res.get("options", [])[:10]
-        res["truncated"] = full > 10
-        res["upgrade_note"] = f"Showing 10 of {full} options. Detailed analysis with all options is part of paid plans." if full > 10 else None
     return res
+
+
+@router.post("/rule-books/{state_code}/advisory")
+def rule_book_advisory(state_code: str, body: QuickEligibilityIn, db: Session = Depends(get_db), _rl=Depends(rate_limit("analyse", "20/minute"))):
+    sc = state_code.upper()
+    st = db.get(State, sc)
+    if not st:
+        raise NotFound("State not found.")
+    rb = rb_svc.active_rule_books(db, exam_code=body.exam_code, course_code=body.course_code).get(sc)
+    if not rb:
+        raise NotFound(f"No published rule book for {st.name} yet.")
+    s = StudentInput(**{**body.model_dump(), "target_state": sc})
+    analysis = analyse(db, s, include_unlikely=True, limit=50)
+    adv = rb_svc.generate_ai_rule_advisory(
+        db,
+        student_context={"domicile_state": s.domicile_state, "marks": s.marks, "rank": s.rank, "category": s.category_code, "round": s.round, "nri_eligible": s.nri_eligible},
+        rule_book=rb_svc.serialize_rule_book(rb, st.name),
+        matched_summary=analysis.get("smart_advisory") or {},
+    )
+    return {"advisory": adv, "analysis": analysis}
 
 
 @router.get("/compare")
@@ -476,6 +516,26 @@ def calendar(authority: str | None = None, year: int | None = None, db: Session 
 @router.get("/data-status")
 def data_status(db: Session = Depends(get_db)):
     return analytics.data_completeness(db)
+
+
+class PublicChatIn(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    state_code: str | None = Field(None, min_length=2, max_length=4)
+    domicile_state: str | None = Field(None, min_length=2, max_length=4)
+    rank: int | None = Field(None, ge=1, le=5_000_000)
+    marks: float | None = Field(None, ge=-180, le=720)
+
+
+@router.post("/chat")
+def public_chat(body: PublicChatIn, db: Session = Depends(get_db), _rl=Depends(rate_limit("ai", "30/minute"))):
+    return rb_svc.public_chat_reply(
+        db,
+        message=body.message.strip(),
+        context_state=body.state_code,
+        domicile_state=body.domicile_state,
+        rank_val=body.rank,
+        marks_val=body.marks,
+    )
 
 
 @router.get("/sitemap")

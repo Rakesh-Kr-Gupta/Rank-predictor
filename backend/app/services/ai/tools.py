@@ -26,6 +26,8 @@ from app.models import (
     FeeRecord,
     SeatMatrixEntry,
     SourceDocument,
+    State,
+    StateRuleBook,
     StudentDocument,
     StudentProfile,
     Task,
@@ -34,7 +36,7 @@ from app.models import (
     User,
 )
 from app.services import eligibility as elig
-from app.services import knowledge, rank
+from app.services import knowledge, rank, rulebook as rb_svc
 from app.services.counselling import STAGE_LABELS, next_actions, upcoming_events
 from app.services.privacy import current_consents
 
@@ -105,7 +107,7 @@ def t_predict_rank(ctx: ToolCtx, a: dict) -> dict:
 
 
 def t_analyse(ctx: ToolCtx, a: dict) -> dict:
-    s = student_input(ctx.db, ctx.user, {k: a.get(k) for k in ("rank", "institution_preference", "budget_per_year_inr", "preferred_states", "quotas", "course_code")})
+    s = student_input(ctx.db, ctx.user, {k: a.get(k) for k in ("rank", "domicile_state", "target_state", "round", "nri_eligible", "institution_preference", "budget_per_year_inr", "preferred_states", "quotas", "course_code")})
     if a.get("rank"):
         s.rank_is_estimate = True
     res = elig.analyse(ctx.db, s, limit=int(a.get("limit") or 15))
@@ -113,6 +115,18 @@ def t_analyse(ctx: ToolCtx, a: dict) -> dict:
         o["history"] = o["history"][:3]
         o["evidence"] = [_src(ctx.db, h["source_document_id"]) for h in o["history"] if h.get("source_document_id")][:1]
     return res
+
+
+def t_state_rulebook(ctx: ToolCtx, a: dict) -> dict:
+    books = rb_svc.active_rule_books(ctx.db, course_code=a.get("course_code") or "MBBS")
+    states = {st.code: st.name for st in ctx.db.scalars(select(State))}
+    sc = (a.get("state_code") or "").upper()
+    if sc:
+        rb = books.get(sc)
+        if not rb:
+            return {"status": "not_found", "state_code": sc, "message": f"No published rule book for {sc} yet.", "available_states": sorted(books.keys())}
+        return {"status": "ok", "rule_book": rb_svc.serialize_rule_book(rb, states.get(sc))}
+    return {"status": "ok", "rule_books": [rb_svc.serialize_rule_book(rb, states.get(c)) for c, rb in sorted(books.items())]}
 
 
 def t_search_colleges(ctx: ToolCtx, a: dict) -> dict:
@@ -276,9 +290,12 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
     Tool("predict_rank", "Statistical AIR range estimate from marks using published historical marks-vs-rank data. Never guess ranks yourself.",
          S({"marks": {"type": "number"}, "target_year": {"type": "integer"}, "category_code": {"type": "string"}, "exam_code": {"type": "string"}}, []), t_predict_rank),
     Tool("analyse_admission", "Classify colleges for the student (strong match/competitive/aspirational/concern) against published closing ranks, rules and fees.",
-         S({"rank": {"type": "integer"}, "institution_preference": {"type": "string", "enum": ["government", "private", "any"]},
+         S({"rank": {"type": "integer"}, "domicile_state": {"type": "string"}, "target_state": {"type": "string"}, "round": {"type": "string"},
+            "nri_eligible": {"type": "boolean"}, "institution_preference": {"type": "string", "enum": ["government", "private", "any"]},
             "budget_per_year_inr": {"type": "integer"}, "preferred_states": {"type": "array", "items": {"type": "string"}},
             "quotas": {"type": "array", "items": {"type": "string"}}, "course_code": {"type": "string"}, "limit": {"type": "integer"}}, []), t_analyse),
+    Tool("get_state_rulebook", "Get the published 1-page counselling rule book for a state (quotas, 15% AIQ vs 85% SQ, private/NRI/round rules).",
+         S({"state_code": {"type": "string"}, "course_code": {"type": "string"}}, []), t_state_rulebook),
     Tool("search_colleges", "Search published colleges by name/city/code, state code and institution type.",
          S({"query": {"type": "string"}, "state_code": {"type": "string"}, "institution_type": {"type": "string"}, "limit": {"type": "integer"}}, []), t_search_colleges),
     Tool("get_college", "Get a published college's verified profile, intake, year-specific fees and sources.", S({"college": {"type": "string", "description": "college id or slug"}}, ["college"]), t_college),
