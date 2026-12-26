@@ -83,6 +83,21 @@ test.describe("public website", () => {
     await page.goBack();
     await expect(page.locator("main a[href^='/colleges/']").first()).toBeVisible();
     await expect(page.getByLabel("All India Rank")).toHaveValue("5000");
+
+    // new inputs (round, NRI) are kept in the URL; the round-wise table view survives a college visit and Back
+    await page.getByLabel("Counselling round you are in (optional)").selectOption("R2");
+    await page.getByLabel(/Eligible for NRI quota/).check();
+    await page.getByRole("button", { name: "Analyse colleges" }).click();
+    await expect(page).toHaveURL(/round=R2/);
+    await expect(page).toHaveURL(/nri=true/);
+    await page.getByRole("tab", { name: "Round-wise table" }).click();
+    await expect(page).toHaveURL(/view=table/);
+    await expect(page.getByRole("columnheader", { name: "Round 1" })).toBeVisible();
+    await page.locator("main table a[href^='/colleges/']").first().click();
+    await expect(page).toHaveURL(/\/colleges\/[^/?]+$/);
+    await page.goBack();
+    await expect(page.getByRole("tab", { name: "Round-wise table" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByLabel(/Eligible for NRI quota/)).toBeChecked();
   });
 
   test("cutoff explorer server-side filters and sort", async ({ page }) => {

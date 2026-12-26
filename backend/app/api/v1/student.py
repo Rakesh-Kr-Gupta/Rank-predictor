@@ -47,6 +47,7 @@ from app.models import (
     Referral,
     Refund,
     SavedCollege,
+    State,
     StudentDocument,
     StudentProfile,
     StudyPlanItem,
@@ -57,7 +58,7 @@ from app.models import (
     TicketMessage,
     User,
 )
-from app.services import analytics, billing, choice as choice_svc, documents as doc_svc
+from app.services import analytics, billing, choice as choice_svc, documents as doc_svc, rulebook as rb_svc
 from app.services.ai import orchestrator
 from app.services.ai.tools import student_input
 from app.services.counselling import STAGE_LABELS, STAGES, log_case, next_actions, upcoming_events
@@ -242,6 +243,10 @@ def my_predictions(user: User = Student, db: Session = Depends(get_db)):
 # ---------------------------------------------------------------- analysis ----
 class AnalysisIn(BaseModel):
     rank: int | None = Field(None, ge=1, le=5_000_000)
+    domicile_state: str | None = None
+    target_state: str | None = None
+    round: str | None = Field(None, pattern="^(R1|R2|R3|MOPUP|STRAY|FINAL)$")
+    nri_eligible: bool = False
     institution_preference: str | None = Field(None, pattern="^(government|private|any)$")
     budget_per_year_inr: int | None = Field(None, ge=0)
     preferred_states: list[str] | None = None
@@ -254,9 +259,31 @@ class AnalysisIn(BaseModel):
 def my_analysis(body: AnalysisIn, user: User = Student, db: Session = Depends(get_db)):
     _ent_flag(db, user, "admission_analysis", "Detailed admission analysis")
     s = student_input(db, user, body.model_dump(exclude={"include_unlikely"}, exclude_none=True))
+    if s.target_state:
+        s.target_state = s.target_state.upper()
     if body.rank:
         s.rank_is_estimate = body.rank != (db.get(StudentProfile, user.id).air if db.get(StudentProfile, user.id) else None)
     return analyse(db, s, include_unlikely=body.include_unlikely)
+
+
+@router.post("/analysis/ai-note")
+def my_analysis_ai_note(body: AnalysisIn, user: User = Student, db: Session = Depends(get_db)):
+    _ent_flag(db, user, "admission_analysis", "Detailed admission analysis")
+    s = student_input(db, user, body.model_dump(exclude={"include_unlikely"}, exclude_none=True))
+    sc = (s.target_state or s.domicile_state or "MP").upper()
+    s.target_state = sc
+    st = db.get(State, sc)
+    rb = rb_svc.active_rule_books(db, exam_code=s.exam_code, course_code=s.course_code).get(sc)
+    if not rb:
+        raise NotFound(f"No published rule book for {sc} yet.")
+    analysis = analyse(db, s, include_unlikely=body.include_unlikely)
+    adv = rb_svc.generate_ai_rule_advisory(
+        db,
+        student_context={"domicile_state": s.domicile_state, "marks": s.marks, "rank": s.rank, "category": s.category_code, "round": s.round, "nri_eligible": s.nri_eligible},
+        rule_book=rb_svc.serialize_rule_book(rb, st.name if st else sc),
+        matched_summary=analysis.get("smart_advisory") or {},
+    )
+    return {"advisory": adv}
 
 
 class SimulateIn(BaseModel):

@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, ArrowUpRight, Bot, CheckCircle2, Cpu, Database, Download, FileText, FileUp, History, IndianRupee, Layers, Plus, RefreshCcw, School, Search, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { api, download, openProtected, type Page } from "@/lib/api";
+import { Q } from "@/lib/queries";
 import { useAuth } from "@/lib/auth";
 import { Seo } from "@/lib/seo";
 import { cx, dateTime, humanize, inr, num, pct } from "@/lib/format";
@@ -10,6 +11,8 @@ import { Badge, Button, Card, CardHeader, Checkbox, Input, PageHeader, Select, S
 import { Alert, EmptyState, ErrorState, Modal, PageLoader, useConfirm, useErrorToast, useToast } from "@/components/ui/feedback";
 import { DataTable, Pagination, useDebounced, useUrlState } from "@/components/ui/data";
 import { BarChart, LineChart } from "@/components/ui/charts";
+import { StateRuleBookCard } from "@/components/StateRuleBookCard";
+import { AnalysisResults, type Analysis } from "@/pages/public/Tools";
 
 const NoIndex = ({ title }: { title: string }) => <Seo title={`Admin · ${title}`} path="/admin" description="Admin" noindex />;
 
@@ -965,10 +968,10 @@ export function AiAdminPage() {
   const toast = useToast();
   const err = useErrorToast();
   const [tab, setTab] = useState<"providers" | "quality" | "eval" | "knowledge">("providers");
-  const prov = useQuery({ queryKey: ["ai-prov"], queryFn: () => api<{ providers: { id: number; name: string; model: string; effort: string; priority: number; is_active: boolean; api_key_masked: string | null; last_error: string | null; last_success_at: string | null }[]; env_key_configured: boolean }>("/admin/ai/providers") });
+  const prov = useQuery({ queryKey: ["ai-prov"], queryFn: () => api<{ providers: { id: number; name: string; kind: string; model: string; effort: string; priority: number; is_active: boolean; api_key_masked: string | null; last_error: string | null; last_success_at: string | null }[]; env_key_configured: boolean }>("/admin/ai/providers") });
   const quality = useQuery({ queryKey: ["ai-q"], queryFn: () => api<Record<string, number>>("/admin/reports/ai-quality"), enabled: tab === "quality" });
-  const [np, setNp] = useState({ name: "claude-primary", model: "claude-opus-5-5", effort: "medium", api_key: "", priority: "10", input_cost_per_mtok_usd: "4", output_cost_per_mtok_usd: "20" });
-  const add = useMutation({ mutationFn: () => api("/admin/ai/providers", { body: { ...np, kind: "anthropic", priority: Number(np.priority), input_cost_per_mtok_usd: Number(np.input_cost_per_mtok_usd), output_cost_per_mtok_usd: Number(np.output_cost_per_mtok_usd), api_key: np.api_key || null } }),
+  const [np, setNp] = useState({ kind: "gemini", name: "gemini-primary", model: "gemini-3.5-flash-lite", effort: "medium", api_key: "", priority: "10", input_cost_per_mtok_usd: "0.15", output_cost_per_mtok_usd: "0.6" });
+  const add = useMutation({ mutationFn: () => api("/admin/ai/providers", { body: { ...np, priority: Number(np.priority), input_cost_per_mtok_usd: Number(np.input_cost_per_mtok_usd), output_cost_per_mtok_usd: Number(np.output_cost_per_mtok_usd), api_key: np.api_key || null } }),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["ai-prov"] }); setNp({ ...np, api_key: "" }); toast("success", "Provider added"); }, onError: (e) => err(e) });
   const test = useMutation({ mutationFn: (id: number) => api<{ ok: boolean; latency_ms?: number; error?: string }>(`/admin/ai/providers/${id}/test`, { method: "POST" }), onSuccess: (r) => { toast(r.ok ? "success" : "error", r.ok ? `OK in ${r.latency_ms} ms` : r.error ?? "Failed"); qc.invalidateQueries({ queryKey: ["ai-prov"] }); }, onError: (e) => err(e) });
   const toggle = useMutation({ mutationFn: (p: { id: number; is_active: boolean }) => api(`/admin/ai/providers/${p.id}`, { method: "PATCH", body: { is_active: !p.is_active } }), onSuccess: () => qc.invalidateQueries({ queryKey: ["ai-prov"] }) });
@@ -980,20 +983,24 @@ export function AiAdminPage() {
   return (
     <>
       <NoIndex title="AI" />
-      <PageHeader title="AI management" subtitle="Providers, fallbacks, quality, evaluation and knowledge base." />
+      <PageHeader title="AI management" subtitle="Providers (Google Gemini / Anthropic), fallbacks, quality, evaluation and knowledge base." />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: "providers", label: "Providers" }, { value: "quality", label: "Quality & cost" }, { value: "eval", label: "Evaluation" }, { value: "knowledge", label: "Knowledge base" }]} />
       <div className="mt-6">
         {tab === "providers" && <>
-          {!prov.data?.providers.length && !prov.data?.env_key_configured && <Alert tone="warn" title="No AI provider configured">The mentor currently answers in data-only mode. Add an Anthropic API key below (stored encrypted, never shown again).</Alert>}
-          <Card className="mt-4"><DataTable loading={prov.isLoading} rows={prov.data?.providers as never[]} rowKey={(r: { id: number }) => r.id} empty={<EmptyState title="No providers" body={prov.data?.env_key_configured ? "Using ANTHROPIC_API_KEY from the environment." : undefined} />} columns={[
-            { key: "name", header: "Name" }, { key: "model", header: "Model" }, { key: "effort", header: "Effort" }, { key: "priority", header: "Priority" }, { key: "api_key_masked", header: "Key" },
+          {!prov.data?.providers.length && !prov.data?.env_key_configured && <Alert tone="warn" title="No AI provider configured">The chatbot and mentor currently run in verified Rule Book mode. Add your Google Gemini API key (or Anthropic key) below so the AI can answer any question live (stored encrypted).</Alert>}
+          <Card className="mt-4"><DataTable loading={prov.isLoading} rows={prov.data?.providers as never[]} rowKey={(r: { id: number }) => r.id} empty={<EmptyState title="No providers" body={prov.data?.env_key_configured ? "Using API key from environment." : undefined} />} columns={[
+            { key: "name", header: "Name" }, { key: "kind", header: "Provider", render: (r: { kind?: string }) => humanize(r.kind ?? "anthropic") }, { key: "model", header: "Model" }, { key: "effort", header: "Effort" }, { key: "priority", header: "Priority" }, { key: "api_key_masked", header: "Key" },
             { key: "is_active", header: "Active", render: (r: { id: number; is_active: boolean }) => <Checkbox label="" checked={r.is_active} onChange={() => toggle.mutate(r)} /> },
             { key: "last_error", header: "Health", render: (r: { last_error: string | null; last_success_at: string | null }) => r.last_error ? <span className="text-xs text-rose-600">{r.last_error}</span> : <span className="text-xs">{r.last_success_at ? `OK ${dateTime(r.last_success_at)}` : "untested"}</span> },
             { key: "x", header: "", render: (r: { id: number }) => <Button size="sm" variant="secondary" loading={test.isPending && test.variables === r.id} onClick={() => test.mutate(r.id)}>Test</Button> }]} /></Card>
-          <Card className="card-pad mt-4"><h3 className="font-bold">Add provider</h3><div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <Card className="card-pad mt-4"><h3 className="font-bold">Add AI provider (Google Gemini or Anthropic)</h3><div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <Select label="Provider type" value={np.kind} onChange={(e) => {
+              const k = e.target.value;
+              setNp({ ...np, kind: k, name: k === "gemini" ? "gemini-primary" : "claude-primary", model: k === "gemini" ? "gemini-3.5-flash-lite" : "claude-opus-5-5" });
+            }} options={[{ value: "gemini", label: "Google Gemini" }, { value: "anthropic", label: "Anthropic Claude" }]} />
             <Input label="Name" value={np.name} onChange={(e) => setNp({ ...np, name: e.target.value })} /><Input label="Model" value={np.model} onChange={(e) => setNp({ ...np, model: e.target.value })} />
             <Select label="Effort" value={np.effort} onChange={(e) => setNp({ ...np, effort: e.target.value })} options={["low", "medium", "high"].map((x) => ({ value: x, label: x }))} /><Input label="Priority (lower first)" type="number" value={np.priority} onChange={(e) => setNp({ ...np, priority: e.target.value })} />
-            <Input label="API key" type="password" autoComplete="off" value={np.api_key} onChange={(e) => setNp({ ...np, api_key: e.target.value })} className="sm:col-span-2" />
+            <Input label="API key (Gemini / Anthropic)" type="password" autoComplete="off" value={np.api_key} onChange={(e) => setNp({ ...np, api_key: e.target.value })} className="sm:col-span-2" />
             <Input label="Input $/MTok" type="number" value={np.input_cost_per_mtok_usd} onChange={(e) => setNp({ ...np, input_cost_per_mtok_usd: e.target.value })} /><Input label="Output $/MTok" type="number" value={np.output_cost_per_mtok_usd} onChange={(e) => setNp({ ...np, output_cost_per_mtok_usd: e.target.value })} />
           </div><Button className="mt-4" loading={add.isPending} onClick={() => add.mutate()}>Add provider</Button></Card>
           <div className="mt-4 flex gap-2 text-sm"><Link to="/admin/r/prompt_versions" className="link">Prompt versions</Link> · <Link to="/admin/r/ai_tools" className="link">Tool registry & permissions</Link></div>
@@ -1100,6 +1107,148 @@ export function SystemPage() {
         <p className="mt-1 text-sm text-ink-500">Delivers immediately on one channel and shows the real result (sent, skipped with the reason, or failed).</p>
         <div className="mt-3 flex flex-wrap gap-2">{["in_app", "email", "sms", "whatsapp", "push"].map((c) => <Button key={c} size="sm" variant="secondary" loading={tn.isPending && tn.variables === c} onClick={() => tn.mutate(c)}>{humanize(c)}</Button>)}</div></Card>
     </>
+  );
+}
+
+export function StateRuleBooksAdminPage() {
+  const ref = useQuery(Q.reference());
+  const books = useQuery(Q.ruleBooks());
+  const [stateCode, setStateCode] = useState("MP");
+  const [domicile, setDomicile] = useState("KA");
+  const [rank, setRank] = useState("8000");
+  const [category, setCategory] = useState("GEN");
+  const [round, setRound] = useState("");
+  const [nri, setNri] = useState(false);
+
+  const testMut = useMutation({
+    mutationFn: () =>
+      api<{ advisory: { state_code: string; mode: string; advisory: string; note: string }; analysis: Analysis }>(
+        `/public/rule-books/${stateCode}/advisory`,
+        {
+          body: {
+            rank: Math.max(1, Number(rank) || 1),
+            domicile_state: domicile || undefined,
+            category_code: category || "GEN",
+            round: round || undefined,
+            nri_eligible: nri,
+            target_state: stateCode,
+          },
+        }
+      ),
+  });
+
+  if (books.isLoading) return <PageLoader />;
+  if (books.error) return <ErrorState error={books.error} />;
+  const items = books.data?.items ?? [];
+  const activeBook = items.find((b) => b.state_code === stateCode) ?? items[0];
+
+  return (
+    <div className="space-y-6">
+      <NoIndex title="State rule books" />
+      <PageHeader
+        title="State rule books & tester"
+        subtitle="1-page state counselling rules (15% AIQ vs 85% SQ, private/NRI, round access) and live reaction tester."
+        actions={
+          <div className="flex gap-2">
+            <Link to="/admin/r/state_rule_books" className="btn btn-secondary btn-sm">Edit rule books</Link>
+            <Link to="/admin/r/eligibility_rules" className="btn btn-secondary btn-sm">Eligibility rules</Link>
+          </div>
+        }
+      />
+
+      {items.length > 0 ? (
+        <>
+          <Card className="card-pad">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[320px_1fr] items-end">
+              <Select
+                label={`Select State / UT Rule Book (${items.length} published)`}
+                value={activeBook?.state_code ?? stateCode}
+                onChange={(e) => setStateCode(e.target.value)}
+                options={items.map((b) => ({
+                  value: b.state_code,
+                  label: `${b.state_name} (${b.state_code}) · ${b.state_policy.replace(/_/g, " ")}`,
+                }))}
+              />
+              <div className="flex flex-wrap gap-1.5">
+                {["MP", "RJ", "UP", "KA", "MH", "BR", "HR", "DL", "GJ", "TN", "WB"].filter((c) => items.some((b) => b.state_code === c)).map((c) => (
+                  <Button
+                    key={c}
+                    size="sm"
+                    variant={c === activeBook?.state_code ? "primary" : "secondary"}
+                    onClick={() => setStateCode(c)}
+                  >
+                    {c}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </Card>
+
+          {activeBook && <StateRuleBookCard book={activeBook} />}
+
+          <Card>
+            <CardHeader
+              title={`Rule Engine Tester — ${activeBook?.state_name ?? stateCode}`}
+              subtitle="Test how different domicile states, ranks, rounds, and NRI status filter colleges in this state."
+              icon={<ShieldCheck className="h-4 w-4 text-royal-600" />}
+            />
+            <div className="space-y-4 p-5">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <Select
+                  label="Student Domicile State"
+                  value={domicile}
+                  onChange={(e) => setDomicile(e.target.value)}
+                  placeholder="Not specified"
+                  options={(ref.data?.states ?? []).map((s) => ({ value: s.code, label: `${s.name} (${s.code})` }))}
+                />
+                <Input label="Test AIR" type="number" value={rank} onChange={(e) => setRank(e.target.value)} />
+                <Select
+                  label="Category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  options={(ref.data?.categories ?? []).filter((c) => !c.is_pwd).map((c) => ({ value: c.code, label: c.code }))}
+                />
+                <Select
+                  label="Round"
+                  value={round}
+                  onChange={(e) => setRound(e.target.value)}
+                  placeholder="All rounds"
+                  options={[{ value: "R1", label: "Round 1" }, { value: "R2", label: "Round 2" }, { value: "MOPUP", label: "Mop-Up / R3" }, { value: "STRAY", label: "Stray" }]}
+                />
+                <div className="flex items-end pb-2">
+                  <Checkbox label="NRI sponsored" checked={nri} onChange={setNri} />
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button loading={testMut.isPending} onClick={() => testMut.mutate()}>
+                  Run {stateCode} Rule Test
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => { setDomicile("KA"); setRank("8000"); setRound("R1"); setNri(false); }}>
+                  Preset: KA AIR 8,000 (R1)
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => { setDomicile("RJ"); setRank("75000"); setRound("MOPUP"); setNri(false); }}>
+                  Preset: RJ AIR 75,000 (Mop-Up)
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => { setDomicile("MP"); setRank("75000"); setRound("R1"); setNri(false); }}>
+                  Preset: MP AIR 75,000 (R1)
+                </Button>
+              </div>
+              {testMut.error && <ErrorState error={testMut.error} />}
+              {testMut.data && (
+                <div className="space-y-4 pt-2">
+                  <Alert tone="info" title={testMut.data.advisory.note}>
+                    <div className="whitespace-pre-line text-xs">{testMut.data.advisory.advisory}</div>
+                  </Alert>
+                  <AnalysisResults data={testMut.data.analysis} />
+                </div>
+              )}
+            </div>
+          </Card>
+        </>
+      ) : (
+        <Card><EmptyState title="No state rule books published yet" body="Add and publish a rule book from Modules → State rule books." /></Card>
+      )}
+    </div>
   );
 }
 

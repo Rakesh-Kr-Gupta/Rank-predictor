@@ -292,7 +292,7 @@ export function MentorsPage() {
       {q.error && <ErrorState error={q.error} />}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {q.data?.items.map((m) => (
-          <Link key={m.user_id} to={`/mentors/${m.user_id}`} className="card card-pad transition hover:shadow-lift">
+          <Link key={m.user_id} to={`/mentors/${m.user_id}`} className="card card-pad tilt-card">
             <div className="flex items-center gap-3"><div className="grid h-12 w-12 place-items-center rounded-full bg-royal-100 text-lg font-bold text-royal-700">{m.name[0]}</div>
               <div><p className="font-bold">{m.name}</p><p className="text-sm text-ink-500">{m.headline}</p></div></div>
             <div className="mt-3 flex flex-wrap gap-1.5">{m.specializations.slice(0, 4).map((x) => <Badge key={x} tone="royal">{x}</Badge>)}</div>

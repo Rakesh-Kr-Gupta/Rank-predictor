@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cx } from "@/lib/format";
 import { Logo } from "./Logo";
+import { AiChatWidget } from "@/components/AiChatWidget";
 
 export type NavItem = { to: string; label: string; icon: ComponentType<{ className?: string }>; perm?: string; end?: boolean };
 export type NavSection = { title?: string; items: NavItem[] };
@@ -70,6 +71,7 @@ export function AppShell({ sections, portal }: { sections: NavSection[]; portal:
         </header>
         <main id="main" className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0"><Outlet /></main>
       </div>
+      <AiChatWidget />
     </div>
   );
 }

@@ -169,11 +169,16 @@ def estimate(
         confidence = "medium"
     else:
         confidence = "low"
+    r_lo = max(1, round(low))
+    r_hi = max(1, round(high))
+    if r_hi <= 20:
+        r_lo = 1
+        r_hi = 20
     return {
         "status": "ok",
         "point_estimate": max(1, round(point)),
-        "range_low": max(1, round(low)),
-        "range_high": max(1, round(high)),
+        "range_low": r_lo,
+        "range_high": r_hi,
         "confidence": confidence,
         "years_used": [p["year"] for p in covered],
         "per_year": per_year,
@@ -327,6 +332,33 @@ def predict(
             "The engine does not extrapolate beyond observed data."
         )
         return base
+
+    # Easy / medium / hard paper scenarios: the same score's rank in the best, median and worst past year (derived)
+    covered_ranks = [p for p in res.get("per_year", []) if p.get("covered") and p.get("rank")]
+    if covered_ranks:
+        sorted_by_rank = sorted(covered_ranks, key=lambda x: x["rank"])
+        best = sorted_by_rank[0]
+        worst = sorted_by_rank[-1]
+        mid = sorted_by_rank[len(sorted_by_rank) // 2]
+        base["scenarios"] = {
+            "hard_paper": {"label": "Hard paper (best rank)", "rank": best["rank"], "reference_year": best["year"]},
+            "medium_paper": {"label": "Medium paper (likely)", "rank": mid["rank"], "reference_year": mid["year"]},
+            "easy_paper": {"label": "Easy paper (worst rank)", "rank": worst["rank"], "reference_year": worst["year"]},
+        }
+
+    # Difficulty index per year: marks at ~1,000th rank, ~10,000th rank, and 650+ points count
+    diff_index = {}
+    for c in curves:
+        ranks_arr = np.exp(c.log_rank)
+        idx_1k = int(np.argmin(np.abs(ranks_arr - 1000)))
+        idx_10k = int(np.argmin(np.abs(ranks_arr - 10000)))
+        count_650_plus = sum(1 for m, _r in points.get(c.year, []) if m >= 650)
+        diff_index[str(c.year)] = {
+            "marks_at_1k_rank": float(c.marks[idx_1k]),
+            "marks_at_10k_rank": float(c.marks[idx_10k]),
+            "points_650_plus": count_650_plus,
+        }
+    base["difficulty_index"] = diff_index
 
     if expected_candidates:
         pl = 100.0 * (1 - res["range_high"] / expected_candidates)

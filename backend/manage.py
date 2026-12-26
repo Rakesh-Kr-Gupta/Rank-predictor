@@ -32,6 +32,7 @@ def main() -> int:
     t = sub.add_parser("train-rank-model")
     t.add_argument("--exam", default="NEET_UG")
     sub.add_parser("check-config")
+    sub.add_parser("seed-rule-books", help="load the draft (unverified) state counselling rule summaries")
     ld = sub.add_parser("load-official-data", help="import data/official/* through the Import Centre pipeline")
     ld.add_argument("--dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "official"))
     ld.add_argument("--verify-by", help="email of the reviewer (needs data:verify + data:publish) who checked the files against the sources")
@@ -87,6 +88,13 @@ def main() -> int:
                 print("rank model:", mv.metrics if mv else "no published marks-vs-rank data")
             else:
                 print("Imported as unverified drafts. Verify and publish them in Admin, or re-run with --verify-by.")
+            from app.services.rule_book_seed import seed_rule_books
+
+            print("state rule books (unverified drafts):", seed_rule_books(db))
+        elif args.cmd == "seed-rule-books":
+            from app.services.rule_book_seed import seed_rule_books
+
+            print("state rule books (unverified drafts):", seed_rule_books(db))
         elif args.cmd == "check-config":
             probs = settings.validate_for_production()
             print("environment:", settings.environment)

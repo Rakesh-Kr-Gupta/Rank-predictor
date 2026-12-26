@@ -29,13 +29,32 @@
   .prose-piq h2 { @apply mt-8 text-xl font-bold; } .prose-piq h3 { @apply mt-6 text-lg font-semibold; }
   .prose-piq p { @apply my-3 text-ink-700; } .prose-piq ul { @apply my-3 list-disc pl-6 text-ink-700; } .prose-piq ol { @apply my-3 list-decimal pl-6 text-ink-700; }
   .prose-piq a { @apply text-royal-600 underline; } .prose-piq table { @apply my-4 w-full text-sm; } .prose-piq td, .prose-piq th { @apply border border-ink-200 px-2 py-1 text-left; }
+  /* premium depth: glass panels, 3D tilt on hover, gradient borders, floating hero scene */
+  .glass-card { @apply rounded-2xl border border-white/60 bg-white/75 shadow-card backdrop-blur-md; }
+  .tilt-card { transform: perspective(900px) translateZ(0); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change: transform; }
+  .tilt-card:hover { transform: perspective(900px) rotateX(2.5deg) rotateY(-2.5deg) translateY(-3px); @apply shadow-lift; }
+  .gradient-border { position: relative; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, rgba(74,87,232,.55), rgba(242,161,42,.45)) border-box; border: 1px solid transparent; }
+  .icon-3d { @apply grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-royal-400 via-royal-600 to-royal-900 text-white; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 20px -8px rgba(45,53,166,.6); }
+  .hero-scene { perspective: 1400px; }
+  .hero-stack { transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform .25s ease-out; }
+  .hero-layer { transform-style: preserve-3d; }
+  .hero-grid { position: absolute; inset: auto -20% -38% -20%; height: 70%; transform: rotateX(72deg); transform-origin: top;
+    background-image: linear-gradient(rgba(153,165,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(153,165,255,.16) 1px, transparent 1px);
+    background-size: 44px 44px; mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 75%); }
+  .orb { position: absolute; border-radius: 9999px; filter: blur(2px); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(153,165,255,.55) 35%, rgba(45,53,166,.15) 70%, transparent 72%); animation: float 9s ease-in-out infinite; }
+  .orb-gold { background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(249,196,107,.7) 35%, rgba(217,133,15,.2) 70%, transparent 72%); animation-duration: 11s; animation-delay: -3s; }
+  .btn-3d { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 0 rgba(0,0,0,.08), 0 10px 24px -10px rgba(217,133,15,.7); transition: transform .15s ease, filter .15s ease; }
+  .btn-3d:hover { transform: translateY(-1px); } .btn-3d:active { transform: translateY(1px); }
   .scrollbar-thin::-webkit-scrollbar { height: 5px; width: 5px; }
   .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
   .scrollbar-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-ink-200/90; }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
 }
 
+@keyframes float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+
 @media print {
+  .tilt-card, .tilt-card:hover { transform: none !important; box-shadow: none !important; }
   body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .hero-bg { background: #111842 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

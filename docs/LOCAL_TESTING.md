@@ -39,7 +39,7 @@ Check the counts:
 docker compose -f infra/docker-compose.yml --env-file .env exec db psql -U praveshiq -d praveshiq -c "select (select count(*) from colleges) colleges, (select count(*) from cutoffs) cutoffs, (select count(*) from marks_rank_points) marks_rank"
 ```
 
-Expected: `1081 | 117447 | 76643`.
+Expected: `1081 | 117447 | 76643`. The same command also loads 36 draft state rule summaries (`select count(*) from state_rule_books` → 36).
 
 ## 3. Test in the browser (http://localhost)
 
@@ -47,6 +47,10 @@ Expected: `1081 | 117447 | 76643`.
 |---|---|---|---|
 | 1 | `/rank-predictor` | marks 600, category OBC, domicile MP → Estimate | AIR range, most likely rank, matching MBBS seats |
 | 2 | "See all matching colleges" | change college type → Analyse | colleges grouped strong / competitive / aspirational with closing ranks |
+| 2a | `/admission-analysis` | AIR 20000, OBC, domicile Karnataka, colleges in Madhya Pradesh, round 1 → Analyse | "Smart counselling & domicile advisory", "View MP rule book" (marked *Not yet verified*), MP state-quota seats shown as *Eligibility concern* |
+| 2b | same page | "Round-wise table", next page, open a college, browser Back | table, page and filters come back exactly as they were |
+| 2c | same page | tick "Eligible for NRI quota" → Analyse | NRI-quota seats appear |
+| 2d | any page | "Ask AI Bot" (bottom right) → "MP me 15000 rank par govt college?" | answer from the rule books and database (full AI prose only with an AI key) |
 | 3 | `/colleges` | state TN, type Government, course MBBS, search "Madras", then browser Back | count changes each time; Back undoes one step |
 | 4 | a college page | change "Trend series" | closing-rank trend per year, source link at top |
 | 5 | `/cutoffs` | year 2026, quota SQ, category OBC, state MP, sort "Closing" | official rows with source links; 2021 asks for a plan (anonymous sees 2 years) |
@@ -54,6 +58,8 @@ Expected: `1081 | 117447 | 76643`.
 | 7 | student → My profile | fill marks, AIR, category, state → Save | dashboard readiness goes up |
 | 8 | student → Admission analysis, Choice filling, Counselling tracker, Documents, Preparation | use each form | choice-filling and detailed analysis need a paid plan: as admin, All modules → Subscriptions → Add (user id, plan id of "premium", status active, start and end dates) |
 | 9 | `/login` as admin | Admin dashboard | 1,081 colleges, 1,17,447 cutoff rows; Admin → Completeness & sources lists missing years/states |
+| 9a | Admin → State rule books | pick a state, try the tester (domicile, AIR, round, NRI) | rules and live result; "Edit rule books" to correct and verify a state after checking its official bulletin |
+| 9b | Admin → AI management | Add provider → Google Gemini or Anthropic | provider saved encrypted; "Test" needs your own API key |
 | 10 | parent / mentor / counsellor | create via Admin → Users → Add staff (counsellor) or Register (parent, mentor) | each portal opens; parent sees a student only after the student approves in Settings → Family |
 
 ## Not available without your own keys

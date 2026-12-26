@@ -5,6 +5,7 @@ import { useAuth, homeFor } from "@/lib/auth";
 import { cx } from "@/lib/format";
 import { Logo } from "./Logo";
 import { CookieConsent } from "./CookieConsent";
+import { AiChatWidget } from "@/components/AiChatWidget";
 
 const TOOLS = [
   { to: "/rank-predictor", label: "NEET Rank Predictor", desc: "Statistical AIR range from past results" },
@@ -92,6 +93,7 @@ export function PublicLayout() {
       <main id="main" className="flex-1"><Outlet /></main>
       <Footer />
       <CookieConsent />
+      <AiChatWidget />
     </div>
   );
 }

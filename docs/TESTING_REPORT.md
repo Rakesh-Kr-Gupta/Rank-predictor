@@ -41,6 +41,26 @@ Fixed in this pass:
 
 Data limits seen on the real data, not code faults: official files carry no fees, hospital beds, hostel, bond, established year or city, and no seat matrix, so those filters show an explanatory empty state.
 
+## Merge of the reviewed ZIP: state rule books, Gemini, chat widget (26 Dec)
+
+Merged from the uploaded ZIP into the current code (3-way merge on the commit it was based on), keeping the official data and all earlier fixes:
+
+- **State rule books:** new `state_rule_books` table (migration plus a merge migration, so databases created from either branch upgrade), public `/public/rule-books`, `/public/rule-books/{state}`, `/…/advisory`, the rule-book card on college/state pages and in the analysis, Admin → State rule books with a live tester, and an AI tool for the mentor.
+- **Analysis inputs:** domicile, colleges-in-state, counselling round, counselling track and NRI eligibility; all kept in the URL so Back and refresh restore them. Round-wise table (R1 / R2 / R3-mop-up / stray) next to the detailed cards, with paging.
+- **College page:** year- and category-wise opening/closing rank table with a year filter.
+- **AI:** Google Gemini as a provider (env or Admin), public chat widget, student "AI note".
+
+Changed while merging:
+
+- The 36 rule summaries are drafts (not taken from a specific brochure; e.g. AP's authority was named after the former university name). They load as **published but unverified**, are labelled "Not yet verified" with a warning, and an unverified rule only **warns**; it never excludes a seat. Verified books are kept when the seeder runs again. Authorities are mapped to the codes the official cutoffs use (e.g. `DME_MP` → `MP_DME`).
+- Not merged: an OCR fallback that, when Tesseract is missing, returned the *previous* document's text as the result for a new upload (one student's document text could appear on another's), together with its test hook.
+- Not merged: `seed_demo_data.py` (formula-generated cutoffs published as real), `seed_mp_pilot.py` (hand-typed cutoffs without a source document), local Windows scripts, and a fake "rule book reference" source document per state.
+- The counselling round decides rule access only; it no longer filters out the cutoff rows of other rounds (which emptied the result).
+- Rank predictor: marks outside the published range still return "no extrapolation" (the ZIP clamped them to the nearest point); the easy/medium/hard-paper scenarios and a per-year difficulty index were kept, labelled as derived.
+- Analysis: counts now cover every option and each group lists up to 300, so a long strong-match list no longer hides the competitive and aspirational ones.
+
+Results: backend **110 / 110** (3 new tests: unverified rule never excludes, seeder keeps verified books and maps authorities, per-group listing), Vitest 8 / 8, E2E **13 / 13** (journey B extended: round + NRI in the URL, round-wise table and Back). Checked on the full official data: analysis 0.07–1.1 s, no horizontal scroll on phone or desktop.
+
 ## Fresh install from the release ZIP with Docker (26 Dec)
 
 The ZIP was unpacked and run with the README steps (`docker compose up --build`, migrations, seed, super admin, `load-official-data`): 1,081 colleges, 117,447 cutoff rows and 76,643 marks→AIR points loaded in about 10 minutes, matching the scratch database. A browser check on http://localhost passed (rank predictor, college finder, cutoffs, admin login and dashboard, student registration, no page errors). Backend suite: **103 / 103**. Three faults found and fixed:

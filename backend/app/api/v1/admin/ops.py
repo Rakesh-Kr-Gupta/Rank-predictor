@@ -291,7 +291,7 @@ def knowledge_search(q: str, user: User = Depends(require("ai:manage")), db: Ses
 # ---------------------------------------------------------------- AI providers & eval ----
 class ProviderIn(BaseModel):
     name: str = Field(min_length=2, max_length=60)
-    kind: str = Field("anthropic", pattern="^anthropic$")
+    kind: str = Field("gemini", pattern="^(anthropic|gemini)$")
     model: str = Field(min_length=3, max_length=80)
     effort: str = Field("medium", pattern="^(low|medium|high|xhigh|max)$")
     api_key: str | None = Field(None, max_length=300)
@@ -313,7 +313,7 @@ def _prov_out(p: AIProvider) -> dict:
 @router.get("/ai/providers")
 def providers(user: User = Depends(require("ai:manage")), db: Session = Depends(get_db)):
     return {"providers": [_prov_out(p) for p in db.scalars(select(AIProvider).order_by(AIProvider.priority))],
-            "env_key_configured": bool(settings.anthropic_api_key)}
+            "env_key_configured": bool(settings.gemini_api_key or settings.anthropic_api_key)}
 
 
 @router.post("/ai/providers", status_code=201)
@@ -356,24 +356,33 @@ def delete_provider(pid: int, user: User = Depends(require("ai:manage")), db: Se
 @router.post("/ai/providers/{pid}/test")
 def test_provider(pid: int, user: User = Depends(require("ai:manage")), db: Session = Depends(get_db)):
     import anthropic
+    import httpx
 
     from app.core.security import decrypt_str
+    from app.services.rulebook import call_gemini_text
 
     p = db.get(AIProvider, pid)
     if not p:
         raise NotFound("Provider not found.")
-    key = decrypt_str(p.api_key_enc) if p.api_key_enc else settings.anthropic_api_key
+    env_fallback = settings.gemini_api_key if p.kind == "gemini" else settings.anthropic_api_key
+    key = decrypt_str(p.api_key_enc) if p.api_key_enc else env_fallback
     if not key:
         raise AppError("No API key configured for this provider.", code="no_key")
     t0 = time.monotonic()
     try:
-        client = anthropic.Anthropic(api_key=key, base_url=p.base_url or None, timeout=30, max_retries=0)
-        r = client.messages.create(model=p.model, max_tokens=64, messages=[{"role": "user", "content": "Reply with the single word OK."}],
-                                   output_config={"effort": "low"})
-        ok = r.stop_reason != "refusal"
+        if p.kind == "gemini":
+            txt = call_gemini_text(key, p.model, system_prompt="Reply briefly.", user_prompt="Reply with the single word OK.", max_tokens=16, base_url=p.base_url)
+            ok = bool(txt)
+            model_used = p.model
+        else:
+            client = anthropic.Anthropic(api_key=key, base_url=p.base_url or None, timeout=30, max_retries=0)
+            r = client.messages.create(model=p.model, max_tokens=64, messages=[{"role": "user", "content": "Reply with the single word OK."}],
+                                       output_config={"effort": "low"})
+            ok = r.stop_reason != "refusal"
+            model_used = r.model
         p.last_success_at, p.last_error = utcnow(), None
-        res = {"ok": ok, "latency_ms": int((time.monotonic() - t0) * 1000), "model": r.model}
-    except anthropic.APIError as exc:
+        res = {"ok": ok, "latency_ms": int((time.monotonic() - t0) * 1000), "model": model_used}
+    except (anthropic.APIError, httpx.HTTPError, Exception) as exc:
         p.last_error = f"{type(exc).__name__}: {str(exc)[:300]}"
         res = {"ok": False, "error": p.last_error}
     db.commit()
@@ -865,7 +874,7 @@ def enqueue_job(body: dict, user: User = Depends(require("system:manage")), db: 
 def _check_integrations(db: Session) -> list[dict]:
     status = {
         "razorpay": billing.razorpay_configured() and bool(settings.razorpay_webhook_secret),
-        "anthropic": bool(settings.anthropic_api_key) or bool(db.scalar(select(func.count()).select_from(AIProvider).where(AIProvider.is_active.is_(True), AIProvider.api_key_enc.is_not(None)))),
+        "anthropic": bool(settings.gemini_api_key or settings.anthropic_api_key) or bool(db.scalar(select(func.count()).select_from(AIProvider).where(AIProvider.is_active.is_(True), AIProvider.api_key_enc.is_not(None)))),
         "smtp": bool(settings.smtp_host and settings.smtp_from),
         "sms": bool(settings.sms_provider),
         "whatsapp": bool(settings.whatsapp_provider and settings.whatsapp_token),

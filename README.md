@@ -50,6 +50,7 @@ docker compose -f infra/docker-compose.yml exec api python manage.py create-supe
 # load the official admission data (about 10–20 min)
 docker compose -f infra/docker-compose.yml cp data/official api:/app/official
 docker compose -f infra/docker-compose.yml exec api python manage.py load-official-data --dir /app/official --verify-by you@example.com
+# (load-official-data also loads the 36 draft state rule summaries; on their own: python manage.py seed-rule-books)
 ```
 
 Open http://localhost. API docs (non-production only) are at http://localhost/api/v1/docs.

@@ -5,7 +5,7 @@ import { cx } from "@/lib/format";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "gold" | "outline";
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-royal-600 text-white shadow-[0_8px_20px_-8px_rgba(55,66,207,.7)] hover:bg-royal-700 active:translate-y-px",
+  primary: "bg-gradient-to-b from-royal-500 to-royal-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_10px_22px_-10px_rgba(55,66,207,.85)] hover:brightness-110 hover:-translate-y-px active:translate-y-px",
   secondary: "bg-white text-ink-900 border border-ink-200 shadow-sm hover:border-ink-300 hover:bg-ink-50",
   outline: "border border-royal-200 bg-royal-50/50 text-royal-700 hover:bg-royal-50",
   ghost: "text-ink-700 hover:bg-ink-100",
