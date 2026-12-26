@@ -9,13 +9,13 @@ PraveshIQ helps NEET UG aspirants and their parents go from a score to a college
 
 The data model and engines are exam-agnostic. NEET PG, INI-CET, BDS, AYUSH, Nursing and Engineering (JoSAA) are configuration and data, not new code.
 
-> **Admission data:** the database seed contains none. `data/official/` ships converted official files:
-> - NTA exam statistics and qualifying cut-offs, 2019–2026;
-> - Haryana and Bihar 2024 state-counselling closing ranks;
-> - 4,797 marks→AIR points.
+> **Admission data:** the database seed contains none. `data/official/` ships converted official files, each with its source document and checksum:
+> - MCC All India Quota cutoffs 2019–2026, and NTA exam statistics and qualifying cut-offs;
+> - state counselling cutoffs for MP, Rajasthan, Maharashtra, Gujarat, West Bengal, Tamil Nadu, Telangana, Andhra Pradesh, Odisha, Chhattisgarh, Haryana, Bihar, Himachal Pradesh, Uttarakhand and Puducherry;
+> - 1,081 colleges, 117,447 cutoff rows and 76,643 marks→AIR points in all.
 >
-> Each file records its source document and checksum. Load them with `cd backend && python manage.py load-official-data --verify-by <reviewer email>`.
-> Everything not yet imported (MCC AIQ, other states, other years, fees) shows an honest "no verified data yet" state.
+> Load them with `python manage.py load-official-data --verify-by <reviewer email>` (see Quick start).
+> States, years and fields with no official file yet (e.g. Kerala, Karnataka, UP cutoffs; fees; seat matrix) show an honest "no verified data yet" state.
 > See [data/official/README.md](data/official/README.md) and [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 ## What's in the box
@@ -47,6 +47,9 @@ docker compose -f infra/docker-compose.yml --env-file .env up -d --build
 docker compose -f infra/docker-compose.yml exec api alembic upgrade head
 docker compose -f infra/docker-compose.yml exec api python manage.py seed
 docker compose -f infra/docker-compose.yml exec api python manage.py create-superadmin --email you@example.com
+# load the official admission data (about 10–20 min)
+docker compose -f infra/docker-compose.yml cp data/official api:/app/official
+docker compose -f infra/docker-compose.yml exec api python manage.py load-official-data --dir /app/official --verify-by you@example.com
 ```
 
 Open http://localhost. API docs (non-production only) are at http://localhost/api/v1/docs.
@@ -58,6 +61,7 @@ Full instructions: [docs/SETUP.md](docs/SETUP.md) (development without Docker, m
 | Doc | What |
 |---|---|
 | [docs/SETUP.md](docs/SETUP.md) | Developer setup, env vars, seeding, running tests |
+| [docs/LOCAL_TESTING.md](docs/LOCAL_TESTING.md) | Run locally with Docker, load all official data, step-by-step browser checks |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production deployment, SSL, scaling, backups, monitoring, rollback, mobile release |
 | [docs/API.md](docs/API.md) + [docs/openapi.json](docs/openapi.json) | API overview, auth, errors, all 215 operations |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, data model, engines, jobs |

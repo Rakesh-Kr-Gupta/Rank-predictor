@@ -1,11 +1,12 @@
 """Application configuration loaded from environment variables (see .env.example)."""
 from __future__ import annotations
 
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -17,7 +18,8 @@ class Settings(BaseSettings):
     debug: bool = False
     api_prefix: str = "/api/v1"
     public_web_url: str = "http://localhost:5173"
-    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
+    # NoDecode: the env value is a comma-separated string (see .env.example), split by _split_origins, not JSON.
+    cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     # --- Security ---
     secret_key: str = Field(default="dev-insecure-change-me-dev-insecure-change-me", min_length=32)
@@ -100,6 +102,8 @@ class Settings(BaseSettings):
     @classmethod
     def _split_origins(cls, v):
         if isinstance(v, str):
+            if v.strip().startswith("["):  # JSON list form is accepted too
+                return json.loads(v)
             return [o.strip() for o in v.split(",") if o.strip()]
         return v
 

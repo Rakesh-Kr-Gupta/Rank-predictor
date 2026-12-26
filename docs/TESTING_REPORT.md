@@ -41,6 +41,14 @@ Fixed in this pass:
 
 Data limits seen on the real data, not code faults: official files carry no fees, hospital beds, hostel, bond, established year or city, and no seat matrix, so those filters show an explanatory empty state.
 
+## Fresh install from the release ZIP with Docker (26 Dec)
+
+The ZIP was unpacked and run with the README steps (`docker compose up --build`, migrations, seed, super admin, `load-official-data`): 1,081 colleges, 117,447 cutoff rows and 76,643 marks→AIR points loaded in about 10 minutes, matching the scratch database. A browser check on http://localhost passed (rank predictor, college finder, cutoffs, admin login and dashboard, student registration, no page errors). Backend suite: **103 / 103**. Three faults found and fixed:
+
+- **API did not start with the shipped `.env.example`:** `CORS_ORIGINS=a,b` was parsed as JSON. The list is now split on commas (JSON is still accepted).
+- **Docker kept inline comments as values:** e.g. `SMS_PROVIDER=   # msg91 | twilio` became the value `# msg91 | twilio` and failed validation; `CLAMAV_HOST` and `BACKUP_PASSPHRASE` got junk too. Comments in `.env.example` are now on their own lines, and a test enforces it.
+- **502 after the API container was recreated:** nginx resolved `api` once at start-up. It now resolves through Docker's DNS on each request.
+
 ## Found while recording the full product demo (25 Dec)
 
 Every page and form was driven in Chromium for all six roles (public visitor, student, parent, mentor, super admin, counsellor) on the real data. Three faults turned up and are fixed:
